@@ -113,7 +113,7 @@ Access at `/admin` with password protection.
 - Export to CSV
 - Lead valuation (Pro=150 DH, Hot=40 DH, Cold=10 DH)
 
-**Default password:** `monforfait2026` (change in `app/admin/page.tsx`)
+**Admin access:** use the authorized sign-in flow. Never store credentials in documentation or source control.
 
 ## 💰 Monetization Strategy
 
