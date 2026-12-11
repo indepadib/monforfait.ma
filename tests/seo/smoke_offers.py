@@ -5,7 +5,7 @@ from threading import Thread
 from urllib.request import Request,urlopen
 import json,os,subprocess,time
 rows=[
- dict(id='00000000-0000-4000-8000-000000000001',title='Fixture Fibre publique Orange',category='internet',price_dh=349,download_speed_mbps=100,operators=dict(name='Orange'),source_url='https://boutique.orange.ma/',source_checked_at='2026-11-15',target_audience='individual'),
+ dict(id='00000000-0000-4000-8000-000000000001',title='Fixture Fibre publique Orange',category='internet',price_dh=349,download_speed_mbps=100,technology='FTTH',operators=dict(name='Orange'),source_url='https://boutique.orange.ma/',source_checked_at='2026-11-15',target_audience='individual'),
  dict(id='00000000-0000-4000-8000-000000000002',title='Fixture Mobile public Inwi',category='mobile',price_dh=90,operators=dict(name='inwi'),source_url='https://inwi.ma/',source_checked_at='2026-11-15',target_audience='individual'),
  dict(id='00000000-0000-4000-8000-000000000003',title='Fixture source non autorisée',category='internet',price_dh=50,operators=dict(name='Autre'),source_url='https://example.com/',source_checked_at='2026-11-15',target_audience='individual')]
 class H(BaseHTTPRequestHandler):
@@ -45,6 +45,10 @@ try:
  assert 'Offres Internet et mobile au Maroc' in ' '.join(first.title)
  filt=fetch('/offers?category=mobile&q=inwi&sort=price_desc')
  assert filt.c==first.c and '/offres/'+rows[1]['id'] in filt.links and '/offres/'+rows[0]['id'] not in filt.links
+ cap=fetch('/offers?category=mobile&budget=80')
+ assert cap.c==first.c and not any(x.startswith('/offres/') for x in cap.links)
+ fib=fetch('/offers?category=internet&tech=fibre&budget=400')
+ assert '/offres/'+rows[0]['id'] in fib.links and '/offres/'+rows[1]['id'] not in fib.links
  assert not any(x.startswith('/suivi/') for x in first.links+filt.links)
  H.ready=False
  bad=fetch('/offers')

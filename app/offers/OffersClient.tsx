@@ -5,6 +5,7 @@ import { Navigation } from '@/components/Navigation'
 import { HeroQuickFilter } from '@/components/HeroQuickFilter'
 import { OfferCard, OfferProps } from '@/components/OfferCard'
 import Link from 'next/link'
+import {compareOffers,positiveFilter} from '@/lib/compare-offers'
 import { Filter, Search, ArrowUpDown, ChevronDown } from 'lucide-react'
 import { event as trackEvent } from '@/lib/analytics'
 import { useTranslation } from '@/lib/LocaleContext'
@@ -24,35 +25,27 @@ function OffersContent({initialOffers:offers,unavailable}:OfferPageProps) {
     const [category, setCategory] = useState(initialCategory)
     const [sort, setSort] = useState(initialSort)
     const [searchQuery, setSearchQuery] = useState(searchParams.get('q')||'')
+    const [budget,setBudget] = useState(positiveFilter(searchParams.get('budget')))
+    const [operator,setOperator] = useState((searchParams.get('operator')||'').slice(0,60))
+    const [dataMin,setDataMin] = useState(positiveFilter(searchParams.get('dataMin')))
+    const [tech,setTech] = useState(['fibre','adsl','box'].includes(searchParams.get('tech')||'')?searchParams.get('tech')!:'')
+    const operators = [...new Set(offers.map(o=>o.operator_name))].sort()
 
     useEffect(() => {
         const params = new URLSearchParams()
         if (category !== 'all') params.set('category', category)
         if (sort !== 'price_asc') params.set('sort', sort)
         if (searchQuery.trim()) params.set('q',searchQuery.trim())
+        if(budget!==null)params.set('budget',String(budget))
+        if(operator)params.set('operator',operator)
+        if(category==='internet'&&tech)params.set('tech',tech)
+        if(category==='mobile'&&dataMin!==null)params.set('dataMin',String(dataMin))
 
         const newPath = `/offers${params.toString() ? `?${params.toString()}` : ''}`
         if(window.location.pathname+window.location.search!==newPath)window.history.replaceState(null,'',newPath)
-    }, [category, sort, searchQuery])
+    }, [category, sort, searchQuery, budget, operator, dataMin, tech])
 
-    // Filter and Sort
-    const filteredOffers = offers
-        .filter(offer => {
-            if (category !== 'all' && offer.category !== category) return false
-            if (searchQuery) {
-                const query = searchQuery.toLowerCase()
-                return offer.title.toLowerCase().includes(query) ||
-                    offer.operator_name.toLowerCase().includes(query)
-            }
-            return true
-        })
-        .sort((a, b) => {
-            if (sort === 'price_asc') return a.price_dh - b.price_dh
-            if (sort === 'price_desc') return b.price_dh - a.price_dh
-            if (sort === 'data_desc') return (b.mobile_data_gb || 0) - (a.mobile_data_gb || 0)
-            if (sort === 'speed_desc') return (b.download_speed || 0) - (a.download_speed || 0)
-            return a.price_dh - b.price_dh // Deterministic: no unverifiable recommendation algorithm
-        })
+    const filteredOffers = compareOffers(offers,{category,search:searchQuery,operator,budget,dataMin:category==='mobile'?dataMin:null,sort,tech:category==='internet'?tech:undefined})
 
     return (
         <div className={`min-h-screen bg-zinc-50 dark:bg-zinc-950 font-sans ${isRtl ? 'text-right' : 'text-left'}`}>
@@ -76,9 +69,8 @@ function OffersContent({initialOffers:offers,unavailable}:OfferPageProps) {
                     <div className="max-w-4xl mx-auto">
                         <HeroQuickFilter onFilter={(filters) => {
                             if (filters.category) setCategory(filters.category)
-                            if (filters.maxPrice) {
-                                // Add price filter logic if needed, currently not implemented in backend fetch
-                            }
+                            setBudget(positiveFilter(filters.maxPrice))
+                            setTech(filters.tech||'')
                         }} />
                     </div>
                 </div>
@@ -107,6 +99,25 @@ function OffersContent({initialOffers:offers,unavailable}:OfferPageProps) {
                                 />
                             </div>
 
+                            <div className="mb-6 grid gap-3 text-sm">
+                                <label className="grid gap-1 font-semibold">{isRtl?'شركة الاتصال':'Opérateur'}
+                                    <select value={operator} onChange={e=>setOperator(e.target.value)} className="w-full rounded-lg border p-2 bg-transparent">
+                                        <option value="">{isRtl?'جميع الشركات':'Tous les opérateurs'}</option>
+                                        {operators.map(name=><option key={name} value={name}>{name}</option>)}
+                                    </select>
+                                </label>
+                                <label className="grid gap-1 font-semibold">{isRtl?'الميزانية القصوى (درهم)':'Budget maximal affiché (DH)'}
+                                    <input type="number" min="1" max="10000" value={budget??''} onChange={e=>setBudget(positiveFilter(e.target.value))} className="w-full rounded-lg border p-2 bg-transparent"/>
+                                </label>
+                                {category==='internet'&&<label className="grid gap-1 font-semibold">{isRtl?'التقنية':'Technologie'}
+                                    <select value={tech} onChange={e=>setTech(e.target.value)} className="w-full rounded-lg border p-2 bg-transparent">
+                                        <option value="">{isRtl?'كل التقنيات':'Toutes les technologies'}</option><option value="fibre">Fibre</option><option value="adsl">ADSL</option><option value="box">Box 4G / 5G</option>
+                                    </select>
+                                </label>}
+                                {category==='mobile'&&<label className="grid gap-1 font-semibold">{isRtl?'الحد الأدنى للإنترنت (GB)':'Data minimale (Go)'}
+                                    <input type="number" min="1" max="10000" value={dataMin??''} onChange={e=>setDataMin(positiveFilter(e.target.value))} className="w-full rounded-lg border p-2 bg-transparent"/>
+                                </label>}
+                            </div>
                             {/* Categories */}
                             <div className="mb-6">
                                 <h3 className={`text-sm font-bold text-zinc-500 mb-3 uppercase tracking-wider ${isRtl ? 'text-right' : 'text-left'}`}>
@@ -120,7 +131,7 @@ function OffersContent({initialOffers:offers,unavailable}:OfferPageProps) {
                                     ].map(cat => (
                                         <button
                                             key={cat.id}
-                                            onClick={() => setCategory(cat.id)}
+                                            onClick={() => {setCategory(cat.id);setTech('')}}
                                             className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm transition-colors ${category === cat.id
                                                 ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 font-bold'
                                                 : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800'
@@ -171,7 +182,7 @@ function OffersContent({initialOffers:offers,unavailable}:OfferPageProps) {
                                 <h3 className="text-xl font-bold text-zinc-900 dark:text-white mb-2">{t('offers_no_results')}</h3>
                                 <p className="text-zinc-500 mb-6">{t('offers_adjust_filters')}</p>
                                 <button
-                                    onClick={() => { setCategory('all'); setSearchQuery(''); }}
+                                    onClick={() => { setCategory('all'); setSearchQuery(''); setOperator(''); setBudget(null); setDataMin(null); setTech(''); }}
                                     className="text-blue-600 font-bold hover:underline"
                                 >
                                     {t('offers_reset_filters')}

@@ -2,34 +2,27 @@
 
 import React, { useState } from 'react'
 import { ArrowDown, Sparkles } from 'lucide-react'
+import { useRouter } from 'next/navigation'
+import { positiveFilter } from '@/lib/compare-offers'
 
 interface HeroQuickFilterProps {
-  onFilter?: (filters: { category?: string; maxPrice?: number }) => void;
+  onFilter?: (filters: { category?: string; maxPrice?: number; tech?: string }) => void;
 }
 
 export function HeroQuickFilter({ onFilter }: HeroQuickFilterProps) {
   const [need, setNeed] = useState('fibre')
-  const [budget, setBudget] = useState('200')
+  const [budget, setBudget] = useState('')
+  const router=useRouter()
 
   const handleCompareClick = () => {
-    if (onFilter) {
-      let cat = 'all';
-      if (need === 'mobile') cat = 'mobile';
-      else if (need === 'fibre' || need === 'adsl' || need === 'box') cat = 'internet';
-      
-      onFilter({ category: cat, maxPrice: parseInt(budget) || undefined });
-      return;
-    }
-
-    // Scroll smoothly to the comparison section
-    const element = document.getElementById('comparateur')
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' })
-      
-      // Optionally, we could dispatch an event here to auto-select these filters 
-      // in the ComparisonSection down below, but for now scrolling is the main action.
-      // This builds momentum without friction.
-    }
+    const category=need==='mobile'?'mobile':'internet';
+    const tech=need==='mobile'?undefined:need;
+    const maxPrice=positiveFilter(budget)??undefined;
+    if(onFilter){onFilter({category,tech,maxPrice});return;}
+    const q=new URLSearchParams({category});
+    if(tech)q.set('tech',tech);
+    if(maxPrice!==undefined)q.set('budget',String(maxPrice));
+    router.push('/offers?'+q.toString());
   }
 
   return (
@@ -40,10 +33,10 @@ export function HeroQuickFilter({ onFilter }: HeroQuickFilterProps) {
 
       <div className="mb-8 mt-2 text-center">
         <h2 className="text-2xl sm:text-3xl font-black text-white mb-3 tracking-tight">
-          Testez vos économies
+          Comparez les offres télécom
         </h2>
         <p className="text-zinc-400 font-medium text-sm sm:text-base">
-          Découvrez instantanément si vous payez trop cher. <strong className="text-white">100% Gratuit.</strong>
+          Filtrez les offres publiques par type et par budget.
         </p>
       </div>
 
@@ -66,17 +59,19 @@ export function HeroQuickFilter({ onFilter }: HeroQuickFilterProps) {
 
         <div>
             <label className="block text-sm font-bold text-zinc-300 mb-2">
-                Mon budget actuel / mois :
+                Mon budget maximal (DH) :
             </label>
             <select
                 value={budget}
                 onChange={(e) => setBudget(e.target.value)}
                 className="w-full px-4 py-4 rounded-xl bg-[#0A0F1C]/80 border border-white/10 focus:border-blue-500/50 focus:ring-2 focus:ring-blue-500/20 outline-none text-white font-bold text-lg cursor-pointer transition-all hover:bg-[#0A0F1C]"
             >
-                <option value="100">Moins de 100 DH</option>
-                <option value="150">Entre 100 et 199 DH</option>
-                <option value="250">Entre 200 et 299 DH</option>
-                <option value="350">Plus de 300 DH</option>
+                <option value="">Sans plafond</option>
+                <option value="100">Jusqu’à 100 DH</option>
+                <option value="200">Jusqu’à 200 DH</option>
+                <option value="300">Jusqu’à 300 DH</option>
+                <option value="400">Jusqu’à 400 DH</option>
+                <option value="500">Jusqu’à 500 DH</option>
             </select>
         </div>
 
@@ -86,7 +81,7 @@ export function HeroQuickFilter({ onFilter }: HeroQuickFilterProps) {
                 className="w-full py-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white rounded-xl font-black text-lg flex items-center justify-center gap-2 transition-all shadow-lg shadow-blue-500/20 transform active:scale-95"
             >
                 <Sparkles className="w-5 h-5 text-blue-200" />
-                Voir mes offres secrètes
+                Voir les offres correspondant à mon budget
             </button>
         </div>
         
