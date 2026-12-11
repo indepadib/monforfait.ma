@@ -4,32 +4,26 @@ import { useState, useEffect, Suspense } from 'react'
 import { Navigation } from '@/components/Navigation'
 import { HeroQuickFilter } from '@/components/HeroQuickFilter'
 import { OfferCard, OfferProps } from '@/components/OfferCard'
-import { supabase } from '@/lib/supabaseClient'
+import Link from 'next/link'
 import { Filter, Search, ArrowUpDown, ChevronDown } from 'lucide-react'
 import { event as trackEvent } from '@/lib/analytics'
 import { useTranslation } from '@/lib/LocaleContext'
-import { useSearchParams, useRouter } from 'next/navigation'
+import { useSearchParams } from 'next/navigation'
 
 
-function OffersContent() {
+type OfferPageProps={initialOffers:OfferProps[],unavailable:boolean}
+function OffersContent({initialOffers:offers,unavailable}:OfferPageProps) {
     const { locale, t, isRtl } = useTranslation()
     const searchParams = useSearchParams()
-    const router = useRouter()
 
     const rawCategory = searchParams.get('category') || searchParams.get('type') || 'all'
     const initialCategory = rawCategory === 'mobile' ? 'mobile' :
       ['fibre','adsl','box','internet','ftth','4g','5g'].includes(rawCategory.toLowerCase()) ? 'internet' : 'all'
     const initialSort = ['price_asc','price_desc','data_desc','speed_desc'].includes(searchParams.get('sort')||'') ? searchParams.get('sort')! : 'price_asc'
 
-    const [offers, setOffers] = useState<OfferProps[]>([])
-    const [loading, setLoading] = useState(true)
     const [category, setCategory] = useState(initialCategory)
     const [sort, setSort] = useState(initialSort)
     const [searchQuery, setSearchQuery] = useState(searchParams.get('q')||'')
-
-    useEffect(() => {
-        loadOffers()
-    }, [])
 
     useEffect(() => {
         const params = new URLSearchParams()
@@ -38,52 +32,8 @@ function OffersContent() {
         if (searchQuery.trim()) params.set('q',searchQuery.trim())
 
         const newPath = `/offers${params.toString() ? `?${params.toString()}` : ''}`
-        router.replace(newPath, { scroll: false })
-    }, [category, sort, searchQuery, router])
-
-    async function loadOffers() {
-        setLoading(true)
-        const { data, error } = await supabase
-            .from('plans')
-            .select(`
-        id,
-        title,
-        category,
-        price_dh,
-        download_speed_mbps,
-        mobile_data_gb,
-        voice_minutes,
-        technology,
-        highlight_badge,
-        source_url,
-        source_checked_at,
-        target_audience,
-        operators (name)
-      `)
-            .eq('is_active', true)
-
-        if (error) {
-            console.error('Error loading offers:', error)
-        } else if (data) {
-            const formatted = data.map((offer: any) => ({
-                id: offer.id,
-                operator_name: offer.operators?.name || 'Unknown',
-                title: offer.title,
-                category: offer.category as 'internet' | 'mobile',
-                price_dh: offer.price_dh,
-                download_speed: offer.download_speed_mbps,
-                mobile_data_gb: offer.mobile_data_gb,
-                voice_minutes: offer.voice_minutes,
-                technology: offer.technology,
-                highlight_badge: offer.highlight_badge,
-                source_url: offer.source_url,
-                source_checked_at: offer.source_checked_at,
-                target_audience: offer.target_audience || 'individual',
-            }))
-            setOffers(formatted)
-        }
-        setLoading(false)
-    }
+        if(window.location.pathname+window.location.search!==newPath)window.history.replaceState(null,'',newPath)
+    }, [category, sort, searchQuery])
 
     // Filter and Sort
     const filteredOffers = offers
@@ -190,7 +140,7 @@ function OffersContent() {
                         {/* Results Header */}
                         <div className={`flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6 ${isRtl ? 'sm:flex-row-reverse' : ''}`}>
                             <div className="text-zinc-600 dark:text-zinc-400">
-                                {t('offers_results_count').replace('{count}', filteredOffers.length.toString())}
+                                {!unavailable && t('offers_results_count').replace('{count}', filteredOffers.length.toString())}
                             </div>
 
                             <div className={`flex items-center gap-2 ${isRtl ? 'flex-row-reverse' : ''}`}>
@@ -211,10 +161,8 @@ function OffersContent() {
 
                         <p className="mb-5 text-sm text-zinc-500 dark:text-zinc-400">Tarifs affichés selon les sources et dates de vérification de chaque offre. Les prix et les conditions de raccordement doivent être confirmés auprès de l’opérateur.</p>
                         {/* Loading / Grid */}
-                        {loading ? (
-                            <div className="flex items-center justify-center py-20">
-                                <div className="w-10 h-10 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
-                            </div>
+                        {unavailable ? (
+                            <p role="alert" className="rounded-2xl border p-5">Les tarifs publics sont momentanément indisponibles. Consultez les pages des opérateurs.</p>
                         ) : filteredOffers.length === 0 ? (
                             <div className="text-center py-20 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800">
                                 <div className="w-16 h-16 bg-zinc-100 dark:bg-zinc-800 rounded-full flex items-center justify-center mx-auto mb-4 text-zinc-400">
@@ -232,7 +180,7 @@ function OffersContent() {
                         ) : (
                             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-6">
                                 {filteredOffers.map(offer => (
-                                    <OfferCard key={offer.id} offer={offer} />
+                                    <div key={offer.id}><OfferCard offer={offer} /><Link className="mt-2 inline-block text-blue-600 underline" href={`/offres/${offer.id}`}>Fiche complète : {offer.title}</Link></div>
                                 ))}
                             </div>
                         )}
@@ -243,14 +191,14 @@ function OffersContent() {
     )
 }
 
-export function OffersClient() {
+export function OffersClient(props:OfferPageProps) {
     return (
         <Suspense fallback={
             <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 flex items-center justify-center">
                 <div className="w-10 h-10 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
             </div>
         }>
-            <OffersContent />
+            <OffersContent {...props} />
         </Suspense>
     )
 }
