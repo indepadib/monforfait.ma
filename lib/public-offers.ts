@@ -1,12 +1,13 @@
 import 'server-only'
 import {createClient} from '@supabase/supabase-js'
 import type {OfferProps} from '@/components/OfferCard'
+import {publicOfferCache} from './public-offer-cache'
 
 const sources=new Set(['boutique.orange.ma','orange.ma','www.orange.ma','inwi.ma','www.inwi.ma','iam.ma','www.iam.ma'])
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
 function official(raw:string){try{const u=new URL(raw);return u.protocol==='https:'&&!u.username&&!u.password&&sources.has(u.hostname)}catch{return false}}
 
-export async function getPublicOffers():Promise<OfferProps[]>{
+async function loadPublicOffers():Promise<OfferProps[]>{
  const url=process.env.NEXT_PUBLIC_SUPABASE_URL?.trim(),key=process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim()
  if(!url||!key)throw Error('Configuration catalogue indisponible')
  if(!key.startsWith('sb_publishable_')){
@@ -28,3 +29,5 @@ export async function getPublicOffers():Promise<OfferProps[]>{
  }
  throw Error('Catalogue partiel, publication interrompue')
 }
+
+export const getPublicOffers=publicOfferCache(loadPublicOffers)

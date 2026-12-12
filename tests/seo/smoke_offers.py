@@ -10,7 +10,9 @@ rows=[
  dict(id='00000000-0000-4000-8000-000000000003',title='Fixture source non autorisée',category='internet',price_dh=50,operators=dict(name='Autre'),source_url='https://example.com/',source_checked_at='2026-11-15',target_audience='individual')]
 class H(BaseHTTPRequestHandler):
  ready=True
+ calls=0
  def do_GET(self):
+  if self.path.startswith('/rest/v1/plans?'): type(self).calls+=1
   if not self.ready: self.send_error(503); return
   b=json.dumps(rows if self.path.startswith('/rest/v1/plans?') else []).encode()
   self.send_response(200);self.send_header('Content-Type','application/json');self.end_headers();self.wfile.write(b)
@@ -29,15 +31,23 @@ class P(HTMLParser):
 server=ThreadingHTTPServer(('127.0.0.1',49216),H);Thread(target=server.serve_forever,daemon=True).start()
 env=dict(os.environ,NEXT_TELEMETRY_DISABLED='1',NEXT_PUBLIC_SUPABASE_URL='http://127.0.0.1:49216',NEXT_PUBLIC_SUPABASE_ANON_KEY='sb_publishable_fixture',NO_PROXY='127.0.0.1,localhost',no_proxy='127.0.0.1,localhost')
 log=open('/tmp/mon-seo-next-smoke.log','w+')
-p=subprocess.Popen(['./node_modules/.bin/next','start','--hostname','127.0.0.1','--port','49217'],env=env,stdout=log,stderr=subprocess.STDOUT)
+def start():
+ return subprocess.Popen(['./node_modules/.bin/next','start','--hostname','127.0.0.1','--port','49217'],env=env,stdout=log,stderr=subprocess.STDOUT)
+def stop(process):
+ process.terminate()
+ process.wait(timeout=6)
+p=start()
 try:
  def fetch(path):
   with urlopen(Request('http://127.0.0.1:49217'+path,headers={'User-Agent':'Googlebot'}),timeout=12) as x:
    assert x.status==200
    return P(x.read().decode())
- for _ in range(40):
-  try: fetch('/robots.txt');break
-  except OSError:time.sleep(.2)
+ def wait_ready():
+  for _ in range(40):
+   try: fetch('/robots.txt');return
+   except OSError:time.sleep(.2)
+  raise AssertionError('Next did not start')
+ wait_ready()
  first=fetch('/offers')
  assert first.c==['https://monforfait.ma/offers'],first.c
  assert '/offres/'+rows[0]['id'] in first.links and '/offres/'+rows[1]['id'] in first.links
@@ -50,10 +60,15 @@ try:
  fib=fetch('/offers?category=internet&tech=fibre&budget=400')
  assert '/offres/'+rows[0]['id'] in fib.links and '/offres/'+rows[1]['id'] not in fib.links
  assert not any(x.startswith('/suivi/') for x in first.links+filt.links)
+ assert H.calls==1,f'{H.calls} catalogue reads for four requests; expected one'
+ # Restart for a cold instance while the backend is down; expiry is unit-tested.
+ stop(p)
  H.ready=False
+ p=start()
+ wait_ready()
  bad=fetch('/offers')
  assert 'momentanément indisponibles' in ' '.join(bad.readable) and not any(x.startswith('/offres/') for x in bad.links)
- print('PASS : canonical /offers, deux liens HTML sourcés, source non autorisée filtrée, filtres URL SSR, alerte en cas de panne.')
+ print('PASS : 4 requêtes HTML, 1 lecture catalogue, canonique, absence de sources non autorisées, filtres SSR et panne à froid.')
 finally:
- p.terminate()
+ if p.poll() is None: stop(p)
  server.shutdown()
