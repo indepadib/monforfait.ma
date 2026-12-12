@@ -62,18 +62,18 @@ export default function PartenairesContent(){
        <Handshake className="w-4 h-4"/>{tr('PARTENARIATS • MONFORFAIT.MA','الشراكات • مون فورفي')}
       </p>
       <h1 className="text-4xl sm:text-5xl lg:text-[3.7rem] leading-[1.08] font-black tracking-tight mt-8 max-w-3xl">
-       {tr('Transformons les demandes télécoms','لنحوّل طلبات الاتصالات')}
-       <span className="block text-blue-300 mt-2">{tr('en résultats mesurables.','إلى نتائج قابلة للقياس.')}</span>
+       {tr('Des demandes qualifiées','طلبات مؤهلة')}
+       <span className="block text-blue-300 mt-2">{tr('pour vos offres fibre et mobile.','لعروض الألياف والهاتف المحمول.')}</span>
       </h1>
       <p className="max-w-2xl text-base sm:text-lg text-slate-300 leading-relaxed mt-7">
        {tr(
-        'Distributeur, intégrateur ou opérateur : étudions un pilote de mise en relation encadré. Éditeur de site : intégrez gratuitement notre comparateur public. Deux opportunités distinctes, une seule plateforme.',
-        'موزع أو مشغل أو مُدمِج: ادرس معنا تجربة إحالة منظمة. صاحب موقع: أضف مقارن العروض العمومي مجانا. فرصتان مختلفتان ومنصة واحدة.'
+        'Vous distribuez des offres télécoms au Maroc ? Proposez un pilote sur vos zones et segments : fibre, box Internet, nouveau forfait mobile ou portabilité.',
+        'هل توزّع عروض الاتصالات في المغرب؟ اقترح تجربة في مناطقك وفئاتك: الألياف أو الإنترنت المنزلي أو اشتراك هاتف جديد أو نقل الرقم.'
        )}
       </p>
       <div className="flex flex-wrap gap-3 mt-9">
        <a href="#devenir-partenaire" className="inline-flex gap-2 justify-center items-center rounded-xl bg-blue-500 px-6 py-3.5 text-sm font-bold text-white hover:bg-blue-400 transition-colors shadow-lg shadow-blue-800/20">
-        {tr('Devenir partenaire commercial','طلب شراكة تجارية')}<ArrowRight className="w-4 h-4"/>
+        {tr('Proposer un pilote fibre ou mobile','اقتراح تجربة للألياف أو الهاتف')}<ArrowRight className="w-4 h-4"/>
        </a>
        <a href="#widget-gratuit" className="inline-flex gap-2 justify-center items-center rounded-xl border border-white/25 bg-white/5 px-6 py-3.5 text-sm font-bold text-white hover:bg-white/10 transition-colors">
         {tr('Intégrer le comparateur','إضافة المقارن إلى موقعي')}<Code2 className="w-4 h-4"/>
@@ -97,7 +97,7 @@ export default function PartenairesContent(){
          {num:'01',icon:<MessageSquare className="w-5 h-5"/>,a:tr('Demande entrante','طلب جديد'),b:tr('Besoin exprimé par le client','حاجة يعبّر عنها الزبون')},
          {num:'02',icon:<UserRoundCheck className="w-5 h-5"/>,a:tr('Qualification','التحقق'),b:tr('Vérification du dossier et du consentement','مراجعة الملف والموافقة')},
          {num:'03',icon:<FileCheck2 className="w-5 h-5"/>,a:tr('Transmission encadrée','إحالة منظمة'),b:tr('Partenaire autorisé, accès limité','شريك مخوّل ووصول محدود')},
-         {num:'04',icon:<CheckCircle2 className="w-5 h-5"/>,a:tr('Résultat documenté','نتيجة موثقة'),b:tr('Retour, activation, facturation selon accord','رد الشريك والتفعيل والفوترة وفق الاتفاق')}
+         {num:'04',icon:<CheckCircle2 className="w-5 h-5"/>,a:tr('Résultat documenté','نتيجة موثقة'),b:tr('Facturation selon contrat ; activation suivie à part','الفوترة حسب العقد ومتابعة التفعيل بشكل منفصل')}
         ].map(step=><div key={step.num} className="flex items-center gap-4 rounded-2xl bg-white/[0.045] border border-white/[0.07] p-4">
          <span className="text-xs font-bold text-blue-300">{step.num}</span>
          <span className="w-10 h-10 shrink-0 rounded-xl bg-blue-400/10 flex items-center justify-center text-blue-300">{step.icon}</span>
@@ -122,8 +122,8 @@ export default function PartenairesContent(){
      <div className="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-300 flex justify-center items-center"><Building2 className="w-6 h-6"/></div>
      <h3 className="mt-6 text-2xl font-black">{tr('Distribution de forfaits','توزيع اشتراكات الاتصالات')}</h3>
      <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed text-sm mt-3">{tr(
-      'Recevez uniquement les dossiers autorisés et qualifiés selon les critères convenus. Faites remonter le résultat de chaque contact. Définissons ensemble le modèle de rémunération.',
-      'استقبل فقط الطلبات المؤهلة والمصرح بها وفق المعايير المتفق عليها، وقدّم نتائج التواصل وحدّد نموذج التعويض.'
+      'Définissons d’abord les zones, les critères et le coût par demande. Le pilote proposé facture uniquement les demandes qualifiées, acceptées et transmises avec consentement, pas les doublons ni les demandes hors critères.',
+      'نتفق أولاً على المناطق والمعايير وتكلفة الطلب. تُفوَّتر فقط الطلبات المؤهلة والمقبولة والمحالة بموافقة أصحابها، دون الطلبات المكررة أو الخارجة عن المعايير.'
      )}</p>
      <div className="flex flex-wrap gap-2 mt-5 text-xs">
       {[
@@ -162,7 +162,7 @@ export default function PartenairesContent(){
        tr('Aucune promesse de nombre de prospects','لا وعود بحجم محدد من الطلبات'),
        tr('Consentement client préalable','موافقة العميل مسبقا'),
        tr('Contrat vérifié avant l’accès aux demandes','التحقق من العقد قبل الوصول للطلبات'),
-       tr('Tarification CPL ou activation à négocier','تحديد التعويض حسب الإحالة أو التفعيل')
+       tr('Prix par demande qualifiée et acceptée, convenu avant le pilote','ثمن الطلب المؤهل والمقبول يُتفق عليه قبل التجربة')
       ].map(txt=><div className="flex gap-3 items-start" key={txt}><ShieldCheck className="w-5 h-5 text-blue-600 shrink-0"/><span>{txt}</span></div>)}
      </div>
      <div className="rounded-2xl border border-blue-100 dark:border-blue-900/50 bg-blue-50/60 dark:bg-blue-950/20 p-5 mt-8">
@@ -207,8 +207,8 @@ export default function PartenairesContent(){
        </label>
        <label className={labelStyle}>{tr('Offres concernées','نوع العروض')}
         <select className={fieldStyle} value={inquiry.services} onChange={e=>setField('services',e.target.value)}>
-         <option value="fibre">{tr('Internet fixe / fibre','الإنترنت الثابت والألياف')}</option>
-         <option value="mobile">{tr('Abonnements mobiles','اشتراكات الهاتف')}</option>
+         <option value="fibre">{tr('Fibre / box Internet','الألياف أو الإنترنت المنزلي')}</option>
+         <option value="mobile">{tr('Forfait mobile / portabilité','اشتراك الهاتف أو نقل الرقم')}</option>
          <option value="b2b">{tr('Connectivité entreprises','اتصالات الشركات')}</option>
          <option value="multi">{tr('Plusieurs catégories','عدة أنواع')}</option>
         </select>
