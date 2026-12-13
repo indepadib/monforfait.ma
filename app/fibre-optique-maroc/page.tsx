@@ -78,7 +78,7 @@ function FibreCostComparison() {
                 </article>
             </div>
             <p className="text-sm">Deux offres au même prix par mois ne coûtent pas nécessairement la même chose. Vérifiez les frais d’entrée, l’engagement et l’éligibilité de votre adresse avant de signer.</p>
-            <Link className="mt-4 inline-flex min-h-11 items-center font-bold underline" href="/eligibilite#fibre-iam">Vérifier les démarches d’éligibilité à votre adresse</Link>
+            <Link className="mt-4 inline-flex min-h-11 items-center font-bold underline" href="/eligibilite#fibre-iam">Vérifier mon adresse auprès de Maroc Telecom</Link>
         </section>
     )
 }
@@ -98,7 +98,7 @@ export default async function FibreMaroc() {
                     <p className="mt-4 max-w-2xl text-zinc-300">Abonnements grand public, classés par mensualité. Les tarifs proviennent des opérateurs et se comparent sans numéro de téléphone.</p>
                     <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1">
                         <a className="inline-flex min-h-11 items-center rounded-xl bg-blue-700 px-4 font-bold text-white" href="#cout-fibre">Voir le coût sur 12 mois</a>
-                        <Link className="inline-flex min-h-11 items-center underline" href="/eligibilite">Vérifier les démarches d’éligibilité</Link>
+                        <Link className="inline-flex min-h-11 items-center underline" href="/eligibilite#demande">Demander de l’aide pour ma fibre</Link>
                     </div>
                 </div>
             </header>
