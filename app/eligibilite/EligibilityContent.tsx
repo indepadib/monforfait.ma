@@ -52,12 +52,21 @@ export default function EligibilityContent() {
                         <a className="underline underline-offset-4 text-blue-700 dark:text-blue-300" href="tel:124">{isRtl ? 'اتصل بخدمة الألياف: 124' : 'Appeler le service fibre : 124'}</a>
                         <a className="underline underline-offset-4 text-blue-700 dark:text-blue-300" href="https://www.iam.ma/ou-nous-trouver">{isRtl ? 'ابحث عن وكالة اتصالات المغرب' : 'Trouver une agence IAM'}</a>
                         <a className="underline underline-offset-4 text-blue-700 dark:text-blue-300" href="https://www.iam.ma/fibre-optique">{isRtl ? 'عروض الألياف الرسمية' : 'Voir les offres fibre sur iam.ma'}</a>
+                        <a className="underline underline-offset-4 text-blue-700 dark:text-blue-300" href="#demande">{isRtl ? 'طلب المساعدة من MonForfait' : 'Demander de l’aide à MonForfait'}</a>
                     </div>
                 </div>
             </section>
-            <div className="max-w-5xl mx-auto px-4">
+            <section id="demande" aria-labelledby="demande-heading" className="mx-auto max-w-5xl scroll-mt-24 px-4">
+                <div className="mx-auto mb-4 max-w-2xl px-2">
+                    <h2 id="demande-heading" className="text-xl font-black text-zinc-900 dark:text-white">
+                        {isRtl ? 'طلب المساعدة من MonForfait' : 'Demander de l’aide à MonForfait'}
+                    </h2>
+                    <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-300">
+                        {isRtl ? 'اختر الخدمة التي تحتاجها. هذا طلب مساعدة، وليس اختبارًا فوريًا للتغطية أو اشتراكًا.' : 'Choisissez le service qui vous intéresse. Vous envoyez une demande d’aide, pas un test instantané de couverture ni un abonnement.'}
+                    </p>
+                </div>
                 <EligibilityChecker />
-            </div>
+            </section>
 
             {/* SEO Trust Elements */}
             <div className="max-w-4xl mx-auto px-4 py-24 text-center">
