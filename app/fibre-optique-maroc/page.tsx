@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { Navigation } from '@/components/Navigation'
 import { compareOffers } from '@/lib/compare-offers'
 import { getPublicOffers } from '@/lib/public-offers'
+import { reviewedFibreCosts, costForTwelveMonths, fibreCostCheckedOn, fibreCostReviewBy } from '@/lib/fibre-cost-evidence'
 
 export const dynamic = 'force-dynamic'
 const canonical = '/fibre-optique-maroc'
@@ -15,6 +16,56 @@ export const metadata: Metadata = {
 
 function speed(value?: number) {
     return value && value > 0 ? `${value.toLocaleString('fr-MA')} Mbit/s` : 'Non indiqué'
+}
+
+
+const formatDh = (value: number) => new Intl.NumberFormat('fr-FR').format(value) + ' DH'
+
+function FibreCostComparison() {
+    if (Date.now() > Date.parse(fibreCostReviewBy)) {
+        return <p className="mx-auto max-w-5xl px-5 py-6 text-sm">Ce relevé des frais d’entrée n’est plus assez récent. Consultez les fiches opérateurs pour obtenir le coût complet.</p>
+    }
+
+    return (
+        <section className="mx-auto max-w-5xl px-5 py-8" aria-labelledby="cout-fibre">
+            <h2 id="cout-fibre" className="text-2xl font-bold">Fibre 100 ou 200 Mbit/s : que payez-vous sur 12 mois ?</h2>
+            <p className="mt-2 text-sm">Tarifs résidentiels relevés le <time dateTime={fibreCostCheckedOn}>13 décembre 2026</time>. Le coût standard couvre douze mensualités et les frais chiffrés ; il ne correspond pas forcément à la première facture. Travaux, promotions et options sont exclus.</p>
+            {([100, 200] as const).map(speed => (
+                <div key={speed} className="my-5 overflow-x-auto rounded-xl border border-zinc-200 dark:border-zinc-800">
+                    <table className="w-full min-w-[44rem] text-left text-sm">
+                        <caption className="bg-zinc-100 p-3 text-left text-base font-bold dark:bg-zinc-900">Fibre {speed} Mbit/s</caption>
+                        <thead className="bg-zinc-100 dark:bg-zinc-900">
+                            <tr><th scope="col" className="p-3">Opérateur</th><th scope="col" className="p-3">Par mois</th><th scope="col" className="p-3">Frais d’entrée</th><th scope="col" className="p-3">Engagement</th><th scope="col" className="p-3">Sur 12 mois</th></tr>
+                        </thead>
+                        <tbody>
+                            {reviewedFibreCosts.filter(row => row.speed === speed).map(row => {
+                                const cost = costForTwelveMonths(row)
+                                return <tr key={row.operator} className="border-t border-zinc-200 align-top dark:border-zinc-800">
+                                    <th scope="row" className="space-y-1 p-3"><span className="block">{row.operator}</span>
+                                        <a className="block font-normal underline" href={row.source}>Tarif opérateur</a>
+                                        {row.terms && <a className="block font-normal underline" href={row.terms}>Conditions</a>}
+                                        {row.equipmentSource && <a className="block font-normal underline" href={row.equipmentSource}>Équipement</a>}
+                                    </th>
+                                    <td className="whitespace-nowrap p-3">{formatDh(row.monthly)}</td>
+                                    <td className="p-3">
+                                        <span className="block">Installation : {row.installation === null ? 'non chiffrée' : row.installation === 0 ? 'offerte' : formatDh(row.installation)}</span>
+                                        <span className="block">{row.deposit === 'refundable-amount-unconfirmed' ? 'Équipement : frais remboursables, montant non confirmé' :
+                                            row.equipment === 0 ? 'Livebox 7 : pas de supplément pour une nouvelle souscription éligible' :
+                                            row.equipment === null ? 'Équipement : montant à confirmer' : 'Mise à disposition du routeur : ' + formatDh(row.equipment)}</span>
+                                    </td>
+                                    <td className="p-3">{row.commitment === null ? 'Non confirmé' : row.commitment + ' mois'}</td>
+                                    <td className="p-3"><strong className="whitespace-nowrap">{formatDh(cost.standard ?? cost.subscription)}</strong>
+                                        <span className="block">{cost.standard === null ? 'Abonnement seul. Total à confirmer.' : 'Coût standard, routeur et installation inclus.'}</span></td>
+                                </tr>
+                            })}
+                        </tbody>
+                    </table>
+                </div>
+            ))}
+            <p className="text-sm">Deux offres au même prix par mois ne coûtent pas nécessairement la même chose. Vérifiez les frais d’entrée, l’engagement et l’éligibilité de votre adresse avant de signer.</p>
+            <Link className="mt-4 inline-flex min-h-11 items-center font-bold underline" href="/eligibilite#fibre-iam">Vérifier les démarches d’éligibilité à votre adresse</Link>
+        </section>
+    )
 }
 
 export default async function FibreMaroc() {
@@ -58,6 +109,7 @@ export default async function FibreMaroc() {
                     <Link className="inline-flex min-h-12 items-center px-2 underline" href="/forfait-mobile-pas-cher">Comparer aussi les forfaits mobiles</Link>
                 </div>
             </section>
+            <FibreCostComparison />
             <section className="mx-auto max-w-5xl space-y-4 px-5 pb-16" aria-labelledby="conditions">
                 <h2 id="conditions" className="text-2xl font-bold">Que vérifier avant de choisir ?</h2>
                 <ol className="list-decimal space-y-2 pl-5 text-sm">
