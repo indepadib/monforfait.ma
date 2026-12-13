@@ -7,6 +7,8 @@ import Link from 'next/link'
 import { TrustBadges } from '@/components/TrustBadges'
 
 export const metadata: Metadata = {
+    alternates: { canonical: '/fibre-optique-casablanca' },
+    robots: { index: false, follow: true, googleBot: { index: false, follow: true } },
     title: 'Offres Fibre Optique Casablanca - Comparateur 2026 | MonForfait.ma',
     description: 'Comparez toutes les offres de fibre optique à Casablanca (Orange, Inwi, Maroc Telecom). Trouvez le meilleur forfait internet très haut débit pour votre adresse dès aujourd\'hui.',
     keywords: ['fibre optique casablanca', 'internet casablanca', 'orange fibre', 'inwi fibre', 'iam fibre', 'test éligibilité casablanca', 'comparateur fibre maroc'],

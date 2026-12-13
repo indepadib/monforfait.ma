@@ -25,9 +25,6 @@ export const metadata: Metadata = {
   keywords: ["forfait maroc", "internet fibre maroc", "iam", "inwi", "orange maroc", "comparateur telecom", "recharge", "facture"],
   authors: [{ name: "MonForfait.ma Team" }],
   creator: "MonForfait.ma",
-  alternates: {
-    canonical: '/',
-  },
   openGraph: {
     title: "MonForfait.ma - Comparateur Telecom Maroc",
     description: "Économisez sur votre forfait internet et mobile. Comparez en 2 clics.",
