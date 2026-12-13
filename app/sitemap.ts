@@ -10,6 +10,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '',
     '/offers',
     '/compare',
+    '/forfait-mobile-pas-cher',
+    '/fibre-optique-maroc',
+    '/operateurs/iam',
+    '/operateurs/inwi',
+    '/operateurs/orange',
     '/speedtest',
     '/eligibilite',
     '/observatoire',
@@ -20,7 +25,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/blog'
   ].map((route) => ({
     url: `${baseUrl}${route}`,
-    lastModified: new Date(),
     changeFrequency: 'weekly' as const,
     priority: route === '' ? 1 : 0.8,
   }));
@@ -57,7 +61,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       offerRoutes=plans.filter(plan=>/^[a-f0-9-]{36}$/i.test(plan.id)).map(plan=>({
         url:baseUrl+'/offres/'+plan.id,
         lastModified:plan.source_checked_at && Number.isFinite(Date.parse(plan.source_checked_at))
-          ?new Date(plan.source_checked_at):new Date(),
+          ?new Date(plan.source_checked_at):undefined,
         changeFrequency:'weekly' as const,
         priority:0.65
       }))
