@@ -49,6 +49,9 @@ export default async function OperatorPage({params}:Props){
     <p className="mt-9 text-sm uppercase font-bold tracking-widest text-blue-300">Comparaison indépendante</p>
     <h1 className="mt-4 text-4xl md:text-6xl font-black">Forfaits {config.name}</h1>
     <p className="mt-5 max-w-2xl text-zinc-300 text-lg">{config.description} MonForfait.ma ne représente pas officiellement cet opérateur et ne garantit pas de tarifs exclusifs.</p>
+    {config.dbName === 'Maroc Telecom' && (
+     <Link href="/eligibilite#fibre-iam" className="mt-4 inline-block text-blue-300 underline underline-offset-4">Comment vérifier l’éligibilité fibre IAM à votre adresse</Link>
+    )}
     <div className="flex flex-wrap gap-3 mt-7">
      <span className="inline-flex items-center gap-2 bg-white/10 rounded-xl px-4 py-3 text-sm"><Wifi className="w-4 h-4"/>{fibre} offre(s) internet</span>
      <span className="inline-flex items-center gap-2 bg-white/10 rounded-xl px-4 py-3 text-sm"><Smartphone className="w-4 h-4"/>{mobile} offre(s) mobile</span>

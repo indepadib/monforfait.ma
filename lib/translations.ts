@@ -587,7 +587,7 @@ export const translations: Record<'fr' | 'ar', Record<TranslationKeys, string>> 
     promo_bill_more_300: 'Plus de 300 DH / mois',
 
     // Eligibility Checker
-    elig_title: "Test d'Éligibilité National",
+    elig_title: "Demander une vérification de couverture",
     elig_subtitle: 'Quel est votre besoin principal à domicile ?',
     elig_need_fibre_title: 'Fibre Optique (Très Haut Débit)',
     elig_need_fibre_desc: 'Idéal pour le streaming et télétravail',
@@ -873,7 +873,7 @@ export const translations: Record<'fr' | 'ar', Record<TranslationKeys, string>> 
     elig_page_desc: "Décrivez votre besoin et votre adresse pour demander à un opérateur ou distributeur de confirmer la couverture. Aucun test technique instantané n'est effectué sur cette page.",
     elig_page_secure: "Transmission avec votre accord",
     elig_page_stat: "Éligibilité à confirmer",
-    elig_page_why: 'Pourquoi tester votre éligibilité ?',
+    elig_page_why: 'Comment fonctionne la demande ?',
     elig_page_reason1_title: "Clarifiez votre besoin",
     elig_page_reason1_desc: "Expliquez votre usage, votre ville et votre délai de raccordement.",
     elig_page_reason2_title: "Comparez les prix publics",
@@ -1054,7 +1054,7 @@ export const translations: Record<'fr' | 'ar', Record<TranslationKeys, string>> 
     promo_bill_more_300: 'أكثر من 300 درهم / شهرياً',
 
     // Eligibility Checker
-    elig_title: 'اختبار الأهلية الوطني للإنترنت',
+    elig_title: 'اطلب التحقق من تغطية عنوانك',
     elig_subtitle: 'ما هي حاجتك الأساسية لبيتكم ؟',
     elig_need_fibre_title: 'الألياف البصرية (صبيب فائق السرعة)',
     elig_need_fibre_desc: 'مثالي لمشاهدة الفيديوهات والعمل والتعليم عن بعد',
@@ -1340,7 +1340,7 @@ export const translations: Record<'fr' | 'ar', Record<TranslationKeys, string>> 
     elig_page_desc: "حدد حاجتك وعنوانك لطلب تأكيد التغطية من مشغل أو موزع. لا يجري هذا الموقع فحصاً تقنياً فورياً.",
     elig_page_secure: "مشاركة المعلومات بموافقتك",
     elig_page_stat: "التغطية تتطلب التأكيد",
-    elig_page_why: 'لماذا يجب فحص الأهلية والتغطية ؟',
+    elig_page_why: 'كيف يعمل طلب التحقق؟',
     elig_page_reason1_title: "وضح احتياجك",
     elig_page_reason1_desc: "حدد الاستخدام والمدينة والموعد المناسب للتركيب.",
     elig_page_reason2_title: "قارن الأسعار المعلنة",

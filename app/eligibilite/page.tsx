@@ -2,8 +2,9 @@ import { Metadata } from 'next';
 import EligibilityContent from './EligibilityContent';
 
 export const metadata: Metadata = {
-    title: "Test d'Éligibilité Fibre Optique & ADSL Maroc | MonForfait.ma",
-    description: "Vérifiez instantanément la couverture réseau de votre adresse (IAM, Orange, Inwi) et accédez aux offres secrètes réservées à votre quartier.",
+    title: "Éligibilité fibre IAM au Maroc : vérifier votre adresse",
+    description: "Fibre Maroc Telecom : découvrez comment faire vérifier votre adresse auprès d’IAM. Comparez aussi les offres et demandez un accompagnement, sans test instantané.",
+    alternates: { canonical: "/eligibilite" },
 };
 
 export default function EligibilityPage() {
