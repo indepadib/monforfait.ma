@@ -631,7 +631,7 @@ export const translations: Record<'fr' | 'ar', Record<TranslationKeys, string>> 
 
     // Offers Page
     offers_title: 'Toutes les offres au Maroc',
-    offers_subtitle: "{count} offres consultables • Tarifs publics indicatifs",
+    offers_subtitle: "Comparez les tarifs publics, sans inscription.",
     offers_filters: 'Filtres',
     offers_category: 'Catégorie',
     offers_all: 'Toutes',
@@ -1098,7 +1098,7 @@ export const translations: Record<'fr' | 'ar', Record<TranslationKeys, string>> 
 
     // Offers Page
     offers_title: 'جميع عروض الاتصالات في المغرب',
-    offers_subtitle: "{count} عرض متاح للمقارنة • أسعار استرشادية",
+    offers_subtitle: "قارن الأسعار المعلنة دون تسجيل.",
     offers_filters: 'تصفية العروض',
     offers_category: 'الصنف',
     offers_all: 'الكل',

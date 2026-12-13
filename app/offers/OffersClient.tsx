@@ -7,7 +7,6 @@ import { OfferCard, OfferProps } from '@/components/OfferCard'
 import Link from 'next/link'
 import {compareOffers,positiveFilter} from '@/lib/compare-offers'
 import { Filter, Search, ArrowUpDown, ChevronDown } from 'lucide-react'
-import { event as trackEvent } from '@/lib/analytics'
 import { useTranslation } from '@/lib/LocaleContext'
 import { useSearchParams } from 'next/navigation'
 
@@ -24,6 +23,7 @@ function OffersContent({initialOffers:offers,unavailable}:OfferPageProps) {
 
     const [category, setCategory] = useState(initialCategory)
     const [sort, setSort] = useState(initialSort)
+    const [showMobileFilters, setShowMobileFilters] = useState(false)
     const [searchQuery, setSearchQuery] = useState(searchParams.get('q')||'')
     const [budget,setBudget] = useState(positiveFilter(searchParams.get('budget')))
     const [operator,setOperator] = useState((searchParams.get('operator')||'').slice(0,60))
@@ -41,8 +41,8 @@ function OffersContent({initialOffers:offers,unavailable}:OfferPageProps) {
         if(category==='internet'&&tech)params.set('tech',tech)
         if(category==='mobile'&&dataMin!==null)params.set('dataMin',String(dataMin))
 
-        const newPath = `/offers${params.toString() ? `?${params.toString()}` : ''}`
-        if(window.location.pathname+window.location.search!==newPath)window.history.replaceState(null,'',newPath)
+        const newPath = `/offers${params.toString() ? `?${params.toString()}` : ''}${window.location.hash}`
+        if(window.location.pathname+window.location.search+window.location.hash!==newPath)window.history.replaceState(null,'',newPath)
     }, [category, sort, searchQuery, budget, operator, dataMin, tech])
 
     const filteredOffers = compareOffers(offers,{category,search:searchQuery,operator,budget,dataMin:category==='mobile'?dataMin:null,sort,tech:category==='internet'?tech:undefined})
@@ -52,21 +52,21 @@ function OffersContent({initialOffers:offers,unavailable}:OfferPageProps) {
             <Navigation />
 
             {/* Header & Quick Filter */}
-            <div className="bg-[#0A0F1C] pt-32 pb-16 relative overflow-hidden">
+            <div className="bg-[#0A0F1C] pt-24 pb-6 md:pt-32 md:pb-16 relative overflow-hidden">
                 <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:32px_32px]"></div>
                 <div className="absolute top-[-20%] left-[-10%] w-[500px] h-[500px] bg-blue-600/20 rounded-full blur-[120px] pointer-events-none"></div>
 
                 <div className="max-w-7xl mx-auto px-4 relative z-10">
-                    <div className="text-center mb-12">
-                        <h1 className="text-4xl md:text-5xl font-black text-white mb-4">
+                    <div className="text-center md:mb-12">
+                        <h1 className="text-3xl md:text-5xl font-black text-white mb-2 md:mb-4">
                             {t('offers_title_all')}
                         </h1>
-                        <p className="text-xl text-zinc-400">
+                        <p className="text-base md:text-xl text-zinc-400">
                             {t('offers_subtitle')}
                         </p>
                     </div>
 
-                    <div className="max-w-4xl mx-auto">
+                    <div className="hidden md:block max-w-4xl mx-auto">
                         <HeroQuickFilter onFilter={(filters) => {
                             if (filters.category) setCategory(filters.category)
                             setBudget(positiveFilter(filters.maxPrice))
@@ -77,10 +77,18 @@ function OffersContent({initialOffers:offers,unavailable}:OfferPageProps) {
             </div>
 
             {/* Main Content */}
-            <div className="max-w-7xl mx-auto px-4 py-12">
-                <div className="flex flex-col lg:flex-row gap-8">
+            <div className="max-w-7xl mx-auto px-4 py-4 md:py-12">
+                <div className="flex flex-col lg:flex-row gap-4 lg:gap-8">
+                    <div className="flex flex-wrap items-center gap-2 lg:hidden" aria-label={isRtl?'خيارات المقارنة':'Options de comparaison'}>
+                        {[{id:'mobile',label:isRtl?'الهاتف المحمول':'Mobile'},{id:'internet',label:isRtl?'الإنترنت':'Internet'}].map(tab => (
+                            <button type="button" key={tab.id} aria-pressed={category===tab.id} onClick={()=>{setCategory(tab.id);setTech('')}}
+                              className={`min-h-11 rounded-lg border px-3 text-sm font-semibold ${category===tab.id?'bg-blue-700 text-white':'bg-white text-zinc-900 dark:bg-zinc-900 dark:text-white'}`}>{tab.label}</button>
+                        ))}
+                        <button type="button" aria-expanded={showMobileFilters} aria-controls="filtres-offres" onClick={()=>setShowMobileFilters(v=>!v)}
+                          className="min-h-11 rounded-lg border px-3 text-sm font-semibold">{t('offers_filters')}</button>
+                    </div>
                     {/* Sidebar Filters */}
-                    <div className="w-full lg:w-64 shrink-0">
+                    <div id="filtres-offres" className={`${showMobileFilters?'block':'hidden'} lg:block w-full lg:w-64 shrink-0`}>
                         <div className="bg-white dark:bg-zinc-900 p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 sticky top-24">
                             <div className={`flex items-center gap-2 mb-6 ${isRtl ? 'flex-row-reverse' : ''}`}>
                                 <Filter className="w-5 h-5 text-blue-600" />

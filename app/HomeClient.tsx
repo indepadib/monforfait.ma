@@ -4,108 +4,79 @@ import { ComparisonSection } from '@/components/ComparisonSection';
 import { FAQ } from '@/components/FAQ';
 import { Navigation } from '@/components/Navigation';
 import Link from 'next/link';
-import { Sparkles, Target, Shield, Clock, ArrowRight } from 'lucide-react';
+import { mobileOffersHref, fibreOffersHref } from '@/lib/offer-entry';
+import { Target, Shield, Clock, Sparkles, ChevronRight, Smartphone, Wifi, LockKeyhole } from 'lucide-react';
 import { BLOG_POSTS } from '@/lib/blog-data';
 import { TrustBadges } from '@/components/TrustBadges';
 import { B2BBanner } from '@/components/B2BBanner';
-import { HeroQuickFilter } from '@/components/HeroQuickFilter';
-import { PromoUnlockerForm } from '@/components/PromoUnlockerForm';
 import { ScamDetector } from '@/components/ScamDetector';
 import { PartnerLogos } from '@/components/PartnerLogos';
 import { useTranslation } from '@/lib/LocaleContext';
 
 export function HomeClient() {
   const { t, isRtl } = useTranslation();
+  const tr = (fr: string, ar: string) => isRtl ? ar : fr;
+  const choices = [
+    {
+      href: mobileOffersHref, icon: Smartphone, label: tr('Comparer les forfaits mobiles', 'قارن عروض الهاتف المحمول'),
+      title: tr('Forfait mobile', 'اشتراك الهاتف المحمول'), detail: tr('Gigas, appels et prix par mois', 'البيانات والمكالمات والسعر الشهري'),
+      intent: tr('POUR MON TÉLÉPHONE', 'لهاتفي'), accent: 'text-blue-100', iconClass: 'bg-blue-500/25 text-blue-100'
+    },
+    {
+      href: fibreOffersHref, icon: Wifi, label: tr('Comparer les offres fibre', 'قارن عروض الألياف'),
+      title: tr('Fibre à la maison', 'الألياف في المنزل'), detail: tr('Débit et prix par mois', 'السرعة والسعر الشهري'),
+      intent: tr('POUR MON LOGEMENT', 'لمنزلي'), accent: 'text-teal-100', iconClass: 'bg-teal-500/25 text-teal-100'
+    }
+  ];
 
   return (
     <main className="min-h-screen bg-white dark:bg-black font-sans">
       {/* Navigation */}
       <Navigation />
 
-      {/* Hero Section - Premium 2-Column Layout */}
-      <div className="relative overflow-hidden bg-[#0A0F1C] text-white">
-        {/* Animated Premium Background */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:32px_32px]"></div>
-        <div className="absolute top-[-20%] left-[-10%] w-[800px] h-[800px] bg-blue-600/20 rounded-full blur-[120px] pointer-events-none"></div>
-        <div className="absolute bottom-[-20%] right-[-10%] w-[600px] h-[600px] bg-blue-600/10 rounded-full blur-[100px] pointer-events-none"></div>
+      <section className="relative overflow-hidden bg-[#0A0F1C] text-white" dir={isRtl ? 'rtl' : 'ltr'} aria-labelledby="home-offers-title">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,#1d418b_0%,transparent_65%)] opacity-55" />
+        <div className="relative mx-auto grid max-w-6xl gap-6 px-5 pb-7 pt-8 sm:px-8 lg:grid-cols-[1fr_0.92fr] lg:items-center lg:gap-16 lg:py-19">
+          <div>
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.15em] text-blue-200">
+              {tr('Comparateur indépendant · Maroc', 'مقارنة مستقلة · المغرب')}
+            </p>
+            <h1 id="home-offers-title" className="max-w-[15ch] text-[clamp(2.2rem,6vw,4.5rem)] font-black leading-[1.06] tracking-[-0.045em]">
+              {tr('Les prix d’abord.', 'الأسعار أولاً.')}
+              <span className="mt-1 block text-blue-300">{tr('Votre numéro, seulement si vous le voulez.', 'ورقم هاتفك فقط إذا رغبت.')}</span>
+            </h1>
+            <p className="mt-4 max-w-md text-[0.95rem] leading-relaxed text-slate-200 md:text-base">
+              {tr('Comparez gratuitement les forfaits mobiles et la fibre au Maroc, sans inscription.', 'قارن اشتراكات الهاتف المحمول والألياف في المغرب مجاناً ودون تسجيل.')}
+            </p>
+          </div>
 
-        <div className="max-w-7xl mx-auto px-4 py-12 md:py-20 lg:py-24 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
-            
-            {/* Left Column: Text & Hook */}
-            <div className={`text-center ${isRtl ? 'lg:text-right' : 'lg:text-left'}`}>
-              <p className="mb-6 text-sm text-blue-200 font-semibold tracking-wide">
-                Offres Internet et mobile au Maroc · Comparaison gratuite
-              </p>
-
-              {/* SEO Surtitle */}
-              <div className={`inline-flex items-center gap-2 px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs font-semibold text-blue-300 mb-6 uppercase tracking-wider ${isRtl ? 'flex-row-reverse' : ''}`}>
-                <Target className="w-3 h-3" />
-                {t('hero_surtitle')}
-              </div>
-
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight mb-6 leading-[1.15]">
-                {t('hero_title_normal')} <br className="hidden sm:block" />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 to-sky-300">
-                  {t('hero_title_highlight')}
+          <div className="grid gap-2.5">
+            <p className="text-xs font-bold uppercase tracking-[0.13em] text-slate-300">{tr('Que cherchez-vous ?', 'عمّ تبحث؟')}</p>
+            {choices.map(({ href, label, title, detail, intent, icon: Icon, accent, iconClass }) => (
+              <Link key={href} href={href} aria-label={label} className="group grid min-h-[5.5rem] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-2xl border border-white/20 bg-slate-900/90 px-3.5 py-3 text-start shadow-[0_7px_22px_#00000025] hover:border-blue-300 hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300 motion-safe:transition-colors sm:gap-4 sm:px-4">
+                <span aria-hidden="true" className={`grid h-11 w-11 place-items-center rounded-xl ${iconClass}`}><Icon className="h-5 w-5" /></span>
+                <span className="min-w-0">
+                  <span className={`block text-[0.63rem] font-bold tracking-wide ${accent}`}>{intent}</span>
+                  <span className="block text-lg font-black leading-tight sm:text-xl">{title}</span>
+                  <span className="block text-xs leading-snug text-slate-300 sm:text-sm">{detail}</span>
                 </span>
-              </h1>
-
-              <p className="text-lg md:text-xl text-zinc-300 max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed font-normal">
-                {t('hero_desc')}
-              </p>
-
-              {/* Social Proof & Trust Badges */}
-              <div className="flex flex-col gap-6 mt-8">
-                <div className="text-sm text-zinc-300">
-                  Comparez les offres, puis demandez une mise en relation avec votre accord explicite.
-                  Les prix et l'éligibilité réelle restent à confirmer auprès des opérateurs.
-                </div>
-
-                {/* Trust Icons Row */}
-                <div className={`flex flex-wrap items-center justify-center ${isRtl ? 'lg:justify-end flex-row-reverse' : 'lg:justify-start'} gap-4 sm:gap-6 text-xs font-bold text-zinc-400 uppercase tracking-wider`}>
-                  <div className={`flex items-center gap-2 ${isRtl ? 'flex-row-reverse' : ''}`}>
-                    <Shield className="w-4 h-4 text-green-400" />
-                    {t('hero_free')}
-                  </div>
-                  <div className="hidden sm:block w-1 h-1 rounded-full bg-zinc-700"></div>
-                  <div className={`flex items-center gap-2 ${isRtl ? 'flex-row-reverse' : ''}`}>
-                    <Sparkles className="w-4 h-4 text-blue-300" />
-                    {t('hero_no_commitment')}
-                  </div>
-                  <div className="hidden sm:block w-1 h-1 rounded-full bg-zinc-700"></div>
-                  <div className={`flex items-center gap-2 ${isRtl ? 'flex-row-reverse' : ''}`}>
-                    <Clock className="w-4 h-4 text-blue-400" />
-                    {t('hero_speed')}
-                  </div>
-                </div>
-              </div>
-
-              <div className={`flex flex-wrap justify-center ${isRtl ? 'lg:justify-end flex-row-reverse' : 'lg:justify-start'} gap-4 mt-8`}>
-                <Link 
-                  href="/eligibilite" 
-                  className={`bg-blue-600 hover:bg-blue-700 text-white font-bold px-8 py-4 rounded-xl flex items-center justify-center gap-2 transform transition-all hover:scale-105 active:scale-95 shadow-lg shadow-blue-500/20 ${isRtl ? 'flex-row-reverse' : ''}`}
-                >
-                  {t('hero_btn_check')} <ArrowRight className={`w-5 h-5 ${isRtl ? 'rotate-180' : ''}`} />
-                </Link>
-                <a 
-                  href="#comparateur" 
-                  className="bg-white/10 hover:bg-white/20 text-white font-bold px-8 py-4 rounded-xl border border-white/10 flex items-center justify-center gap-2 transition-all active:scale-95"
-                >
-                  {t('hero_btn_offers')}
-                </a>
-              </div>
+                <ChevronRight aria-hidden="true" className={`h-5 w-5 text-blue-200 ${isRtl ? 'rotate-180' : ''}`} />
+              </Link>
+            ))}
+            <div className="mt-2 flex items-start gap-2 text-xs text-slate-300">
+              <LockKeyhole aria-hidden="true" className="mt-px h-4 w-4 shrink-0 text-blue-200" />
+              <span>{tr('Tarifs publics indicatifs. Contact uniquement à votre demande.', 'الأسعار المعلنة استرشادية، والتواصل فقط بطلب منك.')}</span>
             </div>
-
-
-            {/* Right Column: Interactive Hook (Aggressive Trap) */}
-            <div className={`relative z-20 mx-auto w-full max-w-lg lg:max-w-full ${isRtl ? 'lg:pr-10' : 'lg:pl-10'}`}>
-               <ScamDetector />
-            </div>
-
+            <Link href="/eligibilite" className="justify-self-start py-1 text-xs font-semibold text-blue-200 underline underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300">
+              {tr('Demander une vérification de couverture', 'اطلب التحقق من تغطية الإنترنت')}
+            </Link>
           </div>
         </div>
-      </div>
+      </section>
+
+      <section className="mx-auto w-full max-w-3xl px-5 pt-6 sm:px-8 sm:pt-10">
+        <ScamDetector />
+      </section>
 
       <PartnerLogos />
 
