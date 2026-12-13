@@ -6,7 +6,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Calendar, User, ArrowRight, Tag } from 'lucide-react';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
-import { BLOG_POSTS } from '@/lib/blog-data';
+import { BLOG_POSTS, REVIEWED_TELECOM_GUIDES } from '@/lib/blog-data';
 import { supabase } from '@/lib/supabaseClient';
 
 export default function BlogIndexClient() {
@@ -37,7 +37,8 @@ export default function BlogIndexClient() {
             },
             tags: dbPost.tags || []
           }));
-          setPosts(formattedPosts);
+          const reviewedSlugs = new Set(REVIEWED_TELECOM_GUIDES.map(post => post.slug));
+          setPosts([...REVIEWED_TELECOM_GUIDES, ...formattedPosts.filter(post => !reviewedSlugs.has(post.slug))]);
         }
       } catch (err) {
         console.error("Error fetching blogs from DB", err);
@@ -91,7 +92,7 @@ export default function BlogIndexClient() {
                 <div className="flex items-center gap-4 text-xs text-zinc-500 mb-4">
                   <div className="flex items-center gap-1">
                     <Calendar className="w-3 h-3" />
-                    {new Date(post.date).toLocaleDateString('fr-MA')}
+                    {new Date(post.reviewedOn || post.date).toLocaleDateString('fr-MA', { timeZone: 'UTC' })}
                   </div>
                   <div className="flex items-center gap-1">
                     <User className="w-3 h-3" />
