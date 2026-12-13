@@ -1,6 +1,6 @@
 import { MetadataRoute } from 'next';
 import { supabase } from '@/lib/supabaseClient';
-import { BLOG_POSTS } from '@/lib/blog-data';
+import { BLOG_POSTS, REVIEWED_TELECOM_GUIDES } from '@/lib/blog-data';
 export const dynamic = 'force-dynamic';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -29,26 +29,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: route === '' ? 1 : 0.8,
   }));
 
-  // Fetch blogs for dynamic sitemap
-  let blogRoutes: any[] = [];
+  // Prefer verified revisions for these guides without altering DB-authored posts.
+  let blogs = BLOG_POSTS.map(post => ({ slug: post.slug, date: post.reviewedOn || post.date }));
   try {
-    const { data: blogs } = await supabase.from('blogs').select('slug, published_at');
-    if (blogs && blogs.length > 0) {
-      blogRoutes = blogs.map((blog) => ({
-        url: `${baseUrl}/blog/${blog.slug}`,
-        lastModified: new Date(blog.published_at),
-        changeFrequency: 'weekly' as const,
-        priority: 0.7,
-      }));
-    } else {
-      blogRoutes = BLOG_POSTS.map((blog) => ({
-        url: `${baseUrl}/blog/${blog.slug}`,
-        lastModified: new Date(blog.date),
-        changeFrequency: 'weekly' as const,
-        priority: 0.7,
-      }));
+    const { data } = await supabase.from('blogs').select('slug, published_at');
+    if (data?.length) {
+      const reviewed = REVIEWED_TELECOM_GUIDES.map(post => ({ slug: post.slug, date: post.reviewedOn || post.date }));
+      const reviewedSlugs = new Set(reviewed.map(post => post.slug));
+      blogs = [...reviewed, ...data.filter(post => !reviewedSlugs.has(post.slug))
+        .map(post => ({ slug: post.slug, date: post.published_at }))];
     }
-  } catch(e) {}
+  } catch {}
+  const blogRoutes: MetadataRoute.Sitemap = blogs.map(post => ({
+    url: `${baseUrl}/blog/${post.slug}`,
+    lastModified: post.date && Number.isFinite(Date.parse(post.date)) ? new Date(post.date) : undefined,
+    changeFrequency: 'weekly',
+    priority: 0.7,
+  }));
 
   // Only active, published and sourced tariffs belong in the sitemap.
   // Individual offer pages are routable at /offres/<uuid> and can be crawled.
