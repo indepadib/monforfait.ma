@@ -40,8 +40,22 @@ export default function EligibilityContent() {
                 </div>
             </div>
 
-            {/* Negative Margin Scanner Form */}
-            <div className="max-w-5xl mx-auto px-4 -mt-20 relative z-20">
+            <section id="fibre-iam" aria-labelledby="fibre-iam-heading" className="max-w-5xl mx-auto px-4 -mt-20 relative z-20 mb-8">
+                <div className="rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5 md:p-7 shadow-sm">
+                    <h2 id="fibre-iam-heading" className="text-xl font-black text-zinc-900 dark:text-white">
+                        {isRtl ? 'التحقق من توفر ألياف اتصالات المغرب' : 'Vérifier la fibre Maroc Telecom (IAM)'}
+                    </h2>
+                    <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                        {isRtl ? 'جهّز عنوان التركيب الكامل، مع رقم الهاتف الثابت إن كان لديك. اتصل باتصالات المغرب أو توجّه إلى وكالة لتأكيد إمكانية الربط. التغطية في الحي لا تعني بالضرورة أن المبنى قابل للربط.' : 'Préparez l’adresse complète de raccordement et, si vous en avez un, votre numéro de fixe. Contactez Maroc Telecom ou rendez-vous en agence pour confirmer si votre logement est raccordable. Un quartier couvert ne garantit pas le raccordement de votre immeuble.'}
+                    </p>
+                    <div className="flex flex-wrap gap-x-5 gap-y-3 mt-4 text-sm font-semibold">
+                        <a className="underline underline-offset-4 text-blue-700 dark:text-blue-300" href="tel:124">{isRtl ? 'اتصل بخدمة الألياف: 124' : 'Appeler le service fibre : 124'}</a>
+                        <a className="underline underline-offset-4 text-blue-700 dark:text-blue-300" href="https://www.iam.ma/ou-nous-trouver">{isRtl ? 'ابحث عن وكالة اتصالات المغرب' : 'Trouver une agence IAM'}</a>
+                        <a className="underline underline-offset-4 text-blue-700 dark:text-blue-300" href="https://www.iam.ma/fibre-optique">{isRtl ? 'عروض الألياف الرسمية' : 'Voir les offres fibre sur iam.ma'}</a>
+                    </div>
+                </div>
+            </section>
+            <div className="max-w-5xl mx-auto px-4">
                 <EligibilityChecker />
             </div>
 

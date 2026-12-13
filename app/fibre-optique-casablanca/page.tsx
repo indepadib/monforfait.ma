@@ -52,17 +52,17 @@ export default function FibreCasablancaPage() {
                             La Fibre Optique à <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">Casablanca</span>
                         </h1>
                         <p className="text-xl text-zinc-300 mb-8 max-w-2xl leading-relaxed">
-                            Bourgogne, Maarif, Sidi Maarouf, Anfa... Découvrez les meilleures offres fibre de Maroc Telecom, Orange et Inwi disponibles dans votre quartier.
+                            Bourgogne, Maarif, Sidi Maarouf, Anfa... Comparez les offres fibre de Maroc Telecom, Orange et inwi. Le raccordement reste à confirmer à votre adresse.
                         </p>
                         
                         <div className="flex flex-col sm:flex-row items-center gap-4 mb-8">
                             <div className="flex items-center gap-2 text-sm font-medium">
                                 <CheckCircle2 className="w-5 h-5 text-green-400" />
-                                +300 quartiers couverts
+                                Couverture à confirmer par adresse
                             </div>
                             <div className="flex items-center gap-2 text-sm font-medium">
                                 <CheckCircle2 className="w-5 h-5 text-green-400" />
-                                Jusqu'à 200 Méga
+                                Tarifs publics à comparer
                             </div>
                         </div>
                     </div>
@@ -92,13 +92,13 @@ export default function FibreCasablancaPage() {
                     <div className="bg-blue-50 dark:bg-blue-900/10 p-8 rounded-3xl my-10 border border-blue-100 dark:border-blue-900/30">
                         <h3 className="flex items-center gap-3 mt-0 text-blue-900 dark:text-blue-100">
                             <Wifi className="w-8 h-8 text-blue-600 dark:text-blue-400" />
-                            Test d'éligibilité gratuit
+                            Demander une vérification de couverture
                         </h3>
                         <p className="text-blue-800 dark:text-blue-200">
-                            Ne perdez pas de temps à appeler chaque opérateur. Remplissez notre formulaire rapide et nous vous dirons immédiatement quelle est la meilleure offre disponible à votre adresse exacte (Rue, Immeuble).
+                            La présence de la fibre dans votre quartier ne garantit pas le raccordement de votre immeuble. Consultez les démarches officielles ou demandez une vérification accompagnée.
                         </p>
-                        <Link href="/quiz" className="inline-flex mt-4 items-center justify-center px-6 py-3 border border-transparent text-base font-bold rounded-xl text-white bg-blue-600 hover:bg-blue-700 transition-colors">
-                            Vérifier mon adresse à Casablanca
+                        <Link href="/eligibilite#fibre-iam" className="inline-flex mt-4 items-center justify-center px-6 py-3 border border-transparent text-base font-bold rounded-xl text-white bg-blue-600 hover:bg-blue-700 transition-colors">
+                            Voir les démarches de vérification
                         </Link>
                     </div>
                 </article>
