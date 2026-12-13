@@ -19,7 +19,7 @@ function speed(value?: number) {
 }
 
 
-const formatDh = (value: number) => new Intl.NumberFormat('fr-MA').format(value) + ' DH'
+const formatDh = (value: number) => new Intl.NumberFormat('fr-FR').format(value) + ' DH'
 
 function FibreCostComparison() {
     if (Date.now() > Date.parse(fibreCostReviewBy)) {
