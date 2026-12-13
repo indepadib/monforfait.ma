@@ -78,6 +78,11 @@ export function HomeClient() {
         <ScamDetector />
       </section>
 
+      <nav aria-label={tr('Comparatifs par abonnement', 'مقارنات حسب الاشتراك')} className="mx-auto flex max-w-3xl flex-wrap gap-5 px-5 py-7 text-sm font-semibold text-blue-700 dark:text-blue-300 sm:px-8">
+        <Link className="underline underline-offset-4" href="/fibre-optique-maroc">{tr('Prix et débits de la fibre au Maroc', 'أسعار وسرعات الألياف في المغرب')}</Link>
+        <Link className="underline underline-offset-4" href="/forfait-mobile-pas-cher">{tr('Forfaits mobiles par prix', 'اشتراكات الهاتف حسب السعر')}</Link>
+      </nav>
+
       <PartnerLogos />
 
 
