@@ -1,5 +1,6 @@
 'use client'
 import Link from 'next/link'
+import {mobileOffersHref, fibreOffersHref} from '@/lib/offer-entry'
 import {Navigation} from '@/components/Navigation'
 import {OfferCard,type OfferProps} from '@/components/OfferCard'
 import {useTranslation} from '@/lib/LocaleContext'
@@ -8,14 +9,17 @@ import {ArrowLeft,ExternalLink,ShieldCheck,Wifi,Smartphone,CalendarCheck,Info} f
 export default function OfferDetailsContent({offer}:{offer:OfferProps}){
  const {isRtl,locale}=useTranslation()
  const ar=locale==='ar'
+ const mobile=offer.category==='mobile'
+ const fibre=!mobile&&/fibr|ftth/i.test(offer.technology||'')
+ const returnHref=mobile?mobileOffersHref:fibre?fibreOffersHref:'/offers?category=internet'
  const provider=offer.operator_name.toLowerCase()
  const operatorSlug=provider.includes('inwi')?'inwi':provider.includes('orange')?'orange':'iam'
  return <main className="min-h-screen bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-white" dir={isRtl?'rtl':'ltr'}>
   <Navigation/>
   <header className="bg-zinc-950 px-5 pt-28 pb-16 text-white">
    <div className="max-w-6xl mx-auto">
-    <Link href="/offers" className="inline-flex gap-2 items-center text-blue-300 text-sm">
-     <ArrowLeft className="w-4 h-4"/>{ar?'كل العروض':'Toutes les offres'}
+    <Link href={returnHref} className="inline-flex min-h-11 gap-2 items-center text-blue-300 text-sm">
+     <ArrowLeft className={`w-4 h-4 ${isRtl?'rotate-180':''}`}/>{mobile?(ar?'العودة إلى عروض الهاتف المحمول':'Retour aux forfaits mobiles'):fibre?(ar?'العودة إلى عروض الألياف':'Retour aux offres fibre'):(ar?'العودة إلى عروض الإنترنت':'Retour aux offres Internet')}
     </Link>
     <p className="mt-8 uppercase font-bold tracking-widest text-xs text-blue-300">{ar?'عرض مرجعي':'Fiche tarifaire sourcée'}</p>
     <h1 className="mt-4 text-4xl md:text-6xl font-black">{offer.title}</h1>

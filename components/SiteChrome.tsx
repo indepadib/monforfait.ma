@@ -11,12 +11,13 @@ import {StickyMobileFooter} from '@/components/StickyMobileFooter'
 export function SiteChrome(){
  const pathname=usePathname()
  if(pathname==='/widget')return null
+ const comparisonPage=pathname==='/'||pathname==='/offers'||pathname==='/forfait-mobile-pas-cher'||pathname.startsWith('/offres/')
  return <>
   <AgentChatbot/>
   <Footer/>
   <CookieConsent/>
   <ConsentControlledScripts/>
   <CompareBar/>
-  <StickyMobileFooter/>
+  {!comparisonPage&&<StickyMobileFooter/>}
  </>
 }

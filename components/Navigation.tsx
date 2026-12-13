@@ -1,6 +1,7 @@
 'use client'
 import {useEffect,useState} from 'react'
 import Link from 'next/link'
+import {mobileOffersHref, fibreOffersHref} from '@/lib/offer-entry'
 import {usePathname} from 'next/navigation'
 import {useTranslation} from '@/lib/LocaleContext'
 import {ArrowUpRight,Menu,X,Globe2,ShieldCheck} from 'lucide-react'
@@ -18,8 +19,9 @@ export function Navigation(){
  },[])
  const tr=(fr:string,arabic:string)=>ar?arabic:fr
  const navItems=[
+  {href:mobileOffersHref,fr:'Forfaits mobiles',ar:'عروض الهاتف المحمول'},
+  {href:fibreOffersHref,fr:'Offres fibre',ar:'عروض الألياف'},
   {href:'/offers',fr:'Toutes les offres',ar:'كل العروض'},
-  {href:'/quiz',fr:'Trouver mon forfait',ar:'ابحث عن اشتراكي'},
   {href:'/suivi',fr:'Suivre ma demande',ar:'تتبع طلبي'},
   {href:'/partenaires',fr:'Partenaires',ar:'الشركاء'}
  ]
