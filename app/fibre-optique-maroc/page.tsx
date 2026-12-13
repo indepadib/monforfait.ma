@@ -23,12 +23,12 @@ const formatDh = (value: number) => new Intl.NumberFormat('fr-FR').format(value)
 
 function FibreCostComparison() {
     if (Date.now() > Date.parse(fibreCostReviewBy)) {
-        return <p className="mx-auto max-w-5xl px-5 py-6 text-sm">Ce relevé des frais d’entrée n’est plus assez récent. Consultez les fiches opérateurs pour obtenir le coût complet.</p>
+        return <p id="cout-fibre" className="mx-auto max-w-5xl scroll-mt-24 px-5 py-6 text-sm">Ce relevé des frais d’entrée n’est plus assez récent. Consultez les fiches opérateurs pour obtenir le coût complet.</p>
     }
 
     return (
         <section className="mx-auto max-w-5xl px-5 py-8" aria-labelledby="cout-fibre">
-            <h2 id="cout-fibre" className="text-2xl font-bold">Fibre 100 ou 200 Mbit/s : que payez-vous sur 12 mois ?</h2>
+            <h2 id="cout-fibre" className="scroll-mt-24 text-2xl font-bold">Fibre 100 ou 200 Mbit/s : que payez-vous sur 12 mois ?</h2>
             <p className="mt-2 text-sm">Tarifs résidentiels relevés le <time dateTime={fibreCostCheckedOn}>13 décembre 2026</time>. Le coût standard couvre douze mensualités et les frais chiffrés ; il ne correspond pas forcément à la première facture. Travaux, promotions et options sont exclus.</p>
             {([100, 200] as const).map(speed => (
                 <div key={speed} className="my-5 overflow-x-auto rounded-xl border border-zinc-200 dark:border-zinc-800">
@@ -62,6 +62,21 @@ function FibreCostComparison() {
                     </table>
                 </div>
             ))}
+            <div className="my-6 grid gap-4 md:grid-cols-2">
+                <article className="rounded-xl border border-zinc-200 p-4 dark:border-zinc-800">
+                    <h3 className="font-bold">Déjà client ADSL ou i-dar chez inwi ?</h3>
+                    <p className="mt-2 text-sm">Pour ces migrations, inwi annonce 0 DH de mise en service et de routeur. Avec les mensualités affichées, comptez 4 188 DH à 100 Mbit/s ou 5 388 DH à 200 Mbit/s pour douze mois, hors options. Ne transposez pas ces frais à une nouvelle souscription.</p>
+                    <p className="mt-2 flex flex-wrap gap-x-4 text-sm">
+                        <a className="inline-flex min-h-11 items-center underline" href="https://inwi.ma/fr/particuliers/offres-internet/migration/adsl-vers-fibre">Conditions de migration ADSL</a>
+                        <a className="inline-flex min-h-11 items-center underline" href="https://inwi.ma/fr/particuliers/offres-internet/migration/idar-vers-fibre">Conditions de migration i-dar</a>
+                    </p>
+                </article>
+                <article className="rounded-xl border border-zinc-200 p-4 dark:border-zinc-800">
+                    <h3 className="font-bold">Pourquoi la première facture Orange peut différer ?</h3>
+                    <p className="mt-2 text-sm">Orange calcule le premier abonnement au prorata depuis l’activation. Cette première facture ne permet donc pas, à elle seule, de comparer le coût sur douze mois.</p>
+                    <a className="mt-2 inline-flex min-h-11 items-center text-sm underline" href="https://www.orange.ma/Assistance/Equipement-internet/la-fibre">Comprendre la première facture Orange</a>
+                </article>
+            </div>
             <p className="text-sm">Deux offres au même prix par mois ne coûtent pas nécessairement la même chose. Vérifiez les frais d’entrée, l’engagement et l’éligibilité de votre adresse avant de signer.</p>
             <Link className="mt-4 inline-flex min-h-11 items-center font-bold underline" href="/eligibilite#fibre-iam">Vérifier les démarches d’éligibilité à votre adresse</Link>
         </section>
@@ -81,6 +96,10 @@ export default async function FibreMaroc() {
                 <div className="mx-auto max-w-5xl">
                     <h1 className="text-4xl font-black md:text-5xl">Fibre optique au Maroc : comparez prix et débits</h1>
                     <p className="mt-4 max-w-2xl text-zinc-300">Abonnements grand public, classés par mensualité. Les tarifs proviennent des opérateurs et se comparent sans numéro de téléphone.</p>
+                    <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1">
+                        <a className="inline-flex min-h-11 items-center rounded-xl bg-blue-700 px-4 font-bold text-white" href="#cout-fibre">Voir le coût sur 12 mois</a>
+                        <Link className="inline-flex min-h-11 items-center underline" href="/eligibilite">Vérifier les démarches d’éligibilité</Link>
+                    </div>
                 </div>
             </header>
             <section className="mx-auto max-w-5xl px-5 py-8" aria-labelledby="tarifs">
