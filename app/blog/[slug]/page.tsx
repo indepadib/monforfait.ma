@@ -6,7 +6,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Navigation } from '@/components/Navigation'
-import { BLOG_POSTS, BlogPost } from '@/lib/blog-data'
+import { BLOG_POSTS, REVIEWED_TELECOM_GUIDES } from '@/lib/blog-data'
 import { Calendar, User, ChevronLeft, Share2 } from 'lucide-react'
 import { Breadcrumbs } from '@/components/Breadcrumbs'
 
@@ -18,9 +18,9 @@ type Props = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const resolvedParams = await params
-    let post: any = null
+    let post: any = REVIEWED_TELECOM_GUIDES.find(p => p.slug === resolvedParams.slug)
     
-    try {
+    if (!post) try {
         const { data } = await supabase.from('blogs').select('*').eq('slug', resolvedParams.slug).single()
         if (data) {
             post = {
@@ -40,14 +40,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     if (!post) return {}
 
     return {
-        title: `${post.title} | Blog MonForfait.ma`,
+        title: `${post.title}`,
         description: post.excerpt,
+        alternates: { canonical: `/blog/${resolvedParams.slug}` },
         openGraph: {
             title: post.title,
             description: post.excerpt,
             images: [post.coverImage],
             type: 'article',
             publishedTime: post.date,
+            modifiedTime: post.reviewedOn || post.date,
             authors: [post.author.name],
         }
     }
@@ -61,9 +63,9 @@ export async function generateStaticParams() {
 
 export default async function BlogPostPage({ params }: Props) {
     const resolvedParams = await params
-    let post: any = null
+    let post: any = REVIEWED_TELECOM_GUIDES.find(p => p.slug === resolvedParams.slug)
     
-    try {
+    if (!post) try {
         const { data } = await supabase.from('blogs').select('*').eq('slug', resolvedParams.slug).single()
         if (data) {
             post = {
@@ -95,9 +97,9 @@ export default async function BlogPostPage({ params }: Props) {
         description: post.excerpt,
         image: post.coverImage,
         datePublished: post.date,
-        dateModified: post.date,
+        dateModified: post.reviewedOn || post.date,
         author: {
-            '@type': 'Person',
+            '@type': post.reviewedOn ? 'Organization' : 'Person',
             name: post.author.name,
         },
         publisher: {
@@ -127,7 +129,7 @@ export default async function BlogPostPage({ params }: Props) {
 
             <script
                 type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
             />
 
             <article className="max-w-4xl mx-auto px-4 py-12">
@@ -159,7 +161,7 @@ export default async function BlogPostPage({ params }: Props) {
                         </div>
                         <div className="flex items-center gap-2">
                             <Calendar className="w-4 h-4" />
-                            {new Date(post.date).toLocaleDateString('fr-MA', { year: 'numeric', month: 'long', day: 'numeric' })}
+                            {post.reviewedOn ? 'Vérifié le ' : ''}{new Date(post.reviewedOn || post.date).toLocaleDateString('fr-MA', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}
                         </div>
                     </div>
                 </header>
