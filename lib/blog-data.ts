@@ -1,9 +1,12 @@
+import { REVIEWED_TELECOM_GUIDES } from './reviewed-telecom-guides'
+
 export interface BlogPost {
   slug: string;
   title: string;
   excerpt: string;
   coverImage: string;
   date: string;
+  reviewedOn?: string;
   author: {
     name: string;
     role: string;
@@ -14,7 +17,7 @@ export interface BlogPost {
   content: string;
 }
 
-export const BLOG_POSTS: BlogPost[] = [
+const legacyPosts: BlogPost[] = [
     {
     "slug": "fibre-optique-zenata-bouskoura-guide",
     "title": "Fibre Optique à Zenata et Bouskoura : Le Guide des Nouveaux Arrivants",
@@ -986,3 +989,10 @@ export const BLOG_POSTS: BlogPost[] = [
     "content": "\n      <h2>Introduction : Activer la VolTE sur son smartphone au Maroc pour des appels HD</h2>\n      <p>Le marché des télécommunications au Maroc évolue rapidement. Que vous soyez à Casablanca ou ailleurs, choisir la bonne offre est essentiel pour votre budget et votre confort numérique.</p>\n      \n      <h3>Pourquoi s'intéresser à cette thématique ?</h3>\n      <p>Avec la montée en puissance de la <strong>5G</strong> et de la <strong>Fibre Optique</strong>, les opérateurs comme IAM, Orange et Inwi redoublent d'efforts pour attirer les clients. Mais comment s'y retrouver parmi toutes ces offres ?</p>\n      \n      <h3>Les points clés à retenir</h3>\n      <ul>\n        <li><strong>Stabilité :</strong> La fibre reste la reine de la stabilité au Maroc.</li>\n        <li><strong>Prix :</strong> Les forfaits mobiles commencent dès 49 DH.</li>\n        <li><strong>Service :</strong> Le support technique varie énormément d'un quartier à l'autre.</li>\n      </ul>\n      \n      <p>Pour aller plus loin et obtenir une recommandation personnalisée, n'hésitez pas à utiliser notre <a href=\"/quiz\">assistant intelligent</a> qui trouvera l'offre parfaite pour votre profil spécifique.</p>\n    "
 }
 ];
+
+const reviewedSlugs = new Set(REVIEWED_TELECOM_GUIDES.map(post => post.slug))
+export { REVIEWED_TELECOM_GUIDES }
+export const BLOG_POSTS: BlogPost[] = [
+  ...REVIEWED_TELECOM_GUIDES,
+  ...legacyPosts.filter(post => !reviewedSlugs.has(post.slug)),
+]
