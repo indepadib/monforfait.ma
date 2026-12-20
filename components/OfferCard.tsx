@@ -11,6 +11,7 @@ export interface OfferProps {
     operator_name: string;
     title: string;
     price_dh: number;
+    setup_fee_dh?: number;
     // Internet specific
     download_speed?: number;
     upload_speed?: number;
@@ -154,11 +155,12 @@ export function OfferCard({ offer, onSelect }: { offer: OfferProps, onSelect?: (
             <div className="flex flex-col h-full mt-4">
                 <h3 className={`text-lg font-bold mb-2 text-zinc-800 dark:text-zinc-100 line-clamp-2 min-h-[3.5rem] ${isRtl ? 'pl-8 pr-2' : 'pr-8 pl-2'}`}>{offer.title}</h3>
 
-                <div className={`flex items-baseline mb-6 ${isRtl ? 'flex-row-reverse' : ''}`}>
+                <div className={`flex items-baseline ${(offer.setup_fee_dh ?? 0) > 0 ? 'mb-1' : 'mb-6'} ${isRtl ? 'flex-row-reverse' : ''}`}>
                     <span className="text-4xl font-extrabold text-zinc-900 dark:text-white tracking-tight">{offer.price_dh}</span>
                     <span className={`text-sm font-medium text-zinc-500 ${isRtl ? 'mr-2' : 'ml-2'}`}>DH {isPro ? 'HT' : ''} / {t('card_per_month')}</span>
                 </div>
 
+                {(offer.setup_fee_dh ?? 0) > 0 && <p className="mb-5 text-sm text-zinc-600 dark:text-zinc-300">{locale === 'ar' ? 'رسوم التفعيل' : 'Mise en service'} : {offer.setup_fee_dh} DH</p>}
                 {/* Dynamic Specs Grid based on Category */}
                 <div className="grid grid-cols-2 gap-3 mb-8 bg-zinc-50 dark:bg-zinc-900/50 p-3 rounded-xl border border-zinc-100 dark:border-zinc-800/50">
 

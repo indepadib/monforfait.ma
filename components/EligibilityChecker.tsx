@@ -21,6 +21,7 @@ export function EligibilityChecker({ quickFibre = false }: { quickFibre?: boolea
     const [step, setStep] = useState<Step>(quickFibre ? 'LOCATION' : 'NEED');
     const [need, setNeed] = useState(quickFibre ? 'Fibre Optique' : '');
     const [address, setAddress] = useState('');
+    const [useMap, setUseMap] = useState(false);
     const [lat, setLat] = useState<number | null>(null);
     const [lon, setLon] = useState<number | null>(null);
     const [name, setName] = useState('');
@@ -171,15 +172,26 @@ export function EligibilityChecker({ quickFibre = false }: { quickFibre?: boolea
                         <p className="text-zinc-500 dark:text-zinc-400 text-sm">{t('elig_loc_desc')}</p>
                     </div>
                     <form onSubmit={handleLocationSubmit} className="space-y-4">
-                        <AddressMapPicker
+                        <label className="block text-sm font-bold text-zinc-700 dark:text-zinc-200">
+                            {isRtl ? 'عنوان التركيب *' : 'Adresse de raccordement *'}
+                            <input type="text" required minLength={4} autoComplete="street-address" value={address}
+                              onChange={e => { setAddress(e.target.value); setLat(null); setLon(null); }}
+                              placeholder={isRtl ? 'الشارع والرقم' : 'Rue et numéro'} className="mt-2 w-full rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-4 py-3"/>
+                        </label>
+                        <button type="button" onClick={() => setUseMap(v => !v)} aria-expanded={useMap}
+                            className="inline-flex min-h-11 items-center gap-2 font-semibold text-blue-700 underline dark:text-blue-300">
+                            <MapPin aria-hidden="true" className="h-4 w-4"/>
+                            {isRtl ? (useMap ? 'إخفاء الخريطة' : 'تحديد على الخريطة (اختياري)') : (useMap ? 'Masquer la carte' : 'Préciser sur la carte (facultatif)')}
+                        </button>
+                        {useMap && <AddressMapPicker
                             onChange={({ address: addr, lat: la, lon: lo }) => {
                                 setAddress(addr);
                                 setLat(la);
                                 setLon(lo);
                             }}
-                        />
+                        />}
                         <label className="block text-sm font-bold text-zinc-700 dark:text-zinc-200">
-                            Ville / commune *
+                            {isRtl ? 'المدينة أو الجماعة *' : 'Ville / commune *'}
                             <input type="text" required minLength={2} value={city} onChange={e=>setCity(e.target.value)}
                               placeholder="Casablanca, Rabat, Tanger…" className="mt-2 w-full rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-4 py-3"/>
                         </label>
@@ -209,11 +221,13 @@ export function EligibilityChecker({ quickFibre = false }: { quickFibre?: boolea
                     </div>
                     <form onSubmit={handleContactSubmit} className="space-y-4">
                         <div>
-                            <label className="block text-sm font-bold text-zinc-700 dark:text-zinc-300 mb-1">{t('promo_step2_name')}</label>
+                            <label htmlFor="elig-contact-name" className="block text-sm font-bold text-zinc-700 dark:text-zinc-300 mb-1">{t('promo_step2_name')}</label>
                             <div className="relative">
                                 <User className={`absolute ${isRtl ? 'right-3' : 'left-3'} top-1/2 -translate-y-1/2 w-5 h-5 text-zinc-400`} />
                                 <input
+                                    id="elig-contact-name"
                                     type="text"
+                                    autoComplete="name"
                                     value={name}
                                     onChange={(e: React.ChangeEvent<HTMLInputElement>) => setName(e.target.value)}
                                     placeholder={t('elig_contact_name_placeholder')}
@@ -223,11 +237,13 @@ export function EligibilityChecker({ quickFibre = false }: { quickFibre?: boolea
                             </div>
                         </div>
                         <div>
-                            <label className="block text-sm font-bold text-zinc-700 dark:text-zinc-300 mb-1">{t('promo_step2_phone')}</label>
+                            <label htmlFor="elig-contact-phone" className="block text-sm font-bold text-zinc-700 dark:text-zinc-300 mb-1">{t('promo_step2_phone')}</label>
                             <div className="relative">
                                 <Phone className={`absolute ${isRtl ? 'right-3' : 'left-3'} top-1/2 -translate-y-1/2 w-5 h-5 text-zinc-400`} />
                                 <input
+                                    id="elig-contact-phone"
                                     type="tel"
+                                    autoComplete="tel"
                                     value={phone}
                                     onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPhone(e.target.value)}
                                     placeholder={t('elig_contact_phone_placeholder')}
@@ -258,12 +274,12 @@ export function EligibilityChecker({ quickFibre = false }: { quickFibre?: boolea
                             />
                         </div>
 
+                        <LeadShareConsent checked={consentShare} onChange={setConsentShare} />
                         <button type="submit" disabled={isSubmitting} className={`w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-xl flex items-center justify-center gap-2 transition-transform active:scale-95 shadow-lg shadow-blue-600/30 ${isRtl ? 'flex-row-reverse' : ''}`}>
                             {isSubmitting ? 'Enregistrement…' : t('elig_contact_btn')} <ArrowRight className={`w-5 h-5 ${isRtl ? 'rotate-180' : ''}`} />
                         </button>
                     
 {submitError && <p role="alert" className="text-red-600 text-sm">{submitError}</p>}
-<LeadShareConsent checked={consentShare} onChange={setConsentShare} />
 
 </form>
                 </div>
@@ -286,8 +302,8 @@ export function EligibilityChecker({ quickFibre = false }: { quickFibre?: boolea
                             {locale === 'ar' ? 'قد يتواصل معك شريك مختص من أجل تأكيد التغطية والعرض.' : 'Un partenaire pourra vous recontacter pour vérifier la couverture et proposer une offre adaptée. Aucun raccordement n’est confirmé à ce stade.'}
                         </p>
                     </div>
-                    <a href="/?scam=true" className={`inline-flex w-full bg-black dark:bg-white dark:text-black hover:bg-zinc-800 dark:hover:bg-zinc-200 text-white font-black py-4 px-8 rounded-xl items-center justify-center gap-2 transition-transform active:scale-95 shadow-2xl ${isRtl ? 'flex-row-reverse' : ''}`}>
-                        {t('elig_res_btn')}
+                    <a href="/suivi" className={`inline-flex w-full bg-black dark:bg-white dark:text-black hover:bg-zinc-800 dark:hover:bg-zinc-200 text-white font-black py-4 px-8 rounded-xl items-center justify-center gap-2 transition-transform active:scale-95 shadow-2xl ${isRtl ? 'flex-row-reverse' : ''}`}>
+                        {locale === 'ar' ? 'تتبّع طلبي' : 'Suivre ma demande'}
                     </a>
                 </div>
             )}

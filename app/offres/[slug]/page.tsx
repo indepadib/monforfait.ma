@@ -11,7 +11,7 @@ const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]
 async function getOffer(slug:string):Promise<OfferProps|null>{
  if(!slug||slug.length>160)return null
  let query=supabase.from('plans')
-  .select('id,title,category,price_dh,download_speed_mbps,upload_speed_mbps,mobile_data_gb,voice_minutes,technology,target_audience,source_url,source_checked_at,operators(name)')
+  .select('id,title,category,price_dh,setup_fee_dh,download_speed_mbps,upload_speed_mbps,mobile_data_gb,voice_minutes,technology,target_audience,source_url,source_checked_at,operators(name)')
   .eq('is_active',true)
  if(uuid.test(slug))query=query.eq('id',slug)
  else query=query.limit(200)
@@ -23,7 +23,8 @@ async function getOffer(slug:string):Promise<OfferProps|null>{
  if(!offer)return null
  return{
   id:offer.id,title:offer.title,operator_name:offer.operators?.name||'Opérateur',
-  category:offer.category,price_dh:Number(offer.price_dh),download_speed:offer.download_speed_mbps,
+  category:offer.category,price_dh:Number(offer.price_dh),
+  setup_fee_dh:offer.setup_fee_dh==null?undefined:Number(offer.setup_fee_dh),download_speed:offer.download_speed_mbps,
   upload_speed:offer.upload_speed_mbps,mobile_data_gb:offer.mobile_data_gb,
   voice_minutes:offer.voice_minutes,technology:offer.technology,
   target_audience:offer.target_audience||'individual',
