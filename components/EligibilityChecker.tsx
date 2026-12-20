@@ -1,5 +1,6 @@
 "use client";
 
+import { trackEvent } from '@/lib/analytics';
 import { captureLead } from '@/lib/leadGateway'
 import { LeadShareConsent } from '@/components/LeadShareConsent'
 import React, { useState, useEffect } from 'react';
@@ -9,16 +10,21 @@ import { useTranslation } from '@/lib/LocaleContext';
 
 type Step = 'NEED' | 'REASON' | 'LOCATION' | 'CONTACT' | 'SCANNING' | 'RESULT';
 
-export function EligibilityChecker() {
+function trackFunnel(stage: 'start' | 'location_confirmed' | 'submit_error' | 'submitted', quickFibre: boolean) {
+    // Analytics must never interrupt the form; do not send address, phone or account data.
+    try { trackEvent('eligibility_' + stage, { entry: quickFibre ? 'fibre_express' : 'guided' }); } catch {}
+}
+
+export function EligibilityChecker({ quickFibre = false }: { quickFibre?: boolean } = {}) {
     const { locale, t, isRtl } = useTranslation();
-    const [step, setStep] = useState<Step>('NEED');
-    const [need, setNeed] = useState('');
+    const [step, setStep] = useState<Step>(quickFibre ? 'LOCATION' : 'NEED');
+    const [need, setNeed] = useState(quickFibre ? 'Fibre Optique' : '');
     const [address, setAddress] = useState('');
     const [lat, setLat] = useState<number | null>(null);
     const [lon, setLon] = useState<number | null>(null);
     const [name, setName] = useState('');
     const [phone, setPhone] = useState('');
-    const [reason, setReason] = useState('');
+    const [reason, setReason] = useState(quickFibre ? t('elig_reason_new') : '');
     const [city, setCity] = useState('');
     const [timing, setTiming] = useState('checking');
     const [isSubmitting, setIsSubmitting] = useState(false);
@@ -29,7 +35,12 @@ export function EligibilityChecker() {
   const [submitError,setSubmitError] = useState('');
 
 
+    useEffect(() => {
+        if (quickFibre) trackFunnel('start', true);
+    }, [quickFibre]);
+
     const handleNeedSelection = (selectedNeed: string) => {
+        if (!quickFibre) trackFunnel('start', false);
         setNeed(selectedNeed);
         setStep('REASON');
     };
@@ -42,6 +53,7 @@ export function EligibilityChecker() {
     const handleLocationSubmit = (e: React.FormEvent) => {
         e.preventDefault();
         if (address.trim().length > 3 && city.trim().length > 1) {
+            trackFunnel('location_confirmed', quickFibre);
             setStep('CONTACT');
         }
     };
@@ -59,6 +71,7 @@ export function EligibilityChecker() {
                 needs_details:{source:'eligibility_v3',need,reason,installation_timing:timing,comment,lat,lon}
               });
             } catch (err) {
+              trackFunnel('submit_error', quickFibre);
               setSubmitError(err instanceof Error ? err.message : 'Enregistrement impossible');
               setStep('CONTACT');
               setIsSubmitting(false);
@@ -66,6 +79,7 @@ export function EligibilityChecker() {
             }
 
             setIsSubmitting(false);
+            trackFunnel('submitted', quickFibre);
             setStep('RESULT');
         }
     };
