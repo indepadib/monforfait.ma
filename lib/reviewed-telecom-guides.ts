@@ -61,6 +61,26 @@ export const REVIEWED_TELECOM_GUIDES: BlogPost[] = [
 <p><a href="/eligibilite#demande-fibre">Demander de l’aide pour mon raccordement</a> · <a href="/fibre-optique-maroc#cout-fibre">Comparer le coût fibre sur 12 mois</a>. MonForfait ne valide pas l’éligibilité et n’active aucun abonnement.</p>`,
     },
     {
+        slug: 'test-debit-internet-maroc-outils',
+        title: 'Test de débit Internet au Maroc : Wi-Fi lent ou ligne lente ?',
+        excerpt: 'Lancez un vrai test de débit, comparez Wi-Fi et Ethernet, puis identifiez quoi faire avant de changer de box ou d’abonnement.',
+        date: '2026-03-03', reviewedOn: '2026-12-20', author, coverImage: '/branding/forfait.png', category: 'Guide',
+        tags: ['Test de débit', 'Wi-Fi', 'Ethernet', 'Internet au Maroc'],
+        content: `
+<p><strong>Si Internet rame dans une pièce mais fonctionne près de la box, ne payez pas tout de suite un abonnement plus cher.</strong> Comparez d’abord deux mesures : une au niveau du routeur, l’autre là où la connexion vous pose problème.</p>
+<p><a href="/speedtest">Ouvrir le test de débit gratuit, sans formulaire</a></p>
+<h2>Faites des mesures comparables</h2>
+<ol><li>Arrêtez temporairement streaming, téléchargements et synchronisations. Sur mobile, assurez-vous de mesurer votre Wi-Fi et non la 4G/5G.</li>
+<li>Sur ordinateur, branchez un câble Ethernet directement à la box si possible. Sinon, faites un premier test près de la box : cette mesure Wi-Fi n’isole pas la ligne.</li>
+<li>Relancez le même outil dans la pièce où vous avez le problème, puis à une autre heure si le résultat varie beaucoup. Notez l’heure, le mode de connexion et les valeurs.</li></ol>
+<p>Voir les <a href="https://www.orange.ma/Ameliorer-votre-wifi/Astuces">conseils Orange Maroc sur le Wi-Fi et la mesure en Ethernet</a>.</p>
+<p><a href="https://blog.cloudflare.com/how-does-cloudflares-speed-test-really-work/">Cloudflare explique</a> que son test ne cherche pas à saturer la ligne : il mesure les performances dans ses conditions, pas le débit maximal que votre forfait peut atteindre.</p>
+<h2>Que signifient les chiffres ?</h2>
+<ul><li><strong>Débit descendant :</strong> vitesse de réception, utile entre autres pour les téléchargements et les vidéos.</li><li><strong>Débit montant :</strong> vitesse d’envoi, à regarder si vos fichiers, sauvegardes ou appels vidéo sortants sont lents.</li><li><strong>Latence (ms) :</strong> délai de réponse. Un débit élevé ne garantit pas un délai bas ni une connexion stable.</li></ul>
+<h2>Quelle action prendre après le test ?</h2>
+<ul><li><strong>Bon en Ethernet, faible dans une pièce :</strong> vérifiez placement et couverture du Wi-Fi. Commencez par cette piste avant de modifier le forfait.</li><li><strong>Faible en Ethernet à plusieurs moments :</strong> communiquez à l’assistance vos mesures et conditions de test. Une mesure isolée ne prouve pas une panne ni un manquement de l’opérateur.</li><li><strong>Votre ligne fonctionne, mais le débit de votre formule ne vous suffit plus :</strong> <a href="/fibre-optique-maroc">comparez les prix et débits fibre</a>. Si vous souhaitez être accompagné pour un raccordement, <a href="/eligibilite#demande-fibre">demandez une vérification fibre</a> : la disponibilité est confirmée par l’opérateur, pas par le speedtest.</li></ul>`,
+    },
+    {
         slug: 'comparatif-forfait-99dh-maroc',
         title: 'Forfait mobile à 99 DH au Maroc : data et appels comparés',
         excerpt: 'À 99 DH par mois, comparez les Go et les heures annoncés par Orange, inwi et Maroc Telecom avant de choisir.',

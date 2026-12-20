@@ -36,3 +36,13 @@ test('le guide migration IAM réutilise son URL historique et ouvre le formulair
  assert.match(read('app/blog/[slug]/page.tsx'),/fibreGuide = \[.*'migration-adsl-fibre-iam'/)
  assert.match(read('app/eligibilite/EligibilityContent.tsx'),/href="\/blog\/migration-adsl-fibre-iam"/)
 })
+
+test('le guide débit conserve le slug, relie outil réel et diagnostic sans forcer le formulaire',()=>{
+ const guide=REVIEWED_TELECOM_GUIDES.find(x=>x.slug==='test-debit-internet-maroc-outils')
+ assert.equal(guide.date,'2026-03-03')
+ assert.match(guide.content,/href="\/speedtest"/)
+ assert.match(guide.content,/href="\/eligibilite#demande-fibre"/)
+ assert.match(read('app/speedtest/SpeedTestClient.tsx'),/https:\/\/speed.cloudflare.com\//)
+ assert.match(read('app/speedtest/SpeedTestClient.tsx'),/href="\/blog\/test-debit-internet-maroc-outils"/)
+ assert.doesNotMatch(read('app/speedtest/page.tsx'),/Speedtest AI/)
+})

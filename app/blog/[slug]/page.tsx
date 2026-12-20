@@ -90,6 +90,7 @@ export default async function BlogPostPage({ params }: Props) {
         notFound()
     }
 
+    const speedGuide = post.slug === 'test-debit-internet-maroc-outils'
     const fibreGuide = ['eligibilite-fibre-orange-maroc', 'installer-fibre-immeuble-ancien', 'migration-adsl-fibre-iam'].includes(post.slug)
 
     // Schema.org Article
@@ -197,13 +198,13 @@ export default async function BlogPostPage({ params }: Props) {
                         <div className="bg-gradient-to-br from-blue-600 to-purple-600 rounded-2xl p-8 text-white sticky top-24">
                             <h3 className="text-xl font-bold mb-4">Trouvez votre forfait idéal</h3>
                             <p className="text-white/90 mb-6 text-sm">
-                                {fibreGuide ? 'Préparez votre demande de raccordement. La disponibilité reste à confirmer par l’opérateur.' : 'Comparez les offres en fonction de vos besoins.'}
+                                {speedGuide ? 'Lancez une mesure réelle et voyez comment interpréter le résultat.' : fibreGuide ? 'Préparez votre demande de raccordement. La disponibilité reste à confirmer par l’opérateur.' : 'Comparez les offres en fonction de vos besoins.'}
                             </p>
                             <Link
-                                href={fibreGuide ? "/eligibilite#demande-fibre" : "/quiz"}
+                                href={speedGuide ? "/speedtest" : fibreGuide ? "/eligibilite#demande-fibre" : "/quiz"}
                                 className="block w-full text-center py-3 bg-white text-blue-600 font-bold rounded-xl hover:shadow-lg transition-all"
                             >
-                                {fibreGuide ? "Demander une vérification fibre" : "Commencer le quiz"}
+                                {speedGuide ? "Ouvrir le test de débit" : fibreGuide ? "Demander une vérification fibre" : "Commencer le quiz"}
                             </Link>
                         </div>
                     </div>

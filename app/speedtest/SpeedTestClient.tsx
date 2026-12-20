@@ -22,8 +22,9 @@ export function SpeedTestClient(){
    <article className="bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-200 dark:border-zinc-800 p-7">
     <Wifi className="text-blue-600 w-9 h-9"/>
     <h2 className="text-2xl font-bold mt-5">Améliorer ma connexion</h2>
-    <p className="text-zinc-500 mt-3">Comparez les tarifs publics des opérateurs puis demandez une mise en relation. La couverture et la vitesse accessible seront confirmées avant tout abonnement.</p>
-    <Link href="/eligibilite" className="mt-6 inline-flex rounded-xl bg-zinc-900 dark:bg-white px-5 py-4 font-bold text-white dark:text-black">Demander une offre adaptée</Link>
+    <p className="text-zinc-500 mt-3">Le Wi-Fi est lent loin de la box, mais bon en Ethernet ? Commencez par la couverture Wi-Fi. Si la ligne fonctionne correctement mais que votre forfait ne suffit plus, comparez les offres.</p>
+    <Link href="/blog/test-debit-internet-maroc-outils" className="mt-6 inline-flex rounded-xl bg-zinc-900 dark:bg-white px-5 py-4 font-bold text-white dark:text-black">Interpréter mon résultat</Link>
+    <Link href="/fibre-optique-maroc" className="mt-2 flex min-h-11 items-center font-semibold text-blue-700 underline dark:text-blue-300">Comparer les offres fibre</Link>
    </article>
   </section>
   <p className="mx-auto max-w-4xl px-5 pb-12 text-xs text-zinc-500 flex items-center gap-2"><ShieldCheck className="w-4 h-4"/> Les tests externes appliquent leur propre politique de confidentialité.</p>
