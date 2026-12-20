@@ -46,3 +46,15 @@ test('le guide débit conserve le slug, relie outil réel et diagnostic sans for
  assert.match(read('app/speedtest/SpeedTestClient.tsx'),/href="\/blog\/test-debit-internet-maroc-outils"/)
  assert.doesNotMatch(read('app/speedtest/page.tsx'),/Speedtest AI/)
 })
+
+test('le guide gaming conserve son URL et distingue ping de jeu et mesure Cloudflare',()=>{
+ const slug='fibre-gaming-maroc-optimisation'
+ const guides=REVIEWED_TELECOM_GUIDES.filter(guide=>guide.slug===slug)
+ assert.equal(guides.length,1)
+ const [guide]=guides
+ assert.equal(guide.date,'2026-03-21')
+ assert.match(guide.content,/statistiques réseau affichées dans le jeu/)
+ assert.match(guide.content,/\/fibre-optique-maroc#cout-fibre/)
+ assert.doesNotMatch(guide.content,/30\s*ms|DNS/i)
+ assert.match(REVIEWED_TELECOM_GUIDES.find(x=>x.slug==='test-debit-internet-maroc-outils').content,new RegExp(slug))
+})

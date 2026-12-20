@@ -78,7 +78,27 @@ export const REVIEWED_TELECOM_GUIDES: BlogPost[] = [
 <h2>Que signifient les chiffres ?</h2>
 <ul><li><strong>Débit descendant :</strong> vitesse de réception, utile entre autres pour les téléchargements et les vidéos.</li><li><strong>Débit montant :</strong> vitesse d’envoi, à regarder si vos fichiers, sauvegardes ou appels vidéo sortants sont lents.</li><li><strong>Latence (ms) :</strong> délai de réponse. Un débit élevé ne garantit pas un délai bas ni une connexion stable.</li></ul>
 <h2>Quelle action prendre après le test ?</h2>
-<ul><li><strong>Bon en Ethernet, faible dans une pièce :</strong> vérifiez placement et couverture du Wi-Fi. Commencez par cette piste avant de modifier le forfait.</li><li><strong>Faible en Ethernet à plusieurs moments :</strong> communiquez à l’assistance vos mesures et conditions de test. Une mesure isolée ne prouve pas une panne ni un manquement de l’opérateur.</li><li><strong>Votre ligne fonctionne, mais le débit de votre formule ne vous suffit plus :</strong> <a href="/fibre-optique-maroc">comparez les prix et débits fibre</a>. Si vous souhaitez être accompagné pour un raccordement, <a href="/eligibilite#demande-fibre">demandez une vérification fibre</a> : la disponibilité est confirmée par l’opérateur, pas par le speedtest.</li></ul>`,
+<ul><li><strong>Bon en Ethernet, faible dans une pièce :</strong> vérifiez placement et couverture du Wi-Fi. Commencez par cette piste avant de modifier le forfait.</li><li><strong>Faible en Ethernet à plusieurs moments :</strong> communiquez à l’assistance vos mesures et conditions de test. Une mesure isolée ne prouve pas une panne ni un manquement de l’opérateur.</li><li><strong>Votre ligne fonctionne, mais le débit de votre formule ne vous suffit plus :</strong> <a href="/fibre-optique-maroc">comparez les prix et débits fibre</a>. Si vous souhaitez être accompagné pour un raccordement, <a href="/eligibilite#demande-fibre">demandez une vérification fibre</a> : la disponibilité est confirmée par l’opérateur, pas par le speedtest.</li></ul>
+<p>Votre problème concerne surtout le jeu en ligne ? Voici <a href="/blog/fibre-gaming-maroc-optimisation">comment diagnostiquer un ping élevé</a>.</p>`,
+    },
+    {
+        slug: 'fibre-gaming-maroc-optimisation',
+        title: 'Ping élevé au Maroc ? Testez votre connexion avant de changer de fibre',
+        excerpt: 'Le jeu lag malgré un bon débit ? Comparez le ping en Wi-Fi et en Ethernet et repérez si le souci vient de chez vous, des heures de pointe ou du jeu.',
+        date: '2026-03-21', reviewedOn: '2026-12-20', author, coverImage: '/blog/gaming-fibre.png', category: 'Guide',
+        tags: ['Gaming', 'Fibre optique', 'Ping', 'Maroc'],
+        content: `
+<p><strong>Si le ping redescend quand vous branchez le câble, commencez par le Wi-Fi, pas par un nouveau forfait.</strong> Pour jouer en ligne, un bon débit ne suffit pas : le délai de réponse (ping), ses variations (jitter) et les pertes de paquets peuvent provoquer des à-coups.</p>
+<h2>Trois tests pour savoir quoi faire</h2>
+<ol>
+<li><strong>Wi-Fi contre câble.</strong> Dans le même jeu et sur la même région de serveur, comparez le ping et les pertes de paquets en Wi-Fi, puis en Ethernet si possible. Évitez de changer d’autres paramètres en même temps. Voici le <a href="https://www.playstation.com/en-us/support/connectivity/internet-connect-playstation/">guide PlayStation pour brancher un câble réseau</a>.</li>
+<li><strong>Seul contre maison connectée.</strong> Recommencez quand quelqu’un télécharge ou envoie un gros fichier. Si les ralentissements apparaissent surtout à ce moment-là, arrêtez ou programmez ces transferts hors partie et refaites le test.</li>
+<li><strong>Un jeu contre plusieurs.</strong> Si seul un jeu ou une région de serveur pose problème, regardez en priorité l’état des serveurs et la région choisie. Si plusieurs jeux sont touchés, même en Ethernet, comparez une heure calme et le soir, puis envoyez les mesures à votre opérateur.</li>
+</ol>
+<h2>Quel ping attendre en fibre au Maroc ?</h2>
+<p>Il n’y a pas de chiffre garanti : le résultat dépend du serveur, du trajet réseau et des conditions du test. Le <a href="/speedtest">test de débit</a> donne une mesure vers Cloudflare, pas vers le serveur de votre partie. Pour la latence réellement ressentie, privilégiez les statistiques réseau affichées dans le jeu. Voir <a href="https://blog.cloudflare.com/how-does-cloudflares-speed-test-really-work/">ce que mesure un test Cloudflare</a>.</p>
+<h2>Faut-il payer pour plus de mégas ?</h2>
+<p>Si la connexion est instable uniquement en Wi-Fi ou dans un seul jeu, payer plus cher n’est pas le premier geste. Si votre ligne manque régulièrement de capacité quand plusieurs personnes l’utilisent, et seulement après les tests, <a href="/fibre-optique-maroc#cout-fibre">comparez les offres fibre et leur coût sur 12 mois</a>. Si même les vidéos sont lentes ou que le problème change de pièce, suivez plutôt le <a href="/blog/test-debit-internet-maroc-outils">diagnostic Wi-Fi ou ligne lente</a>.</p>`,
     },
     {
         slug: 'comparatif-forfait-99dh-maroc',

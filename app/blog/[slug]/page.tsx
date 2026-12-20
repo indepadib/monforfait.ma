@@ -90,7 +90,7 @@ export default async function BlogPostPage({ params }: Props) {
         notFound()
     }
 
-    const speedGuide = post.slug === 'test-debit-internet-maroc-outils'
+    const speedGuide = ['test-debit-internet-maroc-outils', 'fibre-gaming-maroc-optimisation'].includes(post.slug)
     const fibreGuide = ['eligibilite-fibre-orange-maroc', 'installer-fibre-immeuble-ancien', 'migration-adsl-fibre-iam'].includes(post.slug)
 
     // Schema.org Article
@@ -168,6 +168,11 @@ export default async function BlogPostPage({ params }: Props) {
                             {post.reviewedOn ? 'Vérifié le ' : ''}{new Date(post.reviewedOn || post.date).toLocaleDateString('fr-MA', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}
                         </div>
                     </div>
+                    {speedGuide && (
+                        <Link href="/speedtest" className="mt-5 inline-flex min-h-11 items-center rounded-xl bg-blue-600 px-5 font-bold text-white hover:bg-blue-700 focus-visible:outline focus-visible:outline-offset-4 focus-visible:outline-blue-600">
+                            Ouvrir le test de débit
+                        </Link>
+                    )}
                     <ShareArticle title={post.title} slug={post.slug} />
                 </header>
 
@@ -196,7 +201,7 @@ export default async function BlogPostPage({ params }: Props) {
                     <div className="lg:col-span-4 space-y-8">
                         {/* CTA Box */}
                         <div className="bg-gradient-to-br from-blue-600 to-purple-600 rounded-2xl p-8 text-white sticky top-24">
-                            <h3 className="text-xl font-bold mb-4">Trouvez votre forfait idéal</h3>
+                            <h3 className="text-xl font-bold mb-4">{speedGuide ? "Mesurez votre connexion" : "Trouvez votre forfait idéal"}</h3>
                             <p className="text-white/90 mb-6 text-sm">
                                 {speedGuide ? 'Lancez une mesure réelle et voyez comment interpréter le résultat.' : fibreGuide ? 'Préparez votre demande de raccordement. La disponibilité reste à confirmer par l’opérateur.' : 'Comparez les offres en fonction de vos besoins.'}
                             </p>
@@ -204,7 +209,7 @@ export default async function BlogPostPage({ params }: Props) {
                                 href={speedGuide ? "/speedtest" : fibreGuide ? "/eligibilite#demande-fibre" : "/quiz"}
                                 className="block w-full text-center py-3 bg-white text-blue-600 font-bold rounded-xl hover:shadow-lg transition-all"
                             >
-                                {speedGuide ? "Ouvrir le test de débit" : fibreGuide ? "Demander une vérification fibre" : "Commencer le quiz"}
+                                {speedGuide ? "Tester ma connexion" : fibreGuide ? "Demander une vérification fibre" : "Commencer le quiz"}
                             </Link>
                         </div>
                     </div>
