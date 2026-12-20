@@ -58,3 +58,14 @@ test('le guide gaming conserve son URL et distingue ping de jeu et mesure Cloudf
  assert.doesNotMatch(guide.content,/30\s*ms|DNS/i)
  assert.match(REVIEWED_TELECOM_GUIDES.find(x=>x.slug==='test-debit-internet-maroc-outils').content,new RegExp(slug))
 })
+
+test('le guide inwi sépare le nouveau raccordement de la migration officielle',()=>{
+ const slug='eligibilite-fibre-inwi-maroc'
+ const [guide]=REVIEWED_TELECOM_GUIDES.filter(x=>x.slug===slug)
+ assert.ok(guide.excerpt.length<170)
+ assert.match(guide.content,/https:\/\/inwi\.ma\/fr\/particuliers\/migration\/eligibilite-fibre/)
+ assert.match(guide.content,/frais remboursables/)
+ assert.match(guide.content,/\/eligibilite#demande-fibre/)
+ for(const file of ['app/eligibilite/EligibilityContent.tsx','app/operateurs/[slug]/page.tsx'])
+  assert.ok(read(file).includes('/blog/'+slug))
+})

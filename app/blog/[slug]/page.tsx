@@ -91,7 +91,7 @@ export default async function BlogPostPage({ params }: Props) {
     }
 
     const speedGuide = ['test-debit-internet-maroc-outils', 'fibre-gaming-maroc-optimisation'].includes(post.slug)
-    const fibreGuide = ['eligibilite-fibre-orange-maroc', 'installer-fibre-immeuble-ancien', 'migration-adsl-fibre-iam'].includes(post.slug)
+    const fibreGuide = ['eligibilite-fibre-orange-maroc', 'installer-fibre-immeuble-ancien', 'migration-adsl-fibre-iam', 'eligibilite-fibre-inwi-maroc'].includes(post.slug)
 
     // Schema.org Article
     const jsonLd = {

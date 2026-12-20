@@ -93,6 +93,7 @@ export default function EligibilityContent() {
                 <ul className="space-y-3">
                     <li><a className="font-medium underline underline-offset-4" href="/blog/migration-adsl-fibre-iam">{isRtl ? 'الانتقال من ADSL إلى ألياف اتصالات المغرب' : 'Passer de l’ADSL à la fibre Maroc Telecom'}</a></li>
                     <li><a className="font-medium underline underline-offset-4" href="/blog/eligibilite-fibre-orange-maroc">{isRtl ? 'التحقق من توفر ألياف Orange المغرب' : 'Éligibilité fibre Orange Maroc : vérifier son adresse'}</a></li>
+                    <li><a className="font-medium underline underline-offset-4" href="/blog/eligibilite-fibre-inwi-maroc">{isRtl ? 'التحقق من توفر ألياف إنوي' : 'Éligibilité fibre inwi : vérifier son adresse'}</a></li>
                     <li><a className="font-medium underline underline-offset-4" href="/blog/installer-fibre-immeuble-ancien">{isRtl ? 'تركيب الألياف في مبنى قديم' : 'Installer la fibre dans un immeuble ancien'}</a></li>
                 </ul>
             </section>

@@ -22,6 +22,22 @@ export const REVIEWED_TELECOM_GUIDES: BlogPost[] = [
 <p><a href="/eligibilite#demande-fibre">Demander de l’aide à MonForfait sans souscrire</a> · <a href="/fibre-optique-maroc#cout-fibre">Comparer les coûts fibre sur 12 mois</a> · <a href="/blog/installer-fibre-immeuble-ancien">Préparer le raccordement dans un immeuble ancien</a>.</p>`,
     },
     {
+        slug: 'eligibilite-fibre-inwi-maroc',
+        title: 'Éligibilité fibre inwi : vérifier votre adresse au Maroc',
+        excerpt: 'Ouvrez le test officiel inwi, trouvez votre résidence sur la carte et vérifiez les frais de box avant un premier raccordement ou une migration.',
+        date: '2026-12-20', reviewedOn: '2026-12-20', author, coverImage: '/branding/forfait.png', category: 'Guide',
+        tags: ['Fibre optique', 'inwi', 'Éligibilité', 'Maroc'],
+        content: `
+<p><strong>Vérifiez votre immeuble, pas seulement votre quartier.</strong> Sur la <a href="https://inwi.ma/fr/particuliers/offres-internet/wifi-a-la-maison/fibre-optique">page Fibre inwi</a>, choisissez une offre puis « Je teste mon éligibilité ». Vous serez orienté vers le parcours de vérification de l’opérateur. MonForfait ne réalise pas le test à sa place.</p>
+<h2>Comment utiliser la carte inwi ?</h2>
+<ol><li>Placez l’immeuble au centre de la carte, puis sélectionnez votre résidence si elle apparaît.</li><li>Si l’immeuble est absent, choisissez l’option prévue pour une résidence introuvable ou demandez une vérification en <a href="https://inwi.ma/fr/particuliers/assistance/nos-agences">agence inwi</a>. Préparez l’adresse, l’entrée et un repère : une adresse non reconnue n’est pas à elle seule un refus définitif.</li><li>Si la carte indique que le logement est éligible, faites confirmer le raccordement, le délai et le montant à payer avant toute souscription.</li></ol>
+<h2>Installation gratuite : faut-il quand même payer la box ?</h2>
+<p>Pour ses offres résidentielles, inwi affiche l’installation offerte et distingue des frais remboursables de mise à disposition de l’équipement. Demandez le montant exact, ce qui est dû sur la première facture et les conditions de restitution du matériel.</p>
+<h2>Vous avez déjà i-dar ou ADSL chez inwi ?</h2>
+<p>Utilisez le <a href="https://inwi.ma/fr/particuliers/migration/eligibilite-fibre">test officiel du parcours de migration</a>. Les conditions de migration ne sont pas celles d’un nouveau raccordement : consultez <a href="https://inwi.ma/fr/la-fibre-optique">l’offre de migration inwi</a> et faites confirmer les avantages applicables à votre ligne avant de résilier.</p>
+<p><a href="/fibre-optique-maroc#cout-fibre">Comparer les coûts sur 12 mois</a> · <a href="/eligibilite#demande-fibre">Demander de l’aide à MonForfait</a> · <a href="/box-5g-maroc">Voir les box 5G si la fibre n’est pas disponible</a>.</p>`,
+    },
+    {
         slug: 'installer-fibre-immeuble-ancien',
         title: 'Installer la fibre dans un immeuble ancien au Maroc : que vérifier ?',
         excerpt: 'Vérifiez si votre appartement peut être raccordé, préparez le passage du technicien et demandez le coût total avant de signer.',
