@@ -1,6 +1,7 @@
 "use client";
 
 import { trackEvent } from '@/lib/analytics';
+import { currentAcquisitionChannel } from '@/lib/lead-acquisition'
 import { captureLead } from '@/lib/leadGateway'
 import { LeadShareConsent } from '@/components/LeadShareConsent'
 import React, { useState, useEffect } from 'react';
@@ -10,7 +11,7 @@ import { useTranslation } from '@/lib/LocaleContext';
 
 type Step = 'NEED' | 'REASON' | 'LOCATION' | 'CONTACT' | 'SCANNING' | 'RESULT';
 
-function trackFunnel(stage: 'start' | 'location_confirmed' | 'submit_error' | 'submitted', quickFibre: boolean) {
+function trackFunnel(stage: 'start' | 'location_confirmed' | 'submit_error' | 'submitted' | 'duplicate', quickFibre: boolean) {
     // Analytics must never interrupt the form; do not send address, phone or account data.
     try { trackEvent('eligibility_' + stage, { entry: quickFibre ? 'fibre_express' : 'guided' }); } catch {}
 }
@@ -64,12 +65,14 @@ export function EligibilityChecker({ quickFibre = false }: { quickFibre?: boolea
             setIsSubmitting(true);
             
             setSubmitError('');
+            let duplicate = false;
             try {
-              await captureLead({
+              const result = await captureLead({
                 user_name:name,user_phone:phone,address,city:city||'',
                 status:'new',consent_to_share:consentShare,consent_voice:consentVoice,
-                needs_details:{source:'eligibility_v3',need,reason,installation_timing:timing,comment,lat,lon}
+                needs_details:{source:'eligibility_v3',lead_source:currentAcquisitionChannel(),need,reason,installation_timing:timing,comment,lat,lon}
               });
+              duplicate = result.duplicate;
             } catch (err) {
               trackFunnel('submit_error', quickFibre);
               setSubmitError(err instanceof Error ? err.message : 'Enregistrement impossible');
@@ -79,7 +82,7 @@ export function EligibilityChecker({ quickFibre = false }: { quickFibre?: boolea
             }
 
             setIsSubmitting(false);
-            trackFunnel('submitted', quickFibre);
+            trackFunnel(duplicate ? 'duplicate' : 'submitted', quickFibre);
             setStep('RESULT');
         }
     };

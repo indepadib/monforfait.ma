@@ -18,9 +18,9 @@ export function ConsentControlledScripts(){
     window.dataLayer=window.dataLayer||[];
     function gtag(){dataLayer.push(arguments);}
     window.gtag=gtag;
-    gtag('consent','default',{analytics_storage:'granted',ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted'});
+    gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
     gtag('js',new Date());
-    gtag('config',${JSON.stringify(ga)});
+    gtag('config',${JSON.stringify(ga)},{allow_google_signals:false,allow_ad_personalization_signals:false});
    `}</Script>
    <Script src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga)}`} strategy="afterInteractive"/>
   </>}

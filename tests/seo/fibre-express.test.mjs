@@ -16,6 +16,6 @@ test('la mesure ne contient pas de données personnelles et la confirmation suit
   const telemetry=wizard.slice(wizard.indexOf('function trackFunnel'),wizard.indexOf('export function EligibilityChecker'))
   assert.match(telemetry,/trackEvent\('eligibility_' \+ stage, \{ entry: quickFibre \? 'fibre_express' : 'guided' \}\)/)
   assert.match(wizard,/consent_to_share:consentShare,consent_voice:consentVoice/)
-  assert.ok(wizard.indexOf("trackFunnel('submitted'")>wizard.indexOf('await captureLead'))
+  assert.ok(wizard.indexOf("trackFunnel(duplicate ? 'duplicate' : 'submitted'")>wizard.indexOf('await captureLead'))
   assert.match(wizard,/trackFunnel\('submit_error', quickFibre\)/)
 })

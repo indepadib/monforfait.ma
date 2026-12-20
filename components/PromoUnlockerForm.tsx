@@ -1,5 +1,6 @@
 'use client'
 
+import { currentAcquisitionChannel } from '@/lib/lead-acquisition'
 import { captureLead } from '@/lib/leadGateway'
 import { LeadShareConsent } from '@/components/LeadShareConsent'
 import React, { useState } from 'react'
@@ -37,22 +38,15 @@ export function PromoUnlockerForm({ mode = 'b2c' }: { mode?: 'b2c' | 'b2b' }) {
         throw new Error(t('phone_error_invalid'))
       }
 
-      // Capture UTM fields and lead source
-      const params = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : new URLSearchParams();
-      const utm_source = params.get('utm_source') || (typeof document !== 'undefined' && document.referrer) || 'direct';
-      const utm_medium = params.get('utm_medium') || '';
-      const utm_campaign = params.get('utm_campaign') || '';
-      const lead_source = params.get('utm_source') ? 'paid' : (typeof document !== 'undefined' && document.referrer.includes('google') ? 'google_organic' : 'direct');
-
-      await captureLead({
+      const result = await captureLead({
         user_name:formData.firstName,user_phone:formData.phone,city:formData.city,
         status:mode === 'b2b' ? 'new_pro' : 'new',is_pro:mode==='b2b',
         consent_to_share:consentShare,consent_voice:false,
         needs_details:{interest:formData.need,current_bill:formData.currentBill,
-          source:'hero_promo_'+mode,utm_source,utm_medium,utm_campaign,lead_source}
+          source:'hero_promo_'+mode,lead_source:currentAcquisitionChannel()}
       });
 
-      trackEvent('promo_lead_submitted', { interest: formData.need, bill: formData.currentBill, mode: mode })
+      try { if (!result.duplicate) trackEvent('promo_lead_submitted', { interest: formData.need, mode }) } catch {}
       setSuccess(true)
       
       // Delay before routing to results so the user can see the success message
