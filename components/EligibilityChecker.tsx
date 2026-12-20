@@ -3,6 +3,7 @@
 import { trackEvent } from '@/lib/analytics';
 import { currentAcquisitionChannel } from '@/lib/lead-acquisition'
 import { captureLead } from '@/lib/leadGateway'
+import { PrivateReceipt } from '@/components/PrivateReceipt'
 import { LeadShareConsent } from '@/components/LeadShareConsent'
 import React, { useState, useEffect } from 'react';
 import { Wifi, Home, MapPin, Phone, User, CheckCircle2, ChevronRight, Activity, ArrowRight, ShieldCheck, Zap } from 'lucide-react';
@@ -30,7 +31,8 @@ export function EligibilityChecker({ quickFibre = false }: { quickFibre?: boolea
     const [city, setCity] = useState('');
     const [timing, setTiming] = useState('checking');
     const [isSubmitting, setIsSubmitting] = useState(false);
-    const [sent, setSent] = useState(false);
+    const [receipt, setReceipt] = useState<string|null>(null);
+    const [alreadySubmitted, setAlreadySubmitted] = useState(false);
   const [consentVoice, setConsentVoice] = useState(false)
   const [consentShare, setConsentShare] = useState(false);
     const [comment, setComment] = useState('');
@@ -74,6 +76,8 @@ export function EligibilityChecker({ quickFibre = false }: { quickFibre?: boolea
                 needs_details:{source:'eligibility_v3',lead_source:currentAcquisitionChannel(),need,reason,installation_timing:timing,comment,lat,lon}
               });
               duplicate = result.duplicate;
+              setAlreadySubmitted(duplicate);
+              setReceipt(duplicate ? null : result.tracking_token);
             } catch (err) {
               trackFunnel('submit_error', quickFibre);
               setSubmitError(err instanceof Error ? err.message : 'Enregistrement impossible');
@@ -290,7 +294,7 @@ export function EligibilityChecker({ quickFibre = false }: { quickFibre?: boolea
                     <div className="w-20 h-20 bg-green-100 dark:bg-green-900/30 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
                         <CheckCircle2 className="w-10 h-10" />
                     </div>
-                    <h3 className="text-3xl font-black text-zinc-900 dark:text-white mb-4">{locale === 'ar' ? 'تم تسجيل طلبك' : 'Votre demande est enregistrée'}</h3>
+                    <h3 className="text-3xl font-black text-zinc-900 dark:text-white mb-4">{alreadySubmitted ? (isRtl ? 'تم استلام طلب حديث بالفعل' : 'Une demande récente existe déjà') : (isRtl ? 'تم تسجيل طلبك' : 'Votre demande est enregistrée')}</h3>
                     <p className="text-zinc-600 dark:text-zinc-400 mb-8 max-w-md mx-auto">
                         {locale === 'ar' ? 'سيتم تأكيد توفر الخدمة من طرف الشريك بعد التحقق من العنوان.' : 'La disponibilité de la fibre doit encore être vérifiée par un opérateur à votre adresse.'}
                     </p>
@@ -302,8 +306,9 @@ export function EligibilityChecker({ quickFibre = false }: { quickFibre?: boolea
                             {locale === 'ar' ? 'قد يتواصل معك شريك مختص من أجل تأكيد التغطية والعرض.' : 'Un partenaire pourra vous recontacter pour vérifier la couverture et proposer une offre adaptée. Aucun raccordement n’est confirmé à ce stade.'}
                         </p>
                     </div>
-                    <a href="/suivi" className={`inline-flex w-full bg-black dark:bg-white dark:text-black hover:bg-zinc-800 dark:hover:bg-zinc-200 text-white font-black py-4 px-8 rounded-xl items-center justify-center gap-2 transition-transform active:scale-95 shadow-2xl ${isRtl ? 'flex-row-reverse' : ''}`}>
-                        {locale === 'ar' ? 'تتبّع طلبي' : 'Suivre ma demande'}
+                    {receipt ? <PrivateReceipt reference={receipt} /> : <p className="mb-5 text-sm text-zinc-600 dark:text-zinc-300">{alreadySubmitted ? (isRtl ? 'لم يُنشأ طلب جديد. استخدم مرجع طلبك السابق.' : 'Aucun nouveau dossier n’a été créé. Utilisez la référence de votre demande précédente.') : (isRtl ? 'مرجع التتبّع غير متاح الآن.' : 'La référence de suivi n’est pas disponible. Vous pouvez demander de l’aide.')}</p>}
+                    <a href={receipt || alreadySubmitted ? '/suivi' : '/contact'} className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-black px-5 py-3 font-bold text-white dark:bg-white dark:text-black">
+                        {receipt ? (isRtl ? 'تتبّع طلبي' : 'Suivre ma demande') : alreadySubmitted ? (isRtl ? 'تتبّع طلب سابق' : 'Suivre une demande précédente') : (isRtl ? 'طلب المساعدة' : 'Demander de l’aide')}
                     </a>
                 </div>
             )}

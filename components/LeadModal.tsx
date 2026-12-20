@@ -1,6 +1,7 @@
 "use client"
 
 import { captureLead } from '@/lib/leadGateway'
+import { PrivateReceipt } from '@/components/PrivateReceipt'
 import { LeadShareConsent } from '@/components/LeadShareConsent'
 import * as React from 'react'
 import { useState } from 'react'
@@ -40,7 +41,7 @@ export function LeadModal({ offer, onClose }: { offer: OfferProps, onClose: () =
               consent_to_share:consentShare,consent_voice:false,
               needs_details:{source:'web_v4_premium',installation_timing:timing,preferred_operator:preferredOperator,reason}
             });
-            setReceipt(saved.tracking_token)
+            setReceipt(saved.duplicate ? null : saved.tracking_token)
             setDuplicate(saved.duplicate)
         } catch (err) {
             setLoading(false);
@@ -69,13 +70,9 @@ export function LeadModal({ offer, onClose }: { offer: OfferProps, onClose: () =
                     <p className="text-zinc-500 text-sm mb-6 leading-relaxed">
                         {duplicate ? 'Une demande récente associée à ce numéro existe déjà. Aucun nouveau dossier n’a été créé.' : 'Votre demande est enregistrée. Vous pouvez consulter son statut ; la disponibilité d’un partenaire et le raccordement ne sont pas garantis.'}
                     </p>
-                    {receipt&&<div className="rounded-xl bg-blue-50 dark:bg-blue-950/30 p-4 text-xs text-zinc-700 dark:text-zinc-300">
-                       <p className="font-bold">Référence privée de suivi (à conserver)</p>
-                       <p className="break-all font-mono mt-2 select-all">{receipt}</p>
-                       <button type="button" className="mt-3 text-blue-700 dark:text-blue-300 underline" onClick={()=>void navigator.clipboard.writeText(receipt)}>Copier la référence</button>
-                    </div>}
-                    {!receipt&&<p className="text-xs text-zinc-500">Votre référence précédente est conservée sur cet appareil si elle est encore disponible.</p>}
-                    <a href="/suivi" className="block mt-5 text-sm font-bold text-blue-700 underline">Suivre ma demande et gérer mon consentement</a>
+                    {receipt && <PrivateReceipt reference={receipt} />}
+                    {!receipt && <p className="text-xs text-zinc-500">{duplicate ? 'Utilisez la référence de votre demande précédente.' : 'La référence de suivi n’est pas disponible.'}</p>}
+                    <a href={receipt || duplicate ? '/suivi' : '/contact'} className="block mt-5 text-sm font-bold text-blue-700 underline">{receipt ? 'Suivre ma demande et gérer mon consentement' : duplicate ? 'Suivre une demande précédente' : 'Demander de l’aide'}</a>
                     <button type="button" onClick={onClose} className="mt-6 w-full rounded-xl bg-blue-600 text-white font-bold py-3">Fermer</button>
                 </div>
             </div>
