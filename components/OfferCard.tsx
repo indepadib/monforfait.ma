@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { ArrowDown, ArrowUp, Wifi, Smartphone, Phone, MessageSquare, Briefcase, User, Star, GitCompare, Check } from 'lucide-react';
 import { event } from '@/lib/analytics';
 import { LeadModal } from './LeadModal';
@@ -31,7 +32,7 @@ export interface OfferProps {
     affiliate_link?: string;
 }
 
-export function OfferCard({ offer, onSelect }: { offer: OfferProps, onSelect?: () => void }) {
+export function OfferCard({ offer, onSelect, detailsHref }: { offer: OfferProps, onSelect?: () => void, detailsHref?: string }) {
     const { locale, t, isRtl } = useTranslation();
     const [isInComparison, setIsInComparison] = useState(false)
     const [showLeadModal,setShowLeadModal] = useState(false)
@@ -90,7 +91,6 @@ export function OfferCard({ offer, onSelect }: { offer: OfferProps, onSelect?: (
         }
 
         window.dispatchEvent(new Event('compare-updated'))
-        window.dispatchEvent(new Event('compare-updated'))
     }
 
     // Save to recently viewed on mount
@@ -129,7 +129,7 @@ export function OfferCard({ offer, onSelect }: { offer: OfferProps, onSelect?: (
 
     return (
       <>
-        <div className={`group border-2 border-transparent ${borderColor} rounded-2xl p-6 shadow-sm hover:shadow-xl transition-all duration-300 bg-white dark:bg-zinc-950 relative overflow-hidden ${isRtl ? 'text-right' : 'text-left'}`}>
+        <div className={`group border-2 border-transparent ${borderColor} rounded-2xl p-5 shadow-sm hover:shadow-md transition-all duration-300 bg-white dark:bg-zinc-950 relative overflow-hidden ${isRtl ? 'text-right' : 'text-left'}`}>
             {/* Badges */}
             <div className={`absolute top-0 ${isRtl ? 'left-0' : 'right-0'} flex flex-col items-end`}>
                 <div className={`text-white text-[10px] font-bold px-3 py-1 ${isRtl ? 'rounded-br-lg' : 'rounded-bl-lg'} uppercase tracking-wider
@@ -152,7 +152,7 @@ export function OfferCard({ offer, onSelect }: { offer: OfferProps, onSelect?: (
                 )}
             </div>
 
-            <div className="flex flex-col h-full mt-4">
+            <div className="flex flex-col mt-4">
                 <h3 className={`text-lg font-bold mb-2 text-zinc-800 dark:text-zinc-100 line-clamp-2 min-h-[3.5rem] ${isRtl ? 'pl-8 pr-2' : 'pr-8 pl-2'}`}>{offer.title}</h3>
 
                 <div className={`flex items-baseline ${(offer.setup_fee_dh ?? 0) > 0 ? 'mb-1' : 'mb-6'} ${isRtl ? 'flex-row-reverse' : ''}`}>
@@ -162,7 +162,7 @@ export function OfferCard({ offer, onSelect }: { offer: OfferProps, onSelect?: (
 
                 {(offer.setup_fee_dh ?? 0) > 0 && <p className="mb-5 text-sm text-zinc-600 dark:text-zinc-300">{locale === 'ar' ? 'رسوم التفعيل' : 'Mise en service'} : {offer.setup_fee_dh} DH</p>}
                 {/* Dynamic Specs Grid based on Category */}
-                <div className="grid grid-cols-2 gap-3 mb-8 bg-zinc-50 dark:bg-zinc-900/50 p-3 rounded-xl border border-zinc-100 dark:border-zinc-800/50">
+                <div className="grid grid-cols-2 gap-3 mb-4 bg-zinc-50 dark:bg-zinc-900/50 p-3 rounded-xl border border-zinc-100 dark:border-zinc-800/50">
 
                     {offer.category === 'internet' && (
                         <>
@@ -206,7 +206,12 @@ export function OfferCard({ offer, onSelect }: { offer: OfferProps, onSelect?: (
                 </div>
 
                 <div className="mt-auto space-y-2">
-                    {offer.affiliate_link ? (
+                    {detailsHref ? (
+                        <Link href={detailsHref} aria-label={isRtl ? 'تفاصيل العرض: '+ offer.title : 'Voir le détail : '+ offer.title}
+                            className="flex min-h-11 w-full items-center justify-center rounded-xl bg-blue-700 px-3 py-2 font-bold text-white hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
+                            {isRtl ? 'تفاصيل العرض' : 'Voir le détail'}
+                        </Link>
+                    ) : offer.affiliate_link ? (
                         <a
                             href={offer.affiliate_link}
                             target="_blank"
@@ -237,8 +242,10 @@ export function OfferCard({ offer, onSelect }: { offer: OfferProps, onSelect?: (
                     {/* Compare Button */}
                     {offer.id && (
                         <button
+                            type="button"
+                            aria-pressed={isInComparison}
                             onClick={toggleComparison}
-                            className={`w-full py-2.5 px-4 rounded-xl font-medium transition-all border-2 flex items-center justify-center gap-2 ${isRtl ? 'flex-row-reverse' : ''}
+                            className={`w-full min-h-11 py-2.5 px-4 rounded-xl font-medium transition-all border-2 flex items-center justify-center gap-2 ${isRtl ? 'flex-row-reverse' : ''}
                                 ${isInComparison
                                     ? 'bg-blue-50 dark:bg-blue-900/20 border-blue-600 text-blue-600 dark:text-blue-400'
                                     : 'bg-white dark:bg-zinc-950 border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:border-blue-600 hover:text-blue-600'
@@ -260,7 +267,7 @@ export function OfferCard({ offer, onSelect }: { offer: OfferProps, onSelect?: (
                     )}
                 </div>
             </div>
-            {offer.source_url && <div className="px-5 pb-4 text-xs text-zinc-500 dark:text-zinc-400"><a href={offer.source_url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Source officielle</a> · Prix consulté le {offer.source_checked_at ? new Date(offer.source_checked_at).toLocaleDateString('fr-FR') : '15/11/2026'} · Sous réserve d’éligibilité</div>}
+            {offer.source_url && <div className="mt-3 text-xs text-zinc-600 dark:text-zinc-400"><a href={offer.source_url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Source officielle</a>{offer.source_checked_at && <> · <time dateTime={offer.source_checked_at.slice(0,10)}>{new Date(offer.source_checked_at).toLocaleDateString('fr-MA',{timeZone:'UTC'})}</time></>}</div>}
         </div>
         {showLeadModal && <LeadModal offer={offer} onClose={() => setShowLeadModal(false)} />}
       </>

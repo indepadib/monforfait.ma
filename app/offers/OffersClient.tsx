@@ -4,16 +4,15 @@ import { useState, useEffect, Suspense } from 'react'
 import { Navigation } from '@/components/Navigation'
 import { HeroQuickFilter } from '@/components/HeroQuickFilter'
 import { OfferCard, OfferProps } from '@/components/OfferCard'
-import Link from 'next/link'
 import {compareOffers,positiveFilter} from '@/lib/compare-offers'
-import { Filter, Search, ArrowUpDown, ChevronDown } from 'lucide-react'
+import { Filter, Search, ArrowUpDown, X } from 'lucide-react'
 import { useTranslation } from '@/lib/LocaleContext'
 import { useSearchParams } from 'next/navigation'
 
 
 type OfferPageProps={initialOffers:OfferProps[],unavailable:boolean}
 function OffersContent({initialOffers:offers,unavailable}:OfferPageProps) {
-    const { locale, t, isRtl } = useTranslation()
+    const { t, isRtl } = useTranslation()
     const searchParams = useSearchParams()
 
     const rawCategory = searchParams.get('category') || searchParams.get('type') || 'all'
@@ -29,6 +28,15 @@ function OffersContent({initialOffers:offers,unavailable}:OfferPageProps) {
     const [operator,setOperator] = useState((searchParams.get('operator')||'').slice(0,60))
     const [dataMin,setDataMin] = useState(positiveFilter(searchParams.get('dataMin')))
     const [tech,setTech] = useState(['fibre','adsl','box'].includes(searchParams.get('tech')||'')?searchParams.get('tech')!:'')
+    function changeCategory(next: string) {
+        if (next === category) return
+        setCategory(next)
+        setTech('')
+        setDataMin(null)
+        setBudget(null)
+        if (sort === 'data_desc' || sort === 'speed_desc') setSort('price_asc')
+    }
+    const mobileBudget = category === 'mobile' && budget !== null
     const operators = [...new Set(offers.map(o=>o.operator_name))].sort()
 
     useEffect(() => {
@@ -48,47 +56,42 @@ function OffersContent({initialOffers:offers,unavailable}:OfferPageProps) {
     const filteredOffers = compareOffers(offers,{category,search:searchQuery,operator,budget,dataMin:category==='mobile'?dataMin:null,sort,tech:category==='internet'?tech:undefined})
 
     return (
-        <div className={`min-h-screen bg-zinc-50 dark:bg-zinc-950 font-sans ${isRtl ? 'text-right' : 'text-left'}`}>
+        <div dir={isRtl ? 'rtl' : 'ltr'} className={`min-h-screen bg-zinc-50 dark:bg-zinc-950 font-sans ${isRtl ? 'text-right' : 'text-left'}`}>
             <Navigation />
 
             {/* Header & Quick Filter */}
-            <div className="bg-[#0A0F1C] pt-24 pb-6 md:pt-32 md:pb-16 relative overflow-hidden">
-                <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:32px_32px]"></div>
-                <div className="absolute top-[-20%] left-[-10%] w-[500px] h-[500px] bg-blue-600/20 rounded-full blur-[120px] pointer-events-none"></div>
-
-                <div className="max-w-7xl mx-auto px-4 relative z-10">
-                    <div className="text-center md:mb-12">
-                        <h1 className="text-3xl md:text-5xl font-black text-white mb-2 md:mb-4">
-                            {t('offers_title_all')}
-                        </h1>
-                        <p className="text-base md:text-xl text-zinc-400">
-                            {t('offers_subtitle')}
-                        </p>
-                    </div>
-
-                    <div className="hidden md:block max-w-4xl mx-auto">
+            <header className="bg-[#101c36] text-white">
+                <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 md:py-9">
+                    <p className="text-xs font-bold uppercase tracking-widest text-blue-200">{isRtl ? 'مقارنة العروض' : 'Comparatif MonForfait'}</p>
+                    <h1 className="mt-2 text-3xl font-black tracking-tight md:text-5xl">
+                        {mobileBudget ? (isRtl ? `اشتراكات الهاتف حتى ${budget} درهم شهرياً` : `Forfaits mobiles jusqu’à ${budget} DH/mois`) :
+                            category === 'mobile' ? (isRtl ? 'اشتراكات الهاتف المحمول' : 'Forfaits mobiles') :
+                                category === 'internet' ? (isRtl ? 'عروض الإنترنت' : 'Offres Internet') : t('offers_title_all')}
+                    </h1>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-200">{isRtl ? 'الأسعار والمصادر متاحة دون تسجيل.' : 'Consultez les prix et leurs sources sans vous inscrire.'}</p>
+                    {category === 'all' && <div className="mt-5 hidden max-w-4xl md:block">
                         <HeroQuickFilter onFilter={(filters) => {
                             if (filters.category) setCategory(filters.category)
                             setBudget(positiveFilter(filters.maxPrice))
                             setTech(filters.tech||'')
                         }} />
-                    </div>
+                    </div>}
                 </div>
-            </div>
+            </header>
 
             {/* Main Content */}
             <div className="max-w-7xl mx-auto px-4 py-4 md:py-12">
                 <div className="flex flex-col lg:flex-row gap-4 lg:gap-8">
                     <div className="flex flex-wrap items-center gap-2 lg:hidden" aria-label={isRtl?'خيارات المقارنة':'Options de comparaison'}>
                         {[{id:'mobile',label:isRtl?'الهاتف المحمول':'Mobile'},{id:'internet',label:isRtl?'الإنترنت':'Internet'}].map(tab => (
-                            <button type="button" key={tab.id} aria-pressed={category===tab.id} onClick={()=>{setCategory(tab.id);setTech('')}}
+                            <button type="button" key={tab.id} aria-pressed={category===tab.id} onClick={()=>changeCategory(tab.id)}
                               className={`min-h-11 rounded-lg border px-3 text-sm font-semibold ${category===tab.id?'bg-blue-700 text-white':'bg-white text-zinc-900 dark:bg-zinc-900 dark:text-white'}`}>{tab.label}</button>
                         ))}
                         <button type="button" aria-expanded={showMobileFilters} aria-controls="filtres-offres" onClick={()=>setShowMobileFilters(v=>!v)}
                           className="min-h-11 rounded-lg border px-3 text-sm font-semibold">{t('offers_filters')}</button>
                     </div>
                     {/* Sidebar Filters */}
-                    <div id="filtres-offres" className={`${showMobileFilters?'block':'hidden'} lg:block w-full lg:w-64 shrink-0`}>
+                    <div id="filtres-offres" className={`${showMobileFilters?'block':'hidden'} lg:block w-full lg:w-60 shrink-0`}>
                         <div className="bg-white dark:bg-zinc-900 p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 sticky top-24">
                             <div className={`flex items-center gap-2 mb-6 ${isRtl ? 'flex-row-reverse' : ''}`}>
                                 <Filter className="w-5 h-5 text-blue-600" />
@@ -139,7 +142,8 @@ function OffersContent({initialOffers:offers,unavailable}:OfferPageProps) {
                                     ].map(cat => (
                                         <button
                                             key={cat.id}
-                                            onClick={() => {setCategory(cat.id);setTech('')}}
+                                            aria-pressed={category===cat.id}
+                                            onClick={() => changeCategory(cat.id)}
                                             className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm transition-colors ${category === cat.id
                                                 ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 font-bold'
                                                 : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800'
@@ -155,21 +159,23 @@ function OffersContent({initialOffers:offers,unavailable}:OfferPageProps) {
                     </div>
 
                     {/* Results Area */}
-                    <div className="flex-1">
+                    <div className="min-w-0 flex-1">
                         {/* Results Header */}
-                        <div className={`flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6 ${isRtl ? 'sm:flex-row-reverse' : ''}`}>
-                            <div className="text-zinc-600 dark:text-zinc-400">
-                                {!unavailable && t('offers_results_count').replace('{count}', filteredOffers.length.toString())}
+                        <div className={`flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 mb-3 ${isRtl ? 'sm:flex-row-reverse' : ''}`}>
+                            <div className="flex flex-wrap items-center gap-2">
+                                <span role="status" className="text-sm font-semibold text-zinc-700 dark:text-zinc-200">{!unavailable && t('offers_results_count').replace('{count}', filteredOffers.length.toString())}</span>
+                                {budget !== null && <button type="button" onClick={()=>setBudget(null)} className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-blue-100 px-3 text-sm font-bold text-blue-950 dark:bg-slate-800 dark:text-blue-100 focus-visible:outline-2 focus-visible:outline-offset-2"
+                                    aria-label={isRtl ? 'إزالة حد الميزانية' : 'Retirer le plafond de budget'}>{'≤ ' + budget + ' DH'} <X aria-hidden="true" className="h-4 w-4" /></button>}
                             </div>
 
                             <div className={`flex items-center gap-2 ${isRtl ? 'flex-row-reverse' : ''}`}>
                                 <ArrowUpDown className="w-4 h-4 text-zinc-400" />
                                 <select
+                                    aria-label={isRtl ? 'ترتيب العروض' : 'Trier les offres'}
                                     value={sort}
                                     onChange={(e) => setSort(e.target.value)}
                                     className={`bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 appearance-none cursor-pointer ${isRtl ? 'pr-4 pl-8' : 'pl-4 pr-8'}`}
                                 >
-                                    <option value="recommended">{t('offers_sort_recommended')}</option>
                                     <option value="price_asc">{t('offers_sort_price_asc')}</option>
                                     <option value="price_desc">{t('offers_sort_price_desc')}</option>
                                     <option value="data_desc">{t('offers_sort_data_desc')}</option>
@@ -178,7 +184,7 @@ function OffersContent({initialOffers:offers,unavailable}:OfferPageProps) {
                             </div>
                         </div>
 
-                        <p className="mb-5 text-sm text-zinc-500 dark:text-zinc-400">Tarifs affichés selon les sources et dates de vérification de chaque offre. Les prix et les conditions de raccordement doivent être confirmés auprès de l’opérateur.</p>
+                        <p className="mb-3 text-xs text-zinc-600 dark:text-zinc-400">{isRtl ? 'الأسعار استرشادية. المصدر والتاريخ في كل عرض.' : 'Tarifs indicatifs. Source et date sur chaque offre.'}</p>
                         {/* Loading / Grid */}
                         {unavailable ? (
                             <p role="alert" className="rounded-2xl border p-5">Les tarifs publics sont momentanément indisponibles. Consultez les pages des opérateurs.</p>
@@ -190,8 +196,8 @@ function OffersContent({initialOffers:offers,unavailable}:OfferPageProps) {
                                 <h3 className="text-xl font-bold text-zinc-900 dark:text-white mb-2">{t('offers_no_results')}</h3>
                                 <p className="text-zinc-500 mb-6">{t('offers_adjust_filters')}</p>
                                 <button
-                                    onClick={() => { setCategory('all'); setSearchQuery(''); setOperator(''); setBudget(null); setDataMin(null); setTech(''); }}
-                                    className="text-blue-600 font-bold hover:underline"
+                                    onClick={() => { setSearchQuery(''); setOperator(''); setBudget(null); setDataMin(null); setTech(''); }}
+                                    className="inline-flex min-h-11 items-center px-4 text-blue-700 font-bold underline dark:text-blue-300"
                                 >
                                     {t('offers_reset_filters')}
                                 </button>
@@ -199,7 +205,7 @@ function OffersContent({initialOffers:offers,unavailable}:OfferPageProps) {
                         ) : (
                             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-6">
                                 {filteredOffers.map(offer => (
-                                    <div key={offer.id}><OfferCard offer={offer} /><Link className="mt-2 inline-block text-blue-600 underline" href={`/offres/${offer.id}`}>Fiche complète : {offer.title}</Link></div>
+                                    <OfferCard key={offer.id} offer={offer} detailsHref={`/offres/${offer.id}`} />
                                 ))}
                             </div>
                         )}
