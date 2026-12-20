@@ -167,9 +167,9 @@ export function OfferCard({ offer, onSelect }: { offer: OfferProps, onSelect?: (
                             <div className="flex flex-col items-center justify-center text-center">
                                 <div className={`flex items-center text-green-600 mb-1 gap-1 ${isRtl ? 'flex-row-reverse' : ''}`}>
                                     <ArrowDown className="w-3 h-3" />
-                                    <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Download</span>
+                                    <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">{!offer.download_speed && offer.mobile_data_gb ? t('card_data') : locale === 'ar' ? 'سرعة التحميل' : 'Débit'}</span>
                                 </div>
-                                <span className="font-bold text-lg leading-none">{offer.download_speed} <span className="text-xs font-normal text-zinc-400">Mbps</span></span>
+                                <span className="font-bold text-lg leading-none">{offer.download_speed ? offer.download_speed + ' Mbit/s' : offer.mobile_data_gb ? offer.mobile_data_gb + (locale === 'ar' ? ' جيجا' : ' Go') : locale === 'ar' ? 'غير محدد' : 'Non indiqué'}</span>
                             </div>
                             <div className="flex flex-col items-center justify-center text-center border-s border-zinc-200 dark:border-zinc-800 ps-3">
                                 <div className={`flex items-center text-blue-600 mb-1 gap-1 ${isRtl ? 'flex-row-reverse' : ''}`}>

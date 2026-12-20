@@ -34,9 +34,13 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
  const {slug}=await params
  const offer=await getOffer(slug)
  if(!offer)return{title:'Offre indisponible',robots:{index:false,follow:false}}
+ const operator = offer.operator_name === 'Orange Morocco' ? 'Orange Maroc' : offer.operator_name
+ const title = offer.technology === 'FTTH' && offer.download_speed
+   ? 'Fibre ' + operator + ' ' + (offer.download_speed === 1000 ? '1 Gbit/s' : offer.download_speed + ' Mbit/s')
+   : offer.title + ' | ' + operator
  return{
-  title:offer.title+' | '+offer.operator_name+' — Tarif au Maroc',
-  description:'Consultez le tarif public de '+offer.title+' ('+offer.operator_name+'), ses caractéristiques, sa source et sa date de vérification. Éligibilité à confirmer.',
+  title: title + ' : ' + offer.price_dh + ' DH/mois',
+  description: title + ' à ' + offer.price_dh + ' DH/mois. Consultez la source opérateur et comparez les offres au Maroc. Vérifiez les frais et l’éligibilité avant de souscrire.',
   alternates:{canonical:'https://monforfait.ma/offres/'+offer.id},
   openGraph:{title:offer.title+' — '+offer.operator_name,
     description:'Forfait '+(offer.category==='mobile'?'mobile':'internet')+' au tarif public référencé de '+offer.price_dh+' DH/mois.'}
