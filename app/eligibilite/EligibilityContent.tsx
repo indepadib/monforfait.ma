@@ -1,5 +1,6 @@
 "use client"
 
+import { useState } from 'react';
 import { Navigation } from '@/components/Navigation';
 import { EligibilityChecker } from '@/components/EligibilityChecker';
 import { ShieldCheck, Crosshair, Users } from 'lucide-react';
@@ -7,6 +8,7 @@ import { useTranslation } from '@/lib/LocaleContext';
 
 export default function EligibilityContent() {
     const { t, isRtl } = useTranslation();
+    const [quickFibre, setQuickFibre] = useState(false);
 
     return (
         <main className="min-h-screen bg-zinc-50 dark:bg-black font-sans pb-20 selection:bg-blue-500/30 text-start" dir={isRtl ? 'rtl' : 'ltr'}>
@@ -33,6 +35,13 @@ export default function EligibilityContent() {
                         {t('elig_page_desc')}
                     </p>
 
+                    <a href="#demande" onClick={() => setQuickFibre(true)} className="mb-5 inline-flex min-h-12 items-center justify-center rounded-xl bg-white px-5 py-3 font-bold text-blue-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                        {isRtl ? 'طلب ربط جديد بالألياف' : 'Demander un raccordement fibre'}
+                    </a>
+                    <p className="mb-6 text-sm text-blue-100">
+                        {isRtl ? 'طلب مساعدة مجاني، دون اشتراك أو تأكيد فوري للتغطية.' : 'Demande d’aide gratuite, sans abonnement ni confirmation immédiate de couverture.'}
+                    </p>
+
                     <div className={`flex flex-wrap justify-center gap-6 text-sm font-medium text-blue-100 ${isRtl ? 'flex-row-reverse' : ''}`}>
                         <span className={`flex items-center gap-2 ${isRtl ? 'flex-row-reverse' : ''}`}><ShieldCheck className="w-4 h-4 text-green-400" /> {t('elig_page_secure')}</span>
                         <span className={`flex items-center gap-2 ${isRtl ? 'flex-row-reverse' : ''}`}><Crosshair className="w-4 h-4 text-blue-300" /> {isRtl ? 'التغطية تخضع للتأكيد' : 'Couverture à confirmer'}</span>
@@ -52,7 +61,7 @@ export default function EligibilityContent() {
                         <a className="underline underline-offset-4 text-blue-700 dark:text-blue-300" href="tel:124">{isRtl ? 'اتصل بخدمة الألياف: 124' : 'Appeler le service fibre : 124'}</a>
                         <a className="underline underline-offset-4 text-blue-700 dark:text-blue-300" href="https://www.iam.ma/ou-nous-trouver">{isRtl ? 'ابحث عن وكالة اتصالات المغرب' : 'Trouver une agence IAM'}</a>
                         <a className="underline underline-offset-4 text-blue-700 dark:text-blue-300" href="https://www.iam.ma/fibre-optique">{isRtl ? 'عروض الألياف الرسمية' : 'Voir les offres fibre sur iam.ma'}</a>
-                        <a className="underline underline-offset-4 text-blue-700 dark:text-blue-300" href="#demande">{isRtl ? 'طلب المساعدة من MonForfait' : 'Demander de l’aide à MonForfait'}</a>
+                        <a className="underline underline-offset-4 text-blue-700 dark:text-blue-300" href="#demande" onClick={() => setQuickFibre(false)}>{isRtl ? 'طلب المساعدة من MonForfait' : 'Demander de l’aide à MonForfait'}</a>
                     </div>
                 </div>
             </section>
@@ -65,7 +74,14 @@ export default function EligibilityContent() {
                         {isRtl ? 'اختر الخدمة التي تحتاجها. هذا طلب مساعدة، وليس اختبارًا فوريًا للتغطية أو اشتراكًا.' : 'Choisissez le service qui vous intéresse. Vous envoyez une demande d’aide, pas un test instantané de couverture ni un abonnement.'}
                     </p>
                 </div>
-                <EligibilityChecker />
+                <EligibilityChecker key={quickFibre ? 'fibre' : 'standard'} quickFibre={quickFibre} />
+            </section>
+
+            <section className="mx-auto mt-8 max-w-2xl px-4 text-sm text-zinc-700 dark:text-zinc-200" aria-label={isRtl ? 'أدلة توصيل الألياف' : 'Guides de raccordement fibre'}>
+                <ul className="space-y-3">
+                    <li><a className="font-medium underline underline-offset-4" href="/blog/eligibilite-fibre-orange-maroc">{isRtl ? 'التحقق من توفر ألياف Orange المغرب' : 'Éligibilité fibre Orange Maroc : vérifier son adresse'}</a></li>
+                    <li><a className="font-medium underline underline-offset-4" href="/blog/installer-fibre-immeuble-ancien">{isRtl ? 'تركيب الألياف في مبنى قديم' : 'Installer la fibre dans un immeuble ancien'}</a></li>
+                </ul>
             </section>
 
             {/* SEO Trust Elements */}

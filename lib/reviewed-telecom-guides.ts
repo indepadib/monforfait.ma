@@ -6,6 +6,40 @@ const coverImage = 'https://images.unsplash.com/photo-1510511459019-5dee995ad35c
 
 export const REVIEWED_TELECOM_GUIDES: BlogPost[] = [
     {
+        slug: 'eligibilite-fibre-orange-maroc',
+        title: 'Éligibilité fibre Orange Maroc : comment vérifier votre adresse',
+        excerpt: 'Où vérifier votre adresse auprès d’Orange, quoi demander pour un premier raccordement et quels frais contrôler avant de signer.',
+        date: '2026-12-20', reviewedOn: '2026-12-20', author, coverImage: '/branding/forfait.png', category: 'Guide',
+        tags: ['Fibre optique', 'Orange Maroc', 'Éligibilité'],
+        content: `
+<p><strong>Commencez par faire vérifier votre adresse exacte auprès d’Orange Maroc.</strong> Une offre disponible dans votre ville ne garantit pas que votre immeuble ou votre appartement puisse être raccordé. MonForfait ne teste pas la couverture en direct.</p>
+<h2>Où faire vérifier l’éligibilité fibre Orange ?</h2>
+<ol><li>Ouvrez la <a href="https://www.orange.ma/WiFi-a-la-Maison/Fibre-d-Orange/Offres-Fibre-d-Orange">page Fibre Orange Maroc</a>. Dans « Comment souscrire à la Fibre ? », suivez le lien de vérification en ligne.</li><li>Si l’adresse n’est pas reconnue, Orange indique le <strong>05 2000 2000</strong> et ses agences comme autres points de contact. Préparez la ville, la rue, le numéro, l’entrée, l’étage et un repère utile.</li><li>Précisez si une prise optique existe et si vous souhaitez un premier raccordement ou un changement d’opérateur. Demandez ensuite le créneau proposé et ce qui est inclus dans la pose.</li></ol>
+<h2>Adresse non reconnue, zone non couverte ou raccordement confirmé ?</h2>
+<ul><li><strong>Adresse non reconnue :</strong> faites vérifier l’immeuble par Orange avant de conclure que la fibre est indisponible.</li><li><strong>Zone non couverte :</strong> Orange indique proposer une solution de partage d’infrastructure dans certains cas. Demandez si elle est proposée à votre adresse ; ce n’est pas une garantie.</li><li><strong>Raccordement confirmé :</strong> comparez le coût de pose, la box, le prix mensuel et la durée d’engagement dans le récapitulatif de l’offre. Une vérification positive n’est pas une activation.</li></ul>
+<h2>Avant de signer</h2>
+<p>Demandez le montant de la première facture et le total sur douze mois. Les deux ne se lisent pas de la même manière : Orange indique que la première facture tient compte du prorata depuis l’activation. Consultez l’<a href="https://www.orange.ma/Assistance/Equipement-internet/la-fibre">assistance fibre Orange</a> et vérifiez les frais propres à votre dossier.</p>
+<p><a href="/eligibilite">Demander de l’aide à MonForfait sans souscrire</a> · <a href="/fibre-optique-maroc#cout-fibre">Comparer les coûts fibre sur 12 mois</a> · <a href="/blog/installer-fibre-immeuble-ancien">Préparer le raccordement dans un immeuble ancien</a>.</p>`,
+    },
+    {
+        slug: 'installer-fibre-immeuble-ancien',
+        title: 'Installer la fibre dans un immeuble ancien au Maroc : que vérifier ?',
+        excerpt: 'Vérifiez si votre appartement peut être raccordé, préparez le passage du technicien et demandez le coût total avant de signer.',
+        date: '2026-02-20', reviewedOn: '2026-12-20', author, coverImage: '/branding/forfait.png', category: 'Guide',
+        tags: ['Fibre optique', 'Installation', 'Éligibilité', 'Maroc'],
+        content: `
+<p><strong>Un quartier couvert ne suffit pas.</strong> Avant de choisir une offre fibre, demandez à l’opérateur de vérifier le raccordement de votre appartement, avec le numéro d’immeuble, l’entrée et l’étage. Même si un voisin est raccordé, vérifiez votre logement avec l’opérateur que vous envisagez.</p>
+<h2>Votre appartement n’a pas encore la fibre ?</h2>
+<ol><li><strong>Repérez une prise optique existante.</strong> Si vous en avez une, signalez-la et demandez si elle peut être réutilisée. Sinon, précisez qu’il s’agit d’un premier raccordement.</li><li><strong>Préparez l’accès à l’immeuble.</strong> Demandez au gardien ou au syndic comment accéder au local technique. En location, vérifiez avec le propriétaire avant d’accepter un perçage ou un câble apparent.</li><li><strong>Validez le trajet et la position de la box.</strong> Montrez au technicien l’emplacement souhaité, près d’une prise électrique. <a href="https://www.orange.ma/WiFi-a-la-Maison/Fibre-d-Orange/Offres-Fibre-d-Orange">Orange précise</a> que le point d’arrivée dépend des contraintes du logement. Vérifiez que la pose proposée couvre le parcours.</li></ol>
+<h2>Quel montant prévoir ?</h2>
+<p>Demandez ce qui est à payer à l’installation, puis le total sur douze mois : mensualités réellement applicables, frais obligatoires et options choisies. Notez séparément les frais remboursables et leurs conditions. Ne supposez pas que des frais non précisés sont nuls.</p>
+<ul><li><a href="https://www.orange.ma/Assistance/Equipement-internet/la-fibre">Orange</a> indique que l’abonnement de la première facture peut être au prorata de l’activation.</li><li><a href="https://inwi.ma/fr/particuliers/offres-internet/wifi-a-la-maison/fibre-optique">inwi</a> distingue des frais remboursables de mise à disposition du Wi-Fi ; confirmez le montant sur l’offre exacte.</li><li><a href="https://www.iam.ma/fibre-optique">Maroc Telecom</a> précise les conditions de restitution de l’équipement mis à disposition dans son catalogue fibre.</li></ul>
+<h2>La demande à envoyer à l’opérateur</h2>
+<blockquote><p>Mon appartement est au [étage], entrée [entrée], à [adresse]. Pouvez-vous confirmer le raccordement, préciser le montant à payer au départ et le total sur douze mois, puis indiquer le délai, l’engagement et les conditions de restitution de la box ?</p></blockquote>
+<p>Si vous avez déjà une connexion, attendez que la nouvelle fonctionne avant de couper l’ancienne, sauf si la procédure de transfert de votre opérateur vous indique autrement.</p>
+<p><a href="/eligibilite">Préparer la vérification de mon adresse</a> · <a href="/fibre-optique-maroc#cout-fibre">Comparer le coût fibre sur 12 mois</a>.</p>`,
+    },
+    {
         slug: 'comparatif-forfait-99dh-maroc',
         title: 'Forfait mobile à 99 DH au Maroc : data et appels comparés',
         excerpt: 'À 99 DH par mois, comparez les Go et les heures annoncés par Orange, inwi et Maroc Telecom avant de choisir.',

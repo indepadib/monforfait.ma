@@ -67,8 +67,8 @@ export function HomeClient() {
               <LockKeyhole aria-hidden="true" className="mt-px h-4 w-4 shrink-0 text-blue-200" />
               <span>{tr('Tarifs publics indicatifs. Contact uniquement à votre demande.', 'الأسعار المعلنة استرشادية، والتواصل فقط بطلب منك.')}</span>
             </div>
-            <Link href="/eligibilite" className="justify-self-start py-1 text-xs font-semibold text-blue-200 underline underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300">
-              {tr('Demander une vérification de couverture', 'اطلب التحقق من تغطية الإنترنت')}
+            <Link href="/eligibilite" className="inline-flex min-h-11 items-center justify-self-start py-1 text-sm font-semibold text-blue-200 underline underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300">
+              {tr('Demander une vérification fibre', 'اطلب التحقق من تغطية الألياف')}
             </Link>
           </div>
         </div>

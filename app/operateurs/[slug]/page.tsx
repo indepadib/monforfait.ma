@@ -52,6 +52,9 @@ export default async function OperatorPage({params}:Props){
     {config.dbName === 'Maroc Telecom' && (
      <Link href="/eligibilite#fibre-iam" className="mt-4 inline-block text-blue-300 underline underline-offset-4">Comment vérifier l’éligibilité fibre IAM à votre adresse</Link>
     )}
+    {slug.toLowerCase() === 'orange' && (
+     <Link href="/blog/eligibilite-fibre-orange-maroc" className="mt-4 inline-block text-blue-300 underline underline-offset-4">Éligibilité fibre Orange Maroc : les démarches</Link>
+    )}
     <div className="flex flex-wrap gap-3 mt-7">
      <span className="inline-flex items-center gap-2 bg-white/10 rounded-xl px-4 py-3 text-sm"><Wifi className="w-4 h-4"/>{fibre} offre(s) internet</span>
      <span className="inline-flex items-center gap-2 bg-white/10 rounded-xl px-4 py-3 text-sm"><Smartphone className="w-4 h-4"/>{mobile} offre(s) mobile</span>

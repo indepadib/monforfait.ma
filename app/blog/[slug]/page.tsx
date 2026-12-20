@@ -7,8 +7,9 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Navigation } from '@/components/Navigation'
 import { BLOG_POSTS, REVIEWED_TELECOM_GUIDES } from '@/lib/blog-data'
-import { Calendar, User, ChevronLeft, Share2 } from 'lucide-react'
+import { Calendar, User, ChevronLeft } from 'lucide-react'
 import { Breadcrumbs } from '@/components/Breadcrumbs'
+import { ShareArticle } from '@/components/ShareArticle'
 
 import { supabase } from '@/lib/supabaseClient'
 
@@ -89,6 +90,8 @@ export default async function BlogPostPage({ params }: Props) {
         notFound()
     }
 
+    const fibreGuide = ['eligibilite-fibre-orange-maroc', 'installer-fibre-immeuble-ancien'].includes(post.slug)
+
     // Schema.org Article
     const jsonLd = {
         '@context': 'https://schema.org',
@@ -164,6 +167,7 @@ export default async function BlogPostPage({ params }: Props) {
                             {post.reviewedOn ? 'Vérifié le ' : ''}{new Date(post.reviewedOn || post.date).toLocaleDateString('fr-MA', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}
                         </div>
                     </div>
+                    <ShareArticle title={post.title} slug={post.slug} />
                 </header>
 
                 {/* Cover Image */}
@@ -193,13 +197,13 @@ export default async function BlogPostPage({ params }: Props) {
                         <div className="bg-gradient-to-br from-blue-600 to-purple-600 rounded-2xl p-8 text-white sticky top-24">
                             <h3 className="text-xl font-bold mb-4">Trouvez votre forfait idéal</h3>
                             <p className="text-white/90 mb-6 text-sm">
-                                Faites le quiz en 1 minute et découvrez les meilleures offres pour vous.
+                                {fibreGuide ? 'Préparez votre demande de raccordement. La disponibilité reste à confirmer par l’opérateur.' : 'Comparez les offres en fonction de vos besoins.'}
                             </p>
                             <Link
-                                href="/quiz"
+                                href={fibreGuide ? "/eligibilite" : "/quiz"}
                                 className="block w-full text-center py-3 bg-white text-blue-600 font-bold rounded-xl hover:shadow-lg transition-all"
                             >
-                                Commencer le Quiz
+                                {fibreGuide ? "Demander une vérification fibre" : "Commencer le quiz"}
                             </Link>
                         </div>
                     </div>

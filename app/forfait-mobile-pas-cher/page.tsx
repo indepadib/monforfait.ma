@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic'
 const catalogue = '/offers?category=mobile'
 
 export const metadata: Metadata = {
-    title: 'Forfaits mobiles pas chers au Maroc | MonForfait.ma',
+    title: 'Forfaits mobiles pas chers au Maroc',
     description: 'Comparez les forfaits mobiles au Maroc par mensualité, data et appels. Consultez les tarifs publics sourcés sans fournir vos coordonnées.',
     alternates: { canonical: '/forfait-mobile-pas-cher' },
 }
