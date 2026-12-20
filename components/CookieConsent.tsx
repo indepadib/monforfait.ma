@@ -1,11 +1,12 @@
 'use client'
 import {useEffect,useState} from 'react'
-import {Cookie,ShieldCheck} from 'lucide-react'
+import {Cookie} from 'lucide-react'
 import Link from 'next/link'
 import {useTranslation} from '@/lib/LocaleContext'
 
 export function CookieConsent(){
  const {isRtl}=useTranslation()
+ const tr=(fr:string,ar:string)=>isRtl?ar:fr
  const [show,setShow]=useState(false)
  useEffect(()=>{
   const previous=window.localStorage.getItem('monforfait_cookie_consent')
@@ -22,13 +23,13 @@ export function CookieConsent(){
   if(before==='accepted'&&value==='refused')window.location.reload()
  }
  if(!show)return null
- return <aside aria-label="Préférences de confidentialité" className={`fixed bottom-20 ${isRtl?'left-3':'right-3'} z-[95] w-[calc(100%-1.5rem)] sm:max-w-sm rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-6 shadow-2xl`} dir={isRtl?'rtl':'ltr'}>
-  <div className="flex items-center gap-3"><Cookie className="w-7 h-7 text-blue-600"/><h2 className="font-bold text-lg text-zinc-900 dark:text-white">Vos choix de confidentialité</h2></div>
-  <p className="text-sm text-zinc-600 dark:text-zinc-300 mt-3 leading-relaxed">Les cookies strictement nécessaires permettent le fonctionnement du site. Avec votre accord, nous pouvons activer les statistiques de fréquentation et les services publicitaires tiers. Le refus n'empêche pas de comparer les offres.</p>
-  <p className="flex gap-2 items-start text-xs text-zinc-500 mt-3"><ShieldCheck className="w-4 h-4 shrink-0"/>Vous pouvez modifier votre choix dans le pied de page. <Link href="/legal/privacy" className="underline text-blue-600">Confidentialité</Link>.</p>
-  <div className="mt-5 grid grid-cols-2 gap-3">
-   <button type="button" onClick={()=>choose('refused')} className="rounded-xl border border-zinc-300 dark:border-zinc-600 px-3 py-3 text-sm font-semibold text-zinc-900 dark:text-white">Tout refuser</button>
-   <button type="button" onClick={()=>choose('accepted')} className="rounded-xl bg-blue-600 px-3 py-3 text-sm font-semibold text-white">Tout accepter</button>
+ return <aside aria-label={tr("Préférences de confidentialité","إعدادات الخصوصية")} className={`fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] sm:bottom-6 ${isRtl?'left-3':'right-3'} z-[95] w-[calc(100%-1.5rem)] sm:max-w-sm rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-4 shadow-2xl`} dir={isRtl?'rtl':'ltr'}>
+  <div className="flex items-center gap-3"><Cookie className="w-5 h-5 text-blue-600"/><h2 className="font-bold text-base text-zinc-900 dark:text-white">{tr("Vos choix de confidentialité","خيارات الخصوصية")}</h2></div>
+  <p className="text-sm text-zinc-600 dark:text-zinc-300 mt-2 leading-snug">{tr("Les cookies de mesure d’audience et de publicité sont facultatifs. Comparez les offres même en les refusant.","ملفات تعريف الارتباط الخاصة بالإحصاءات والإعلانات اختيارية. يمكنك مقارنة العروض حتى عند رفضها.")}</p>
+  <p className="mt-2 text-xs text-zinc-600 dark:text-zinc-300"><Link href="/legal/privacy" className="underline">{tr("En savoir plus","المزيد عن الخصوصية")}</Link> · {tr("Choix modifiable en bas de page.","يمكنك تغيير اختيارك أسفل الصفحة.")}</p>
+  <div className="mt-3 grid grid-cols-2 gap-3">
+   <button type="button" onClick={()=>choose('refused')} className="min-h-11 rounded-xl border border-zinc-500 px-2 py-2 text-sm font-semibold text-zinc-900 dark:text-white">{tr("Tout refuser","رفض الكل")}</button>
+   <button type="button" onClick={()=>choose('accepted')} className="min-h-11 rounded-xl border border-zinc-500 px-2 py-2 text-sm font-semibold text-zinc-900 dark:text-white">{tr("Tout accepter","قبول الكل")}</button>
   </div>
  </aside>
 }

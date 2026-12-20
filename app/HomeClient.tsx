@@ -41,12 +41,11 @@ export function HomeClient() {
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.15em] text-blue-200">
               {tr('Comparateur indépendant · Maroc', 'مقارنة مستقلة · المغرب')}
             </p>
-            <h1 id="home-offers-title" className="max-w-[15ch] text-[clamp(2.2rem,6vw,4.5rem)] font-black leading-[1.06] tracking-[-0.045em]">
-              {tr('Les prix d’abord.', 'الأسعار أولاً.')}
-              <span className="mt-1 block text-blue-300">{tr('Votre numéro, seulement si vous le voulez.', 'ورقم هاتفك فقط إذا رغبت.')}</span>
+            <h1 id="home-offers-title" className="max-w-[19ch] text-[clamp(2.05rem,5.9vw,4.25rem)] font-black leading-[1.06] tracking-[-0.045em]">
+              {tr('Comparez les forfaits et Internet au Maroc', 'قارن اشتراكات الهاتف والإنترنت في المغرب')}
             </h1>
             <p className="mt-4 max-w-md text-[0.95rem] leading-relaxed text-slate-200 md:text-base">
-              {tr('Comparez gratuitement les forfaits mobiles et la fibre au Maroc, sans inscription.', 'قارن اشتراكات الهاتف المحمول والألياف في المغرب مجاناً ودون تسجيل.')}
+              {tr('Orange, inwi et Maroc Telecom : consultez les prix sans laisser votre numéro.', 'أورنج وإنوي واتصالات المغرب: اطّلع على الأسعار دون إدخال رقم هاتفك.')}
             </p>
           </div>
 
@@ -67,22 +66,29 @@ export function HomeClient() {
               <LockKeyhole aria-hidden="true" className="mt-px h-4 w-4 shrink-0 text-blue-200" />
               <span>{tr('Tarifs publics indicatifs. Contact uniquement à votre demande.', 'الأسعار المعلنة استرشادية، والتواصل فقط بطلب منك.')}</span>
             </div>
-            <Link href="/eligibilite#demande-fibre" className="inline-flex min-h-11 items-center justify-self-start py-1 text-sm font-semibold text-blue-200 underline underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300">
-              {tr('Demander une vérification fibre', 'اطلب التحقق من تغطية الألياف')}
-            </Link>
+            <nav aria-label={tr('Autres besoins Internet', 'خيارات أخرى للإنترنت')} className="flex flex-wrap gap-x-4 text-sm font-semibold text-blue-200">
+              <Link href="/eligibilite#demande-fibre" className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300">
+                {tr('Vérifier ma couverture fibre', 'التحقق من تغطية الألياف')}
+              </Link>
+              <Link href="/box-5g-maroc" className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300">
+                {tr('Voir les box 5G', 'عروض الإنترنت المنزلي 5G')}
+              </Link>
+              <Link href="/speedtest" className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300">
+                {tr('Tester mon débit', 'اختبار سرعة الإنترنت')}
+              </Link>
+            </nav>
           </div>
         </div>
       </section>
 
+      <nav aria-label={tr('Comparatifs par abonnement', 'مقارنات حسب الاشتراك')} className="mx-auto flex max-w-3xl flex-wrap gap-5 px-5 py-7 text-sm font-semibold text-blue-700 dark:text-blue-300 sm:px-8">
+        <Link className="underline underline-offset-4" href="/fibre-optique-maroc">{tr('Prix et débits de la fibre au Maroc', 'أسعار وسرعات الألياف في المغرب')}</Link>
+        <Link className="underline underline-offset-4" href="/forfait-mobile-pas-cher">{tr('Forfaits mobiles par prix', 'اشتراكات الهاتف حسب السعر')}</Link>
+      </nav>
+
       <section className="mx-auto w-full max-w-3xl px-5 pt-6 sm:px-8 sm:pt-10">
         <ScamDetector />
       </section>
-
-      <nav aria-label={tr('Comparatifs par abonnement', 'مقارنات حسب الاشتراك')} className="mx-auto flex max-w-3xl flex-wrap gap-5 px-5 py-7 text-sm font-semibold text-blue-700 dark:text-blue-300 sm:px-8">
-        <Link className="underline underline-offset-4" href="/fibre-optique-maroc">{tr('Prix et débits de la fibre au Maroc', 'أسعار وسرعات الألياف في المغرب')}</Link>
-        <Link className="underline underline-offset-4" href="/box-5g-maroc">{tr('Comparer les box 5G', 'قارن عروض الإنترنت المنزلي 5G')}</Link>
-        <Link className="underline underline-offset-4" href="/forfait-mobile-pas-cher">{tr('Forfaits mobiles par prix', 'اشتراكات الهاتف حسب السعر')}</Link>
-      </nav>
 
       <PartnerLogos />
 
