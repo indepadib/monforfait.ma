@@ -98,7 +98,7 @@ export default async function FibreMaroc() {
                     <p className="mt-4 max-w-2xl text-zinc-300">Abonnements grand public, classés par mensualité. Les tarifs proviennent des opérateurs et se comparent sans numéro de téléphone.</p>
                     <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1">
                         <a className="inline-flex min-h-11 items-center rounded-xl bg-blue-700 px-4 font-bold text-white" href="#cout-fibre">Voir le coût sur 12 mois</a>
-                        <Link className="inline-flex min-h-11 items-center underline" href="/eligibilite#demande">Demander de l’aide pour ma fibre</Link>
+                        <Link className="inline-flex min-h-11 items-center underline" href="/eligibilite#demande-fibre">Demander de l’aide pour ma fibre</Link>
                     </div>
                 </div>
             </header>

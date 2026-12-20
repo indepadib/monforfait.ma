@@ -9,7 +9,9 @@ test('fibre express requiert une action explicite et conserve le chemin généri
   assert.match(page,/onClick=\{\(\) => setQuickFibre\(false\)\}/)
   assert.match(wizard,/quickFibre \? 'LOCATION' : 'NEED'/)
   assert.match(wizard,/quickFibre \? 'Fibre Optique' : ''/)
-  assert.match(wizard,/quickFibre \? t\('elig_reason_new'\) : ''/)
+  assert.match(page,/window.location.hash === '#demande-fibre'/)
+  assert.match(wizard,/const \[reasonCode, setReasonCode\] = useState\(''\)/)
+  assert.match(wizard,/Votre raison \(facultatif\)/)
   assert.match(wizard,/onClick=\{\(\) => setStep\('REASON'\)\}/)
 })
 test('la mesure ne contient pas de données personnelles et la confirmation suit le stockage réussi',()=>{

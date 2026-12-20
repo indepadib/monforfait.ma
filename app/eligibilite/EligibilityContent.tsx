@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Navigation } from '@/components/Navigation';
 import { EligibilityChecker } from '@/components/EligibilityChecker';
 import { ShieldCheck, Crosshair, Users } from 'lucide-react';
@@ -9,6 +9,15 @@ import { useTranslation } from '@/lib/LocaleContext';
 export default function EligibilityContent() {
     const { t, isRtl } = useTranslation();
     const [quickFibre, setQuickFibre] = useState(false);
+    useEffect(() => {
+        const syncIntent = () => {
+            if (window.location.hash === '#demande-fibre') setQuickFibre(true);
+            else if (window.location.hash === '#demande') setQuickFibre(false);
+        };
+        syncIntent();
+        window.addEventListener('hashchange', syncIntent);
+        return () => window.removeEventListener('hashchange', syncIntent);
+    }, []);
 
     return (
         <main className="min-h-screen bg-zinc-50 dark:bg-black font-sans pb-20 selection:bg-blue-500/30 text-start" dir={isRtl ? 'rtl' : 'ltr'}>
@@ -35,7 +44,7 @@ export default function EligibilityContent() {
                         {t('elig_page_desc')}
                     </p>
 
-                    <a href="#demande" onClick={() => setQuickFibre(true)} className="mb-5 inline-flex min-h-12 items-center justify-center rounded-xl bg-white px-5 py-3 font-bold text-blue-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                    <a href="#demande-fibre" onClick={() => setQuickFibre(true)} className="mb-5 inline-flex min-h-12 items-center justify-center rounded-xl bg-white px-5 py-3 font-bold text-blue-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
                         {isRtl ? 'طلب ربط جديد بالألياف' : 'Demander un raccordement fibre'}
                     </a>
                     <p className="mb-6 text-sm text-blue-100">
@@ -66,14 +75,17 @@ export default function EligibilityContent() {
                 </div>
             </section>
             <section id="demande" aria-labelledby="demande-heading" className="mx-auto max-w-5xl scroll-mt-24 px-4">
+                <div id="demande-fibre" className="scroll-mt-24" aria-hidden="true" />
                 <div className="mx-auto mb-4 max-w-2xl px-2">
                     <h2 id="demande-heading" className="text-xl font-black text-zinc-900 dark:text-white">
                         {isRtl ? 'طلب المساعدة من MonForfait' : 'Demander de l’aide à MonForfait'}
                     </h2>
                     <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-300">
-                        {isRtl ? 'اختر الخدمة التي تحتاجها. هذا طلب مساعدة، وليس اختبارًا فوريًا للتغطية أو اشتراكًا.' : 'Choisissez le service qui vous intéresse. Vous envoyez une demande d’aide, pas un test instantané de couverture ni un abonnement.'}
+                        {quickFibre ? (isRtl ? 'الألياف محددة مسبقًا. التغطية تحتاج إلى تأكيد.' : 'Fibre présélectionnée. Le raccordement reste à confirmer.') :
+                            (isRtl ? 'اختر الخدمة التي تحتاجها. هذا طلب مساعدة، وليس اختبارًا فوريًا للتغطية أو اشتراكًا.' : 'Choisissez le service qui vous intéresse. Vous envoyez une demande d’aide, pas un test instantané de couverture ni un abonnement.')}
                     </p>
                 </div>
+                {quickFibre && <a className="mx-auto mb-3 flex min-h-11 max-w-2xl items-center px-2 text-sm font-semibold text-blue-700 underline dark:text-blue-300" href="#demande" onClick={() => setQuickFibre(false)}>{isRtl ? 'اختيار خدمة أخرى' : 'Je cherche un autre service'}</a>}
                 <EligibilityChecker key={quickFibre ? 'fibre' : 'standard'} quickFibre={quickFibre} />
             </section>
 

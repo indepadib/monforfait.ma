@@ -200,7 +200,7 @@ export default async function BlogPostPage({ params }: Props) {
                                 {fibreGuide ? 'Préparez votre demande de raccordement. La disponibilité reste à confirmer par l’opérateur.' : 'Comparez les offres en fonction de vos besoins.'}
                             </p>
                             <Link
-                                href={fibreGuide ? "/eligibilite" : "/quiz"}
+                                href={fibreGuide ? "/eligibilite#demande-fibre" : "/quiz"}
                                 className="block w-full text-center py-3 bg-white text-blue-600 font-bold rounded-xl hover:shadow-lg transition-all"
                             >
                                 {fibreGuide ? "Demander une vérification fibre" : "Commencer le quiz"}

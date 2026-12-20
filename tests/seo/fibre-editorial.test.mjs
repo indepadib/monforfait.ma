@@ -9,7 +9,7 @@ test('les deux guides sont uniques et relient les sources officielles au parcour
     const guides=REVIEWED_TELECOM_GUIDES.filter(item=>item.slug===slug)
     assert.equal(guides.length,1)
     assert.match(guides[0].content,/https:\/\/www\.orange\.ma\//)
-    assert.match(guides[0].content,/href="\/eligibilite"/)
+    assert.match(guides[0].content,/href="\/eligibilite#demande-fibre"/)
     assert.match(guides[0].content,/href="\/fibre-optique-maroc#cout-fibre"/)
     assert.ok(guides[0].excerpt.length<170)
   }

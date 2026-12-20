@@ -26,8 +26,8 @@ export function EligibilityChecker({ quickFibre = false }: { quickFibre?: boolea
     const [lon, setLon] = useState<number | null>(null);
     const [name, setName] = useState('');
     const [phone, setPhone] = useState('');
-    const [reasonCode, setReasonCode] = useState(quickFibre ? 'new_line' : '');
-    const [reason, setReason] = useState(quickFibre ? t('elig_reason_new') : '');
+    const [reasonCode, setReasonCode] = useState('');
+    const [reason, setReason] = useState('');
     const [city, setCity] = useState('');
     const [timing, setTiming] = useState('checking');
     const [isSubmitting, setIsSubmitting] = useState(false);
@@ -183,6 +183,17 @@ export function EligibilityChecker({ quickFibre = false }: { quickFibre?: boolea
                               onChange={e => { setAddress(e.target.value); setLat(null); setLon(null); }}
                               placeholder={isRtl ? 'الشارع والرقم' : 'Rue et numéro'} className="mt-2 w-full rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-4 py-3"/>
                         </label>
+                        {quickFibre && <label className="block text-sm font-bold text-zinc-700 dark:text-zinc-200">
+                            {isRtl ? 'السبب (اختياري)' : 'Votre raison (facultatif)'}
+                            <select value={reasonCode} onChange={e => { setReasonCode(e.target.value); setReason(e.target.selectedOptions[0]?.value ? e.target.selectedOptions[0].text : ''); }}
+                              className="mt-2 w-full rounded-xl border border-zinc-300 bg-white px-4 py-3 dark:border-zinc-700 dark:bg-zinc-950">
+                                <option value="">{isRtl ? 'لم أحدد بعد' : 'Je ne précise pas'}</option>
+                                <option value="new_line">{t('elig_reason_new')}</option>
+                                <option value="moving">{t('elig_reason_moving')}</option>
+                                <option value="better_price">{t('elig_reason_cheaper')}</option>
+                                <option value="better_speed">{t('elig_reason_faster')}</option>
+                            </select>
+                        </label>}
                         <button type="button" onClick={() => setUseMap(v => !v)} aria-expanded={useMap}
                             className="inline-flex min-h-11 items-center gap-2 font-semibold text-blue-700 underline dark:text-blue-300">
                             <MapPin aria-hidden="true" className="h-4 w-4"/>

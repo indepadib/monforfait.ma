@@ -19,7 +19,7 @@ export const REVIEWED_TELECOM_GUIDES: BlogPost[] = [
 <ul><li><strong>Adresse non reconnue :</strong> faites vérifier l’immeuble par Orange avant de conclure que la fibre est indisponible.</li><li><strong>Zone non couverte :</strong> Orange indique proposer une solution de partage d’infrastructure dans certains cas. Demandez si elle est proposée à votre adresse ; ce n’est pas une garantie.</li><li><strong>Raccordement confirmé :</strong> comparez le coût de pose, la box, le prix mensuel et la durée d’engagement dans le récapitulatif de l’offre. Une vérification positive n’est pas une activation.</li></ul>
 <h2>Avant de signer</h2>
 <p>Demandez le montant de la première facture et le total sur douze mois. Les deux ne se lisent pas de la même manière : Orange indique que la première facture tient compte du prorata depuis l’activation. Consultez l’<a href="https://www.orange.ma/Assistance/Equipement-internet/la-fibre">assistance fibre Orange</a> et vérifiez les frais propres à votre dossier.</p>
-<p><a href="/eligibilite">Demander de l’aide à MonForfait sans souscrire</a> · <a href="/fibre-optique-maroc#cout-fibre">Comparer les coûts fibre sur 12 mois</a> · <a href="/blog/installer-fibre-immeuble-ancien">Préparer le raccordement dans un immeuble ancien</a>.</p>`,
+<p><a href="/eligibilite#demande-fibre">Demander de l’aide à MonForfait sans souscrire</a> · <a href="/fibre-optique-maroc#cout-fibre">Comparer les coûts fibre sur 12 mois</a> · <a href="/blog/installer-fibre-immeuble-ancien">Préparer le raccordement dans un immeuble ancien</a>.</p>`,
     },
     {
         slug: 'installer-fibre-immeuble-ancien',
@@ -37,7 +37,7 @@ export const REVIEWED_TELECOM_GUIDES: BlogPost[] = [
 <h2>La demande à envoyer à l’opérateur</h2>
 <blockquote><p>Mon appartement est au [étage], entrée [entrée], à [adresse]. Pouvez-vous confirmer le raccordement, préciser le montant à payer au départ et le total sur douze mois, puis indiquer le délai, l’engagement et les conditions de restitution de la box ?</p></blockquote>
 <p>Si vous avez déjà une connexion, attendez que la nouvelle fonctionne avant de couper l’ancienne, sauf si la procédure de transfert de votre opérateur vous indique autrement.</p>
-<p><a href="/eligibilite">Préparer la vérification de mon adresse</a> · <a href="/fibre-optique-maroc#cout-fibre">Comparer le coût fibre sur 12 mois</a>.</p>`,
+<p><a href="/eligibilite#demande-fibre">Préparer la vérification de mon adresse</a> · <a href="/fibre-optique-maroc#cout-fibre">Comparer le coût fibre sur 12 mois</a>.</p>`,
     },
     {
         slug: 'comparatif-forfait-99dh-maroc',
