@@ -25,3 +25,14 @@ test('le partage utilise une URL canonique et ne déclenche aucune publication a
   assert.match(source,/name === 'AbortError'/)
   assert.doesNotMatch(source,/fetch\(/)
 })
+
+test('le guide migration IAM réutilise son URL historique et ouvre le formulaire fibre',()=>{
+ const slug='migration-adsl-fibre-iam'
+ const guides=REVIEWED_TELECOM_GUIDES.filter(guide=>guide.slug===slug)
+ assert.equal(guides.length,1)
+ assert.equal(guides[0].date,'2026-03-01')
+ assert.match(guides[0].content,/www\.iam\.ma\/fibre-optique/)
+ assert.match(guides[0].content,/href="\/eligibilite#demande-fibre"/)
+ assert.match(read('app/blog/[slug]/page.tsx'),/fibreGuide = \[.*'migration-adsl-fibre-iam'/)
+ assert.match(read('app/eligibilite/EligibilityContent.tsx'),/href="\/blog\/migration-adsl-fibre-iam"/)
+})

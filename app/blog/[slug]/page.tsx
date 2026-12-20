@@ -90,7 +90,7 @@ export default async function BlogPostPage({ params }: Props) {
         notFound()
     }
 
-    const fibreGuide = ['eligibilite-fibre-orange-maroc', 'installer-fibre-immeuble-ancien'].includes(post.slug)
+    const fibreGuide = ['eligibilite-fibre-orange-maroc', 'installer-fibre-immeuble-ancien', 'migration-adsl-fibre-iam'].includes(post.slug)
 
     // Schema.org Article
     const jsonLd = {

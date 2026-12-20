@@ -40,6 +40,27 @@ export const REVIEWED_TELECOM_GUIDES: BlogPost[] = [
 <p><a href="/eligibilite#demande-fibre">Préparer la vérification de mon adresse</a> · <a href="/fibre-optique-maroc#cout-fibre">Comparer le coût fibre sur 12 mois</a>.</p>`,
     },
     {
+        slug: 'migration-adsl-fibre-iam',
+        title: 'Passer de l’ADSL à la fibre Maroc Telecom : démarches et frais',
+        excerpt: 'Vérifiez votre adresse avant de migrer, conservez votre numéro fixe et comparez les frais de pose, de routeur et d’abonnement IAM.',
+        date: '2026-03-01', reviewedOn: '2026-12-20', author, coverImage: '/branding/forfait.png', category: 'Guide',
+        tags: ['Maroc Telecom', 'IAM', 'ADSL', 'Fibre optique'],
+        content: `
+<p>Vous avez déjà l’ADSL chez Maroc Telecom ? Demandez une <strong>migration</strong>, pas l’ouverture d’une ligne indépendante, si vous voulez conserver votre fixe. Le catalogue résidentiel IAM prévoit la conservation du numéro pour la migration ADSL vers fibre. La faisabilité dépend de votre adresse.</p>
+<h2>Les démarches dans le bon ordre</h2>
+<ol>
+<li><strong>Vérifiez votre adresse exacte.</strong> Préparez ville, rue, entrée et étage, ainsi que votre numéro fixe IAM. En cas de doute ou pour faire confirmer le numéro, appelez le <a href="tel:124">124</a> ou passez en agence.</li>
+<li><strong>Demandez un récapitulatif pour une migration.</strong> Faites préciser la formule, le coût de pose, le routeur, la durée d’engagement et ce qui sera facturé au départ. Demandez quand l’ADSL sera coupée : ne la résiliez pas vous-même avant d’avoir confirmé la procédure avec IAM.</li>
+<li><strong>Préparez l’installation.</strong> Si le logement n’a pas de prise optique, demandez quel trajet de câble est prévu et s’il faut accéder au local technique. Confirmez le créneau et testez la connexion après installation.</li>
+</ol>
+<h2>Quel budget prévoir ?</h2>
+<p>Dans son catalogue d’octobre 2026, IAM affiche <strong>400 DH/mois pour 100 Mbit/s</strong> et <strong>500 DH/mois pour 200 Mbit/s</strong>. Les conditions générales indiquent 200 DH d’installation, 200 DH de mise à disposition du routeur Dual Mode et un engagement de douze mois. Le routeur mis à disposition n’est pas acheté avec ces frais.</p>
+<ul><li><strong>100 Mbit/s :</strong> 5 200 DH TTC sur douze mois dans cet exemple standard.</li><li><strong>200 Mbit/s :</strong> 6 400 DH TTC sur douze mois dans le même scénario.</li></ul>
+<p>Calcul : douze mensualités, installation et mise à disposition, hors options et promotions. Ce n’est ni une estimation de première facture ni une promesse pour votre migration. Demandez le coût de votre dossier par écrit. La gratuité annoncée pour passer à un débit fibre supérieur ne veut pas dire que la migration depuis l’ADSL est gratuite.</p>
+<p>Sources : <a href="https://www.iam.ma/fibre-optique">offres fibre IAM</a> et <a href="https://www.iam.ma/documents/66341/0/Catalogue%2Bdes%2Boffres%2Bfixe%2Bet%2Binternet%2BB2C%2B-%2BOctobre%2B2026.pdf/6ca7134d-0abe-a1cd-d697-20f881035bcb#page=3">conditions résidentielles du catalogue IAM</a>.</p>
+<p><a href="/eligibilite#demande-fibre">Demander de l’aide pour mon raccordement</a> · <a href="/fibre-optique-maroc#cout-fibre">Comparer le coût fibre sur 12 mois</a>. MonForfait ne valide pas l’éligibilité et n’active aucun abonnement.</p>`,
+    },
+    {
         slug: 'comparatif-forfait-99dh-maroc',
         title: 'Forfait mobile à 99 DH au Maroc : data et appels comparés',
         excerpt: 'À 99 DH par mois, comparez les Go et les heures annoncés par Orange, inwi et Maroc Telecom avant de choisir.',
