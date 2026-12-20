@@ -1,6 +1,5 @@
 'use client'
 
-import { currentAcquisitionChannel } from '@/lib/lead-acquisition'
 import { captureLead } from '@/lib/leadGateway'
 import { LeadShareConsent } from '@/components/LeadShareConsent'
 import React, { useState } from 'react'
@@ -43,7 +42,7 @@ export function PromoUnlockerForm({ mode = 'b2c' }: { mode?: 'b2c' | 'b2b' }) {
         status:mode === 'b2b' ? 'new_pro' : 'new',is_pro:mode==='b2b',
         consent_to_share:consentShare,consent_voice:false,
         needs_details:{interest:formData.need,current_bill:formData.currentBill,
-          source:'hero_promo_'+mode,lead_source:currentAcquisitionChannel()}
+          source:'hero_promo_'+mode}
       });
 
       try { if (!result.duplicate) trackEvent('promo_lead_submitted', { interest: formData.need, mode }) } catch {}

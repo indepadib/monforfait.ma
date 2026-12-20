@@ -1,11 +1,15 @@
 'use client'
 import {useEffect,useState} from 'react'
 import Script from 'next/script'
+import {sessionAcquisition} from '@/lib/lead-acquisition'
 
 export function ConsentControlledScripts(){
  const [approved,setApproved]=useState(false)
  useEffect(()=>{
-   const refresh=()=>setApproved(window.localStorage.getItem('monforfait_cookie_consent')==='accepted')
+   const refresh=()=>{
+    sessionAcquisition()
+    try{setApproved(window.localStorage.getItem('monforfait_cookie_consent')==='accepted')}catch{setApproved(false)}
+   }
    refresh()
    window.addEventListener('monforfait:analytics-consent-changed',refresh)
    return()=>window.removeEventListener('monforfait:analytics-consent-changed',refresh)

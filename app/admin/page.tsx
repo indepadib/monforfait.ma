@@ -1,6 +1,8 @@
 'use client'
 import {useCallback,useEffect,useState} from 'react'
 import Link from 'next/link'
+import {acquisitionLabel} from '@/lib/lead-acquisition'
+import {qualificationLabel,motiveLabels,timingLabels} from '@/lib/lead-qualification'
 import {supabase} from '@/lib/supabaseClient'
 import {AdminAnalytics} from '@/components/AdminAnalytics'
 import {AdminContactInbox} from '@/components/AdminContactInbox'
@@ -12,7 +14,7 @@ import {Search,ShieldCheck,RefreshCcw,Download,LogOut,Filter,ChevronLeft,Chevron
 type Lead={
  id:string;user_name:string|null;user_phone:string;user_email:string|null;city:string|null;
  status:string;created_at:string;consent_to_share:boolean;consent_at?:string|null;
- sales_status:string;is_pro:boolean;needs_details?:{interest?:string;need?:string;source?:string;lead_source?:string}
+ sales_status:string;is_pro:boolean;needs_details?:{interest?:string;need?:string;source?:string;lead_source?:string;landing_group?:string;reason?:string;reason_code?:string;installation_timing?:string}
 }
 type Stats={total:number;consented:number;last_30_days:number;by_stage:Record<string,number>}
 type History={old_status:string;new_status:string;status_note:string|null;created_at:string}
@@ -54,8 +56,9 @@ function LeadRow({lead,onUpdated}:{lead:Lead;onUpdated:()=>void}){
   else setHistory(data.activity||[])
   setOpen(true)
  }
- const needsNote=['contacted','partner_proposed','lost','invalid'].includes(stage)
+ const needsNote=['qualified','contacted','partner_proposed','lost','invalid'].includes(stage)
  const consented=lead.consent_to_share&&Boolean(lead.consent_at)
+ const meta=lead.needs_details
  return <div className="rounded-2xl border border-zinc-200 bg-white p-5 space-y-3">
   <div className="flex flex-wrap justify-between gap-3">
    <div><p className="text-xs text-zinc-500">{date(lead.created_at)} · {lead.id.slice(0,8)}</p>
@@ -67,6 +70,11 @@ function LeadRow({lead,onUpdated}:{lead:Lead;onUpdated:()=>void}){
     <p className={`mt-1 text-xs font-bold ${consented?'text-green-700':'text-amber-700'}`}>{consented?'Accord documenté':'Partage interdit / non documenté'}</p>
    </div>
   </div>
+  <dl className="grid grid-cols-2 gap-3 rounded-xl bg-zinc-50 p-3 text-sm">
+   <div><dt className="text-xs text-zinc-500">Acquisition</dt><dd>{acquisitionLabel(meta?.lead_source)}</dd><dd className="text-xs text-zinc-600">Entrée : {meta?.landing_group?.replaceAll('_',' ')||'non mesurée'}</dd></div>
+   <div><dt className="text-xs text-zinc-500">Motif et délai déclarés</dt><dd>{motiveLabels[meta?.reason_code||'']||meta?.reason||'Non précisé'}</dd><dd className="text-xs text-zinc-600">{timingLabels[meta?.installation_timing||'']||'Délai non précisé'}</dd></div>
+   <div className="col-span-2"><dt className="text-xs text-zinc-500">Priorité de traitement</dt><dd className="font-semibold">{qualificationLabel(lead)}</dd></div>
+  </dl>
   <form onSubmit={save} className="grid md:grid-cols-[minmax(150px,1fr)_minmax(160px,2fr)_auto] gap-2 items-end border-t pt-3">
    <label className="text-xs">Étape de qualification
     <select value={stage} onChange={e=>setStage(e.target.value)} className="mt-1 w-full border rounded-xl p-3 text-sm">
@@ -189,7 +197,7 @@ export default function AdminDashboard(){
      </label>
      <label className="self-end p-3 flex gap-2 items-center text-sm rounded-xl border cursor-pointer"><input type="checkbox" checked={consentedOnly} onChange={e=>{setConsentedOnly(e.target.checked);setOffset(0)}}/> Consentis uniquement</label>
     </form>
-    <div className="flex gap-2 items-center text-xs text-zinc-500"><Filter className="w-4 h-4"/>Les anciens dossiers sans consentement ne sont pas transférables. Toute modification est journalisée.</div>
+    <div className="flex gap-2 items-center text-xs text-zinc-500"><Filter className="w-4 h-4"/>Un délai déclaré aide à prioriser ; il ne prouve ni la joignabilité ni l’éligibilité. Aucun partage automatique.</div>
     {loading?<p className="text-zinc-500">Chargement des demandes…</p>:
       leads.length?<div className="grid lg:grid-cols-2 gap-4">{leads.map(l=><LeadRow key={l.id} lead={l} onUpdated={()=>{void reloadLeads();void reloadOverview()}}/>)}</div>:
       <p className="py-10 text-center text-zinc-500">Aucun prospect ne correspond à ces filtres.</p>}

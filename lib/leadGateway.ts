@@ -1,3 +1,4 @@
+import { sessionAcquisition } from '@/lib/lead-acquisition'
 import { supabase } from '@/lib/supabaseClient'
 
 export type NewLead = {
@@ -15,7 +16,7 @@ export type NewLead = {
 }
 export async function captureLead(lead: NewLead): Promise<{id: string | null; duplicate: boolean; tracking_token: string | null}> {
   if (!lead.consent_to_share) throw new Error('Veuillez accepter la mise en relation pour envoyer la demande.')
-  const { data, error } = await supabase.functions.invoke('leads-gateway', {body:{action:'capture',lead}})
+  const { data, error } = await supabase.functions.invoke('leads-gateway', {body:{action:'capture',lead:{...lead,needs_details:{...lead.needs_details,...sessionAcquisition()}}}})
   if (error) throw new Error('Votre demande n’a pas pu être enregistrée. Réessayez.')
   if (!data?.success) throw new Error(data?.error || 'Enregistrement impossible.')
   const token=typeof data.tracking_token==='string' && /^[a-f0-9]{48}$/.test(data.tracking_token)

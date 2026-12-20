@@ -1,7 +1,6 @@
 "use client";
 
 import { trackEvent } from '@/lib/analytics';
-import { currentAcquisitionChannel } from '@/lib/lead-acquisition'
 import { captureLead } from '@/lib/leadGateway'
 import { PrivateReceipt } from '@/components/PrivateReceipt'
 import { LeadShareConsent } from '@/components/LeadShareConsent'
@@ -27,6 +26,7 @@ export function EligibilityChecker({ quickFibre = false }: { quickFibre?: boolea
     const [lon, setLon] = useState<number | null>(null);
     const [name, setName] = useState('');
     const [phone, setPhone] = useState('');
+    const [reasonCode, setReasonCode] = useState(quickFibre ? 'new_line' : '');
     const [reason, setReason] = useState(quickFibre ? t('elig_reason_new') : '');
     const [city, setCity] = useState('');
     const [timing, setTiming] = useState('checking');
@@ -49,8 +49,9 @@ export function EligibilityChecker({ quickFibre = false }: { quickFibre?: boolea
         setStep('REASON');
     };
 
-    const handleReasonSelection = (selectedReason: string) => {
+    const handleReasonSelection = (selectedReason: string, code: string) => {
         setReason(selectedReason);
+        setReasonCode(code);
         setStep('LOCATION');
     };
 
@@ -73,7 +74,7 @@ export function EligibilityChecker({ quickFibre = false }: { quickFibre?: boolea
               const result = await captureLead({
                 user_name:name,user_phone:phone,address,city:city||'',
                 status:'new',consent_to_share:consentShare,consent_voice:consentVoice,
-                needs_details:{source:'eligibility_v3',lead_source:currentAcquisitionChannel(),need,reason,installation_timing:timing,comment,lat,lon}
+                needs_details:{source:'eligibility_v3',need,reason,reason_code:reasonCode,installation_timing:timing,comment,lat,lon}
               });
               duplicate = result.duplicate;
               setAlreadySubmitted(duplicate);
@@ -153,7 +154,7 @@ export function EligibilityChecker({ quickFibre = false }: { quickFibre?: boolea
                         ].map((item) => (
                             <button 
                                 key={item.id}
-                                onClick={() => handleReasonSelection(item.label)}
+                                onClick={() => handleReasonSelection(item.label, item.id)}
                                 className={`flex items-center gap-4 p-4 rounded-xl border-2 border-zinc-200 dark:border-zinc-800 hover:border-blue-500 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-all group ${isRtl ? 'flex-row-reverse text-right' : 'text-left'}`}
                             >
                                 <item.icon className={`w-6 h-6 ${item.color} group-hover:scale-110 transition-transform`} />

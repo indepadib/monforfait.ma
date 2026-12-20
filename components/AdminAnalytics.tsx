@@ -1,5 +1,6 @@
 'use client'
 import {useCallback,useEffect,useMemo,useState} from 'react'
+import {acquisitionLabel} from '@/lib/lead-acquisition'
 import {supabase} from '@/lib/supabaseClient'
 import {AreaChart,Area,CartesianGrid,XAxis,YAxis,Tooltip,ResponsiveContainer} from 'recharts'
 import {BarChart3,RefreshCcw} from 'lucide-react'
@@ -52,10 +53,10 @@ export function AdminAnalytics(){
     </ResponsiveContainer></div>
    </div>:<p className="text-zinc-500 text-sm">Aucun historique disponible.</p>}
    <div>
-    <h3 className="font-bold mb-3">Sources des demandes — 30 jours</h3>
+    <h3 className="font-bold mb-3">Canaux mesurés à l’arrivée — 30 jours</h3>
     <div className="overflow-x-auto"><table className="min-w-full text-sm text-left">
      <thead className="bg-zinc-100 text-zinc-600"><tr><th className="p-3">Source</th><th className="p-3 text-right">Demandes</th><th className="p-3 text-right">Consentements</th><th className="p-3 text-right">Part</th></tr></thead>
-     <tbody>{sources.map(s=><tr key={s.source} className="border-t"><td className="p-3 break-all">{s.source}</td><td className="p-3 text-right">{s.leads}</td><td className="p-3 text-right">{s.consented}</td><td className="p-3 text-right">{s.leads?((100*s.consented)/s.leads).toFixed(1)+'%':'—'}</td></tr>)}</tbody>
+     <tbody>{sources.map(s=><tr key={s.source} className="border-t"><td className="p-3 break-all">{acquisitionLabel(s.source)}</td><td className="p-3 text-right">{s.leads}</td><td className="p-3 text-right">{s.consented}</td><td className="p-3 text-right">{s.leads?((100*s.consented)/s.leads).toFixed(1)+'%':'—'}</td></tr>)}</tbody>
     </table></div>
    </div>
   </>}
