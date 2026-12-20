@@ -9,8 +9,8 @@ export const dynamic = 'force-dynamic'
 const catalogue = '/offers?category=mobile'
 
 export const metadata: Metadata = {
-    title: 'Forfaits mobiles pas chers au Maroc',
-    description: 'Comparez les forfaits mobiles au Maroc autour de 49 DH : Go, appels et frais d’activation. Offres inwi, Orange, Maroc Telecom, Yoxo, win et iNJOY.',
+    title: 'Forfaits mobiles au Maroc : comparez Orange, inwi et IAM',
+    description: 'Comparez les prix, gigas, appels et frais d’activation chez Orange, inwi et Maroc Telecom. Offres sourcées, sans inscription.',
     alternates: { canonical: '/forfait-mobile-pas-cher' },
 }
 
@@ -18,27 +18,36 @@ export default async function ForfaitPasCherPage() {
     const offers = await getPublicOffers().catch(() => null)
     const mobile = offers && compareOffers(offers, {
         category: 'mobile', search: '', operator: '', budget: null, dataMin: null, sort: 'price_asc'
-    }).slice(0, 4)
+    }).filter(offer => offer.target_audience === 'individual')
+    const byOperator = [
+        { key: 'orange', name: 'Orange Maroc', dbName: 'Orange Morocco' },
+        { key: 'inwi', name: 'inwi', dbName: 'Inwi' },
+        { key: 'iam', name: 'Maroc Telecom', dbName: 'Maroc Telecom' },
+    ].map(operator => ({ ...operator, offer: mobile?.find(offer => offer.operator_name.toLowerCase() === operator.dbName.toLowerCase()) }))
 
     return (
         <main className="min-h-screen bg-zinc-50 dark:bg-zinc-950">
             <Navigation />
             <header className="bg-zinc-950 pt-24 pb-6 text-white">
                 <div className="mx-auto max-w-4xl px-5">
-                    <h1 className="text-3xl md:text-5xl font-black">Forfaits mobiles pas chers au Maroc</h1>
-                    <p className="mt-3 text-zinc-300">Comparez les tarifs publics du catalogue, sans numéro de téléphone.</p>
+                    <h1 className="text-3xl md:text-5xl font-black">Comparer les forfaits mobiles au Maroc</h1>
+                    <p className="mt-3 text-zinc-300">Orange, inwi et Maroc Telecom : prix, gigas et appels sans laisser votre numéro.</p>
                 </div>
             </header>
             <section className="mx-auto max-w-4xl px-5 py-6" aria-labelledby="forfaits">
-                <h2 id="forfaits" className="text-xl font-bold">Forfaits du catalogue, par prix croissant</h2>
-                {!mobile?.length && <p className="mt-4">Aucune offre mobile ne peut être affichée ici pour le moment.</p>}
-                <ul className="my-4 space-y-2">
-                    {mobile?.map(offer => (
-                        <li key={offer.id}>
-                            <Link href={'/offres/'+offer.id} className="flex min-h-12 items-center justify-between gap-3 rounded-xl border bg-white p-3 text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100">
-                                <span><strong className="block">{offer.title}</strong><small>{offer.operator_name}{offer.mobile_data_gb != null ? ' · '+offer.mobile_data_gb+' Go' : ''}</small></span>
-                                <span className="shrink-0 font-bold">{offer.price_dh.toLocaleString('fr-MA')} DH/mois</span>
-                            </Link>
+                <h2 id="forfaits" className="text-xl font-bold">Le forfait le moins cher référencé chez chaque opérateur</h2>
+                <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">Forfaits fixes pour particuliers, hors recharges et formules à composer. Le tarif le plus bas n’est pas forcément le plus adapté à vos appels ou à votre consommation.</p>
+                <ul className="my-4 grid gap-3 md:grid-cols-3">
+                    {byOperator.map(({key, name, offer}) => (
+                        <li key={key} className="min-w-0 rounded-xl border border-zinc-200 bg-white p-4 text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100">
+                            <h3 className="font-bold">{name}</h3>
+                            {offer ? <>
+                                <p className="mt-2 font-bold">{offer.price_dh.toLocaleString('fr-MA') + ' DH/mois'}</p>
+                                <p className="mt-1 text-sm">{offer.mobile_data_gb == null ? 'Data à confirmer' : offer.mobile_data_gb + ' Go'} · {offer.voice_minutes == null ? 'Appels à vérifier sur la fiche' : offer.voice_minutes === 0 ? 'Aucune minute incluse' : offer.voice_minutes + ' min d’appel'}</p>
+                                <p className="mt-1 text-sm">Activation : {offer.setup_fee_dh == null ? 'non chiffrée' : offer.setup_fee_dh.toLocaleString('fr-MA') + ' DH'}</p>
+                                <Link href={'/offres/' + offer.id} className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold underline">{offer.title}</Link>
+                                {offer.source_url && offer.source_checked_at && <p className="text-xs"><a className="underline" href={offer.source_url}>Source opérateur</a> · <time dateTime={offer.source_checked_at.slice(0, 10)}>{new Date(offer.source_checked_at).toLocaleDateString('fr-MA', { timeZone: 'UTC' })}</time></p>}
+                            </> : <p className="mt-2 text-sm">Pas de tarif vérifié disponible ici pour le moment.</p>}
                         </li>
                     ))}
                 </ul>
