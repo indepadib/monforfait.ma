@@ -1,107 +1,53 @@
-"use client"
+'use client'
 
 import { useEffect, useState } from 'react'
-import { useRouter } from 'next/navigation'
-import { X, GitCompare } from 'lucide-react'
+import { usePathname, useRouter } from 'next/navigation'
 import { event } from '@/lib/analytics'
 import { useTranslation } from '@/lib/LocaleContext'
+import { readCompareIds } from '@/lib/compare-selection'
 
 export function CompareBar() {
     const { t, isRtl } = useTranslation()
+    const [selected, setSelected] = useState<string[]>([])
+    const pathname = usePathname()
     const router = useRouter()
-    const [selectedOffers, setSelectedOffers] = useState<string[]>([])
-
     useEffect(() => {
-        const saved = localStorage.getItem('compare_offers')
-        if (saved) {
-            setSelectedOffers(JSON.parse(saved))
-        }
-
-        // Listen for storage changes
-        const handleStorage = () => {
-            const saved = localStorage.getItem('compare_offers')
-            if (saved) {
-                setSelectedOffers(JSON.parse(saved))
-            } else {
-                setSelectedOffers([])
-            }
-        }
-
-        window.addEventListener('storage', handleStorage)
-        window.addEventListener('compare-updated', handleStorage)
+        const sync = () => setSelected(readCompareIds(localStorage.getItem('compare_offers')))
+        sync()
+        window.addEventListener('storage', sync)
+        window.addEventListener('compare-updated', sync)
         return () => {
-            window.removeEventListener('storage', handleStorage)
-            window.removeEventListener('compare-updated', handleStorage)
+            window.removeEventListener('storage', sync)
+            window.removeEventListener('compare-updated', sync)
         }
     }, [])
 
-    function removeOffer(id: string) {
-        const updated = selectedOffers.filter(offerId => offerId !== id)
-        setSelectedOffers(updated)
-        localStorage.setItem('compare_offers', JSON.stringify(updated))
-        window.dispatchEvent(new Event('compare-updated'))
+    if (!selected.length) return null
+    const openComparison = () => {
+        const backToOffers = pathname === '/offers' ? pathname + window.location.search : '/offers'
+        event({action:'compare_started',category:'engagement',label:'offer selection',value:selected.length})
+        router.push('/compare?' + new URLSearchParams({ids: selected.join(','), retour: backToOffers}))
     }
 
-    function clearAll() {
-        setSelectedOffers([])
-        localStorage.removeItem('compare_offers')
-        window.dispatchEvent(new Event('compare-updated'))
-    }
-
-    function goToCompare() {
-        event({
-            action: 'compare_started',
-            category: 'engagement',
-            label: `${selectedOffers.length} offers`,
-            value: selectedOffers.length
-        })
-        const ids = selectedOffers.join(',')
-        router.push(`/compare?ids=${ids}`)
-    }
-
-    if (selectedOffers.length === 0) {
-        return null
-    }
-
-    return (
-        <div className="fixed bottom-0 left-0 right-0 z-50 bg-white dark:bg-zinc-900 border-t-2 border-zinc-200 dark:border-zinc-800 shadow-2xl" dir={isRtl ? 'rtl' : 'ltr'}>
-            <div className="max-w-7xl mx-auto px-4 py-4">
-                <div className={`flex items-center justify-between gap-4 ${isRtl ? 'flex-row-reverse' : ''}`}>
-                    <div className={`flex items-center gap-3 ${isRtl ? 'flex-row-reverse text-right' : 'text-left'}`}>
-                        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center shrink-0">
-                            <GitCompare className="w-5 h-5 text-white" />
-                        </div>
-                        <div>
-                            <div className="font-bold text-zinc-900 dark:text-white">
-                                {t('compbar_selected').replace('{count}', selectedOffers.length.toString())}
-                            </div>
-                            <div className="text-sm text-zinc-600 dark:text-zinc-400">
-                                {selectedOffers.length < 3 
-                                    ? t('compbar_add_more').replace('{count}', (3 - selectedOffers.length).toString())
-                                    : t('compbar_max')
-                                }
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className={`flex items-center gap-2 ${isRtl ? 'flex-row-reverse' : ''}`}>
-                        <button
-                            onClick={clearAll}
-                            className="px-4 py-2 text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors"
-                        >
-                            {t('compbar_clear')}
-                        </button>
-                        <button
-                            onClick={goToCompare}
-                            disabled={selectedOffers.length < 2}
-                            className={`px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-bold rounded-xl hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 ${isRtl ? 'flex-row-reverse' : ''}`}
-                        >
-                            <GitCompare className="w-5 h-5" />
-                            {t('compbar_btn')}
-                        </button>
-                    </div>
-                </div>
+    return <aside aria-label={isRtl ? 'العروض المختارة للمقارنة' : 'Sélection à comparer'} dir={isRtl ? 'rtl' : 'ltr'}
+        className="fixed inset-x-0 bottom-0 z-50 border-t border-zinc-300 bg-white shadow-xl dark:border-zinc-700 dark:bg-zinc-900 [padding-bottom:env(safe-area-inset-bottom)]">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-3 py-2 sm:px-5">
+            <div role="status" className="min-w-0 text-sm font-bold text-zinc-900 dark:text-white">
+                {t('compbar_selected').replace('{count}', String(selected.length))}
+                {selected.length === 1 && <span className="block text-xs font-normal text-zinc-600 dark:text-zinc-300">{isRtl ? 'أضف عرضاً آخر' : 'Ajoutez une autre offre'}</span>}
+            </div>
+            <div className="flex items-center gap-2">
+                <button type="button" className="min-h-11 rounded-lg px-2 text-sm underline focus-visible:outline-2"
+                    onClick={() => { localStorage.removeItem('compare_offers'); window.dispatchEvent(new Event('compare-updated')) }}>
+                    {t('compbar_clear')}
+                </button>
+                {selected.length >= 2 ? <button type="button" onClick={openComparison}
+                    className="inline-flex min-h-11 items-center rounded-lg bg-blue-700 px-3 text-sm font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-2">
+                    {isRtl ? 'قارن العروض' : 'Comparer les offres'}
+                </button> : <button disabled className="min-h-11 rounded-lg bg-zinc-200 px-3 text-sm font-bold text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
+                    {isRtl ? 'مقارنة' : 'Comparer'}
+                </button>}
             </div>
         </div>
-    )
+    </aside>
 }

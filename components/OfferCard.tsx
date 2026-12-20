@@ -6,6 +6,7 @@ import { ArrowDown, ArrowUp, Wifi, Smartphone, Phone, MessageSquare, Briefcase, 
 import { event } from '@/lib/analytics';
 import { LeadModal } from './LeadModal';
 import { useTranslation } from '@/lib/LocaleContext';
+import { readCompareIds } from '@/lib/compare-selection';
 
 export interface OfferProps {
     id?: string;
@@ -41,7 +42,7 @@ export function OfferCard({ offer, onSelect, detailsHref }: { offer: OfferProps,
         // Check if this offer is in comparison
         const saved = localStorage.getItem('compare_offers')
         if (saved && offer.id) {
-            const offers = JSON.parse(saved)
+            const offers = readCompareIds(saved)
             setIsInComparison(offers.includes(offer.id))
         }
 
@@ -49,7 +50,7 @@ export function OfferCard({ offer, onSelect, detailsHref }: { offer: OfferProps,
         const handleUpdate = () => {
             const saved = localStorage.getItem('compare_offers')
             if (saved && offer.id) {
-                const offers = JSON.parse(saved)
+                const offers = readCompareIds(saved)
                 setIsInComparison(offers.includes(offer.id))
             } else {
                 setIsInComparison(false)
@@ -65,7 +66,7 @@ export function OfferCard({ offer, onSelect, detailsHref }: { offer: OfferProps,
         if (!offer.id) return
 
         const saved = localStorage.getItem('compare_offers')
-        const current = saved ? JSON.parse(saved) : []
+        const current = readCompareIds(saved)
 
         if (isInComparison) {
             // Remove from comparison

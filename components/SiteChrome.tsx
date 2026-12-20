@@ -12,10 +12,10 @@ export function SiteChrome(){
  if(pathname==='/widget')return null
  const completingRequest=pathname==='/eligibilite'||pathname==='/suivi'
  return <>
-  <AgentChatbot/>
+  {pathname!=='/compare'&&<AgentChatbot/>}
   <Footer/>
   <CookieConsent/>
   <ConsentControlledScripts/>
-  {!completingRequest&&<CompareBar/>}
+  {!completingRequest&&pathname!=='/compare'&&<CompareBar/>}
  </>
 }
